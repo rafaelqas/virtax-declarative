@@ -243,6 +243,9 @@ func (r *managed) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest
 		if !v.Size.IsUnknown() && !v.Size.IsNull() && v.Size.ValueInt64() < prior.Size.ValueInt64() {
 			resp.Diagnostics.AddError("Disk shrink rejected", "size_bytes cannot be smaller than current capacity.")
 		}
+		if prior.sources() > 0 && v.sources() == 0 && !v.Empty.IsUnknown() {
+			resp.Diagnostics.AddError("Disk origin removed", "Keep the original source in configuration. A replacement requires an explicit origin.")
+		}
 		if prior.sources() == 0 && v.sources() != 0 {
 			resp.Diagnostics.AddError("Imported disk has unknown origin", "Omit source arguments to keep the imported disk. Adding a source would replace it.")
 		}

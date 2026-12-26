@@ -46,6 +46,29 @@ func safe(err error) error {
 	}
 	return err
 }
+
+// A missing dependency reported as a detail must not evict a different object.
+func (r *managed) missing(err error, id string) bool {
+	if status.Code(err) != codes.NotFound {
+		return false
+	}
+	details := status.Convert(err).Details()
+	if len(details) == 0 {
+		return true
+	}
+	switch detail := details[0].(type) {
+	case *v.NoSuchDisk:
+		return r.kind == "disk" && detail.Disk == id
+	case *v.NoSuchMachine:
+		return r.kind == "machine" && detail.Machine == id
+	case *v.NoSuchNetwork:
+		return r.kind == "network" && detail.Network == id
+	case *v.NoSuchPoint:
+		return r.kind == "point" && detail.Point == id
+	default:
+		return false
+	}
+}
 func (r *managed) owns(b *Common, o object) bool {
 	if o == nil || o.GetId() == "" || b.Key.ValueString() == "" {
 		return false
@@ -80,7 +103,7 @@ func (r *managed) Read(ctx context.Context, req resource.ReadRequest, resp *reso
 	defer cancel()
 	b := data.base()
 	o, err := r.get(ctx, b.ID.ValueString())
-	if status.Code(err) == codes.NotFound {
+	if r.missing(err, b.ID.ValueString()) {
 		resp.State.RemoveResource(ctx)
 		return
 	}
@@ -122,7 +145,9 @@ func (r *managed) createOnce(ctx context.Context, data model) (object, error) {
 	if len(matches) != 0 {
 		return nil, errors.New("resource_key already present in this stack. Inspect matches and use tofu import ADDRESS ID. No create was sent")
 	}
-	b.Creation = types.StringValue(fmt.Sprintf("%x", randBytes()))
+	var token [16]byte
+	rand.Read(token[:])
+	b.Creation = types.StringValue(fmt.Sprintf("%x", token))
 	// Reserve part of the overall deadline for a read-only reconciliation.
 	deadline, _ := ctx.Deadline()
 	attempt, cancel := context.WithDeadline(ctx, deadline.Add(-min(10*time.Second, r.Timeout/4)))
@@ -140,7 +165,6 @@ func (r *managed) createOnce(ctx context.Context, data model) (object, error) {
 	}
 	return nil, fmt.Errorf("outcome unknown for creation_id %s. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID for a confirmed match. No create retry was sent", b.Creation.ValueString())
 }
-func randBytes() []byte { var token [16]byte; rand.Read(token[:]); return token[:] }
 
 func (r *managed) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	data := r.blank()
@@ -255,7 +279,7 @@ func (r *managed) Update(ctx context.Context, req resource.UpdateRequest, resp *
 }
 func (r *managed) destroy(ctx context.Context, b *Common) error {
 	o, err := r.checked(ctx, b)
-	if status.Code(err) == codes.NotFound {
+	if r.missing(err, b.ID.ValueString()) {
 		return nil
 	}
 	if err != nil {
@@ -274,7 +298,7 @@ func (r *managed) destroy(ctx context.Context, b *Common) error {
 	}
 	// Never follow links to disks, machines, or networks for deletion.
 	err = r.remove(ctx, b.ID.ValueString())
-	if status.Code(err) == codes.NotFound {
+	if r.missing(err, b.ID.ValueString()) {
 		return nil
 	}
 	return err
