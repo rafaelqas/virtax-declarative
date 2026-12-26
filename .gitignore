@@ -1,0 +1,13 @@
+.tools/
+bin/
+*.exe
+.terraform/
+*.tfstate*
+*.tfvars*
+*.tfplan
+*.log
+.env*
+.terraformrc
+.terraform.lock.hcl
+evidence/
+terraform-provider-virtax

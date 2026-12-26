@@ -1,0 +1,11 @@
+Virtax Declarative
+Independent OpenTofu / Terraform provider.
+
+Generated Go bindings in internal/proto derive from the Apache-2.0
+control/api, cluster/proto and machine protobuf definitions of Virtax
+v0.1.21, defc4b89c7bf02fb8206424f1e828d8444fabe9f.
+https://github.com/boxd-sh/virtax
+Required Notice: Copyright (c) 2026 Azin Tech Operating Company B.V.
+
+The Go package mappings and generated bindings are specific to this
+project. No Virtax server, kernel, installer or guest code is included.
