@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
@@ -41,6 +42,10 @@ func (*virtax) Configure(ctx context.Context, req provider.ConfigureRequest, res
 	}
 	if strings.TrimSpace(config.Stack.ValueString()) == "" {
 		resp.Diagnostics.AddError("Missing stack_id", "Set a known, nonempty stack_id.")
+		return
+	}
+	if utf8.RuneCountInString(config.Stack.ValueString()) > resources.MaxLabelValue {
+		resp.Diagnostics.AddError("stack_id too long", "stack_id is written as a label value, which Virtax limits to 255 characters.")
 		return
 	}
 	timeout := 5 * time.Minute

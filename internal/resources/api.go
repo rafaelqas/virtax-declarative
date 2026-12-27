@@ -91,7 +91,7 @@ func machineRequest(x *machineModel, desc *v.Described) *m.CreateRequest {
 	if !x.Point.IsNull() {
 		req.Start.From = &v.Start_Point{Point: &v.FromPoint{Point: x.Point.ValueString(), Disk: x.Disk.ValueString()}}
 	} else {
-		size := &v.Size{Cpus: uint32(number(x.CPUs, 1)), Memory: uint64(number(x.Memory, 1<<30))}
+		size := &v.Size{Cpus: uint32(number(x.CPUs, 1)), Memory: uint64(number(x.Memory, defaultMemory))}
 		if x.MaxCPUs.ValueInt64() > 0 || x.MaxMemory.ValueInt64() > 0 {
 			size.Most = &v.MostGiven{}
 			if x.MaxCPUs.ValueInt64() > 0 {
