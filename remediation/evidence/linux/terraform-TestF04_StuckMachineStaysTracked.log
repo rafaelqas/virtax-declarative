@@ -1,0 +1,8 @@
+=== RUN   TestF04_StuckMachineStaysTracked
+    regression_test.go:329: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:330: terraform apply -auto-approve → exit 0
+    regression_test.go:332: terraform destroy -auto-approve → exit 1: Error: Cannot delete Virtax machine Virtax RPC FailedPrecondition: the machine is in PHASE_RUNNING, which does not allow this. Wait for it to settle or inspect it with vx
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:335: terraform destroy -auto-approve → exit 0
+--- PASS: TestF04_StuckMachineStaysTracked (7.77s)
+PASS

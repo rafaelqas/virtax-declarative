@@ -1,0 +1,8 @@
+=== RUN   TestF04_StuckMachineStaysTracked
+    regression_test.go:329: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:330: tofu apply -auto-approve → exit 0
+    regression_test.go:332: tofu destroy -auto-approve → exit 1: Error: Cannot delete Virtax machine Virtax RPC FailedPrecondition: the machine is in PHASE_RUNNING, which does not allow this. Wait for it to settle or inspect it with vx
+    harness_test.go:202: tofu state list → exit 0
+    regression_test.go:335: tofu destroy -auto-approve → exit 0
+--- PASS: TestF04_StuckMachineStaysTracked (6.46s)
+PASS

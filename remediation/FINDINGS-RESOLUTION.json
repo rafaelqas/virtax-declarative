@@ -1,0 +1,387 @@
+{
+ "project": "Virtax Declarative",
+ "audited_commit": "e610fb683164a11b5d91fffc85266fde5c92c27f",
+ "remediated_version": "0.1.1",
+ "remediated_commit": "c3f1f4c",
+ "date": "2026-12-27",
+ "opinion": "READY WITH CONDITIONS",
+ "validated_live": false,
+ "counts": {
+  "BLOCKER": 2,
+  "HIGH": 4,
+  "MEDIUM": 11,
+  "LOW": 4
+ },
+ "findings": [
+  {
+   "id": "F-01",
+   "severity": "BLOCKER",
+   "area": "provider",
+   "title": "Create descarta do estado um objeto que já existe no servidor",
+   "status": "corrigido",
+   "solution": "O ID e o estado parcial são gravados assim que o Virtax confirma a criação, em qualquer saída do Create. Valores ainda desconhecidos viram null e o CLI marca o recurso como tainted. O polling tolera indisponibilidade até o prazo. Se a resposta da criação se perde, a busca continua por até 30 s, inclusive após Ctrl-C. A criação nunca é reenviada às cegas.",
+   "commits": [
+    "9b91575"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF01_FailedImage",
+    "internal/acceptance/regression_test.go · TestF01_TransientErrors",
+    "internal/acceptance/regression_test.go · TestF01_Timeout",
+    "internal/acceptance/regression_test.go · TestF01_Interrupt",
+    "scripts/simulate.py · transient-errors",
+    "scripts/simulate.py · healthy (etapas failed create e interrupted create)"
+   ],
+   "residual": "Matar o processo do CLI (kill -9, queda de energia) antes de ele gravar o estado ainda pode deixar um objeto fora do estado. Ele fica identificável pelos labels, e a próxima criação é recusada citando o ID.",
+   "validated_live": false
+  },
+  {
+   "id": "V-01",
+   "severity": "BLOCKER",
+   "area": "validação real",
+   "title": "A limpeza é declarada comprovada só porque o estado local ficou vazio",
+   "status": "corrigido",
+   "solution": "O inventário completo do servidor, lido com o vx oficial e incluindo discos congelados sem labels, é registrado antes e precisa ser idêntico depois. Estado vazio não conta mais como prova. Sobras são listadas e nunca removidas automaticamente.",
+   "commits": [
+    "6f72569"
+   ],
+   "tests": [
+    "scripts/simulate.py · leaked-disks",
+    "scripts/simulate.py · stranger",
+    "scripts/simulate.py · damaged-sentinel"
+   ],
+   "residual": "Exige cluster dedicado: qualquer atividade de terceiros faz a checagem falhar.",
+   "validated_live": false
+  },
+  {
+   "id": "F-02",
+   "severity": "HIGH",
+   "area": "provider",
+   "title": "`max_memory_bytes` fora do passo de 128 MiB quebra o apply e planeja substituir a máquina",
+   "status": "corrigido",
+   "solution": "O plano recusa max_memory_bytes e memory_bytes fora do passo de 128 MiB, contado como o servidor conta, e sugere os dois valores válidos mais próximos. Valores só conhecidos no apply são conferidos antes do envio.",
+   "commits": [
+    "e4f3107"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF02_MaximumOffStep",
+    "internal/acceptance/regression_test.go · TestF02_UnknownMaximum",
+    "internal/acceptance/regression_test.go · TestF02_Resize"
+   ],
+   "residual": "A reprodução original da auditoria exige aplicar o valor incompatível e por isso continua parando, agora no plano e sem nenhuma mutação.",
+   "validated_live": false
+  },
+  {
+   "id": "F-03",
+   "severity": "HIGH",
+   "area": "provider",
+   "title": "Importar um fork ou Point planeja destruí-lo",
+   "status": "corrigido",
+   "solution": "Objetos importados recebem uma marca no estado privado. Se a configuração os substituiria, o plano falha, lista cada argumento divergente e não planeja nada. A origem (image, copy_from, point_id, revision) não é adotada, pois o Virtax não a informa.",
+   "commits": [
+    "e4f3107"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF03_ImportedOrigin",
+    "internal/acceptance/regression_test.go · TestF03_ImportedMismatch",
+    "internal/acceptance/regression_test.go · TestF03_ImportBlock",
+    "scripts/simulate.py · healthy (etapa import)"
+   ],
+   "residual": "Para substituir de propósito é preciso igualar a configuração, destruir com -target e aplicar de novo. O teste TestCLI original esperava a substituição de um Point importado e diverge nesse ponto.",
+   "validated_live": false
+  },
+  {
+   "id": "V-02",
+   "severity": "HIGH",
+   "area": "validação real",
+   "title": "O isolamento entre origem e fork nunca é testado",
+   "status": "corrigido",
+   "solution": "Depois do fork, cada lado grava valores diferentes em memória e em disco e lê de volta nos dois sentidos. O cache de páginas é esvaziado antes da leitura do disco. IDs de máquina, disco e endereço precisam ser distintos, e a origem precisa seguir com o mesmo processo.",
+   "commits": [
+    "6f72569"
+   ],
+   "tests": [
+    "scripts/simulate.py · shared-memory",
+    "scripts/simulate.py · shared-disk",
+    "scripts/simulate.py · restarted-fork",
+    "scripts/simulate.py · dead-source",
+    "scripts/simulate.py · restarted-source",
+    "scripts/simulate.py · read-only-proc"
+   ],
+   "residual": "Se o guest não permitir esvaziar o cache, o resultado é INCOMPLETE, não PASSED.",
+   "validated_live": false
+  },
+  {
+   "id": "V-03",
+   "severity": "HIGH",
+   "area": "validação real",
+   "title": "Preservação do estado diante de falhas não é exercitada",
+   "status": "corrigido",
+   "solution": "O significado do estado (recursos, valores e status, sem serial, lineage nem fase) e o inventário são comparados em volta de chave inválida, API inalcançável e encolhimento recusado. Uma criação com imagem inexistente e outra interrompida precisam aparecer no estado e ser removidas.",
+   "commits": [
+    "6f72569",
+    "c3f1f4c"
+   ],
+   "tests": [
+    "scripts/simulate.py · healthy (etapas state survives failures, failed create e interrupted create)",
+    "internal/acceptance/regression_test.go · TestStateSurvivesRefusedAccess"
+   ],
+   "residual": "Se a criação terminar antes da interrupção, a afirmação fica como não comprovada.",
+   "validated_live": false
+  },
+  {
+   "id": "F-04",
+   "severity": "MEDIUM",
+   "area": "provider",
+   "title": "Destroy nunca termina para máquina em worker morto",
+   "status": "corrigido",
+   "solution": "Destroy pede Stop, espera no máximo 30 s e então repete Remove até o prazo, conferindo a propriedade a cada vez. O próprio Virtax recusa Remove se a máquina ainda pode estar rodando e o aceita se o worker morreu.",
+   "commits": [
+    "9b91575"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF04_Destroy",
+    "internal/acceptance/regression_test.go · TestF04_StuckMachineStaysTracked"
+   ],
+   "residual": null,
+   "validated_live": false
+  },
+  {
+   "id": "F-05",
+   "severity": "MEDIUM",
+   "area": "provider",
+   "title": "`create_before_destroy` é impossível",
+   "status": "comportamento seguro e documentado",
+   "solution": "A recusa foi mantida, acontece antes de qualquer mutação e agora explica a saída: uma resource_key própria por geração. Aceitar chaves duplicadas impediria distinguir uma resposta perdida de uma duplicata.",
+   "commits": [
+    "9b91575",
+    "c84d54a"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF05_CreateBeforeDestroy"
+   ],
+   "residual": "create_before_destroy com a mesma resource_key continua indisponível. A reprodução original segue parando nesse ponto.",
+   "validated_live": false
+  },
+  {
+   "id": "F-06",
+   "severity": "MEDIUM",
+   "area": "provider",
+   "title": "Reconciliação faz um único List e `NoLeader` vira resultado desconhecido",
+   "status": "corrigido",
+   "solution": "A reconciliação repete List por até 30 s. NoLeader e DiskNotLetGo, que afirmam por tipo que nada foi feito, permitem repetir a escrita por até 10 s. OutcomeUnknown nunca é repetido.",
+   "commits": [
+    "a7ce8f2",
+    "9b91575"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF06_LostReply",
+    "internal/acceptance/regression_test.go · TestF06_UnknownOutcome",
+    "internal/acceptance/regression_test.go · TestF06_Leader",
+    "internal/acceptance/regression_test.go · TestF06_BusyDisk"
+   ],
+   "residual": "Não há garantia de execução exatamente uma vez, porque o protocolo não oferece chave de idempotência.",
+   "validated_live": false
+  },
+  {
+   "id": "F-07",
+   "severity": "MEDIUM",
+   "area": "provider",
+   "title": "Diagnósticos seguros, mas sem informação para agir",
+   "status": "corrigido",
+   "solution": "As recusas tipadas do Virtax viram orientação específica com enums, tamanhos e IDs validados. Texto livre do servidor continua fora dos diagnósticos.",
+   "commits": [
+    "9b91575"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF07_Diagnostics"
+   ],
+   "residual": null,
+   "validated_live": false
+  },
+  {
+   "id": "F-09",
+   "severity": "MEDIUM",
+   "area": "provider",
+   "title": "Máquina parada fora do provider não aparece como drift",
+   "status": "comportamento seguro e documentado",
+   "solution": "O refresh avisa, com ID e fase, quando uma máquina não está rodando ou um disco ou Point falhou. O provider não gerencia energia, então não planeja mudança.",
+   "commits": [
+    "9b91575",
+    "c84d54a"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF09_StoppedMachine"
+   ],
+   "residual": "plan -detailed-exitcode continua em 0 com a máquina parada. Automação precisa observar o aviso. A reprodução original exige exit 2 e segue parando.",
+   "validated_live": false
+  },
+  {
+   "id": "F-10",
+   "severity": "MEDIUM",
+   "area": "provider",
+   "title": "API por IP privado ou nome interno não é aceita",
+   "status": "comportamento seguro e documentado",
+   "solution": "A proteção TLS não mudou. A mensagem explica as duas saídas: [cluster.api] com nome e certificado, ou túnel SSH. O roteiro real aceita o túnel com --tunnel.",
+   "commits": [
+    "9b91575",
+    "c84d54a"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF10_PlaintextRemote"
+   ],
+   "residual": "IP privado e nome interno sem TLS continuam recusados de propósito.",
+   "validated_live": false
+  },
+  {
+   "id": "F-11",
+   "severity": "MEDIUM",
+   "area": "testes",
+   "title": "O servidor simulado é mais permissivo que o Virtax real e esconde os defeitos acima",
+   "status": "corrigido",
+   "solution": "O simulador permissivo foi trocado por um que segue as recusas, os passos de memória e a conclusão assíncrona do código oficial, com mais de 20 falhas configuráveis. 27 testes de CLI o usam nas duas CLIs.",
+   "commits": [
+    "4f641e8"
+   ],
+   "tests": [
+    "internal/double/double.go",
+    "internal/acceptance (27 testes)"
+   ],
+   "residual": "Continua sendo a nossa leitura do código oficial, não o Virtax real.",
+   "validated_live": false
+  },
+  {
+   "id": "F-12",
+   "severity": "MEDIUM",
+   "area": "distribuição",
+   "title": "Não há caminho de instalação para um usuário",
+   "status": "corrigido localmente, publicação pendente",
+   "solution": "scripts/release.py gera arquivos reproduzíveis para cinco plataformas no formato dos registries, com SHA256SUMS e manifesto. O README explica a instalação por mirror. Há CI para Linux e Windows com as duas CLIs, e a imagem da demonstração está fixada por digest.",
+   "commits": [
+    "e97ce83",
+    "c84d54a"
+   ],
+   "tests": [
+    "scripts/release.py executado duas vezes com hashes iguais",
+    "init a partir do mirror em todos os testes"
+   ],
+   "residual": "Assinatura GPG, namespace e publicação dependem do dono do projeto. O CI nunca foi executado, porque nada foi publicado.",
+   "validated_live": false
+  },
+  {
+   "id": "V-04",
+   "severity": "MEDIUM",
+   "area": "validação real",
+   "title": "Import real cobre só a rede",
+   "status": "corrigido",
+   "solution": "Os sete objetos dos quatro tipos são importados, com origem e fork, e o plano seguinte precisa ser vazio. Antes disso, o fork e um disco são importados com a configuração original para provar a recusa.",
+   "commits": [
+    "6f72569"
+   ],
+   "tests": [
+    "scripts/simulate.py · healthy (etapa import)"
+   ],
+   "residual": null,
+   "validated_live": false
+  },
+  {
+   "id": "V-05",
+   "severity": "MEDIUM",
+   "area": "validação real",
+   "title": "Drift, reparo e crescimento são conferidos pelo próprio provider, não pelo servidor",
+   "status": "corrigido",
+   "solution": "Nome reparado e tamanho de 2 GiB são lidos no servidor pelo vx. O inventário é comparado em volta de todos os planos.",
+   "commits": [
+    "6f72569"
+   ],
+   "tests": [
+    "scripts/simulate.py · planning-writes",
+    "scripts/simulate.py · growth-not-kept"
+   ],
+   "residual": null,
+   "validated_live": false
+  },
+  {
+   "id": "V-06",
+   "severity": "MEDIUM",
+   "area": "validação real",
+   "title": "A sentinela é opcional, de um tipo só, e apenas sua existência é checada",
+   "status": "corrigido",
+   "solution": "É obrigatório haver uma sentinela de cada tipo, criada fora do roteiro. Nome, labels, tags, tamanho e demais campos estáveis precisam ficar iguais.",
+   "commits": [
+    "6f72569"
+   ],
+   "tests": [
+    "scripts/simulate.py · damaged-sentinel",
+    "scripts/simulate.py · missing-sentinel"
+   ],
+   "residual": "Dispensar um tipo exige --without-sentinel e leva a INCOMPLETE.",
+   "validated_live": false
+  },
+  {
+   "id": "V-07",
+   "severity": "LOW",
+   "area": "validação real",
+   "title": "Falhas não ficam registradas na evidência",
+   "status": "corrigido",
+   "solution": "Toda saída, inclusive timeout e Ctrl-C, grava summary.json com etapa, erro, afirmações comprovadas e sobras. A saída bruta fica em private/ e só report/ é compartilhável. A recuperação manual está em docs/demo.md, com um modo --compare somente leitura.",
+   "commits": [
+    "6f72569",
+    "c84d54a"
+   ],
+   "tests": [
+    "scripts/simulate.py · hung-client",
+    "scripts/simulate.py · e todos os cenários com falha"
+   ],
+   "residual": "report/ contém IDs de objetos e deve ser lido antes de compartilhar.",
+   "validated_live": false
+  },
+  {
+   "id": "F-08",
+   "severity": "LOW",
+   "area": "provider",
+   "title": "Limites do servidor não são validados no plano",
+   "status": "corrigido",
+   "solution": "Limites de nome, labels e quantidade são conferidos no plano, em caracteres, como no servidor.",
+   "commits": [
+    "e4f3107"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF08_LimitsAtPlan"
+   ],
+   "residual": "Os limites são os da v0.1.21.",
+   "validated_live": false
+  },
+  {
+   "id": "F-13",
+   "severity": "LOW",
+   "area": "dependências",
+   "title": "Dependências com avisos de segurança já corrigidos",
+   "status": "corrigido",
+   "solution": "grpc 1.83.2, x/net 0.64.0, x/text 0.44.0 e x/sys 0.50.0. O govulncheck apontava 11 avisos alcançáveis e agora não aponta nenhum, para Windows e Linux.",
+   "commits": [
+    "eb06904"
+   ],
+   "tests": [
+    "remediation/evidence/dependencies"
+   ],
+   "residual": "Vale para a base de avisos de 27/12/2026. Avisos restantes no OSV são de módulos que não entram no binário.",
+   "validated_live": false
+  },
+  {
+   "id": "F-14",
+   "severity": "LOW",
+   "area": "provider",
+   "title": "NotFound sem detalhe tipado remove o recurso do estado",
+   "status": "corrigido",
+   "solution": "O estado só esquece um objeto quando o Virtax o nomeia como inexistente, por tipo, em duas leituras seguidas. NotFound sem detalhe mantém o estado.",
+   "commits": [
+    "9b91575"
+   ],
+   "tests": [
+    "internal/acceptance/regression_test.go · TestF14_Absence"
+   ],
+   "residual": "Um teste unitário original exigia o comportamento antigo. A asserção foi trocada de propósito.",
+   "validated_live": false
+  }
+ ]
+}

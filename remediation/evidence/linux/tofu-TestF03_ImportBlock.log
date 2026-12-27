@@ -1,0 +1,11 @@
+=== RUN   TestF03_ImportBlock
+    regression_test.go:300: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:301: tofu apply -auto-approve → exit 0
+    regression_test.go:303: tofu state rm virtax_point.warm → exit 0
+    regression_test.go:306: tofu apply -auto-approve → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:308: tofu apply -auto-approve → exit 0
+    regression_test.go:309: tofu plan -out=p → exit 0
+    regression_test.go:309: tofu show -json p → exit 0
+    regression_test.go:310: tofu destroy -auto-approve → exit 0
+--- PASS: TestF03_ImportBlock (3.38s)
+PASS

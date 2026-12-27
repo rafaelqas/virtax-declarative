@@ -1,0 +1,15 @@
+=== RUN   TestF03_ImportedMismatch
+    regression_test.go:280: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:281: tofu apply -auto-approve → exit 0
+    regression_test.go:284: tofu state rm virtax_network.net → exit 0
+    regression_test.go:285: tofu import virtax_network.net net_1 → exit 0
+    regression_test.go:284: tofu state rm virtax_machine.vm → exit 0
+    regression_test.go:285: tofu import virtax_machine.vm mch_3 → exit 0
+    regression_test.go:287: tofu plan -out=p → exit 0
+    regression_test.go:287: tofu show -json p → exit 0
+    regression_test.go:290: tofu apply -auto-approve → exit 1: Error: Refusing to replace an imported network with virtax_network.net, on main.tf line 10, in resource "virtax_network" "net": 10: resource "virtax_network" "net" { This network was imported to be kept, and the configuration would destroy and recreate it: range: the object has "10.1.0.0/24" Nothing was planned. To keep the network, make the configuration match. To replace it on purpose, make the configuration match
+    regression_test.go:293: tofu plan -out=p → exit 0
+    regression_test.go:293: tofu show -json p → exit 0
+    regression_test.go:294: tofu destroy -auto-approve → exit 0
+--- PASS: TestF03_ImportedMismatch (4.03s)
+PASS

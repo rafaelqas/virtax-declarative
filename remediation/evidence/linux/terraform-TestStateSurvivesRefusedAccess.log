@@ -1,0 +1,14 @@
+=== RUN   TestStateSurvivesRefusedAccess
+    regression_test.go:509: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:510: terraform apply -auto-approve → exit 0
+    regression_test.go:511: terraform state pull → exit 0
+    regression_test.go:514: terraform apply -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC PermissionDenied: check VIRTAX_API_KEY and cluster permissions
+    regression_test.go:515: terraform destroy -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC PermissionDenied: check VIRTAX_API_KEY and cluster permissions
+    regression_test.go:514: terraform apply -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC Unavailable: check VIRTAX_API, TLS and timeout, then refresh
+    regression_test.go:515: terraform destroy -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC Unavailable: check VIRTAX_API, TLS and timeout, then refresh
+    regression_test.go:518: terraform state pull → exit 0
+    regression_test.go:521: terraform plan -out=p → exit 0
+    regression_test.go:521: terraform show -json p → exit 0
+    regression_test.go:522: terraform destroy -auto-approve → exit 0
+--- PASS: TestStateSurvivesRefusedAccess (24.54s)
+PASS

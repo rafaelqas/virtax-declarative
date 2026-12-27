@@ -1,0 +1,8 @@
+=== RUN   TestF06_BusyDisk
+    regression_test.go:411: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:412: terraform apply -auto-approve → exit 0
+    regression_test.go:413: terraform plan -out=p → exit 0
+    regression_test.go:413: terraform show -json p → exit 0
+    regression_test.go:414: terraform destroy -auto-approve → exit 0
+--- PASS: TestF06_BusyDisk (4.00s)
+PASS

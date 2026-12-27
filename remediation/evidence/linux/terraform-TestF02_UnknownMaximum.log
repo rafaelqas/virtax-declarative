@@ -1,0 +1,6 @@
+=== RUN   TestF02_UnknownMaximum
+    regression_test.go:187: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:188: terraform apply -auto-approve → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 24, in resource "virtax_machine" "vm": 24: max_memory_bytes = terraform_data.most.output Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1600000000 is between two steps: use 1476395008 or 1610612736.
+    regression_test.go:193: terraform destroy -auto-approve → exit 0
+--- PASS: TestF02_UnknownMaximum (2.37s)
+PASS

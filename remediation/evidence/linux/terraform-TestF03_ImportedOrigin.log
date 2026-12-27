@@ -1,0 +1,30 @@
+=== RUN   TestF03_ImportedOrigin
+    regression_test.go:233: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:234: terraform apply -auto-approve → exit 0
+    regression_test.go:237: terraform state rm virtax_disk.boot → exit 0
+    regression_test.go:238: terraform import virtax_disk.boot dsk_1 → exit 0
+    regression_test.go:237: terraform state rm virtax_machine.vm → exit 0
+    regression_test.go:238: terraform import virtax_machine.vm mch_2 → exit 0
+    regression_test.go:237: terraform state rm virtax_machine.fork → exit 0
+    regression_test.go:238: terraform import virtax_machine.fork mch_6 → exit 0
+    regression_test.go:237: terraform state rm virtax_point.warm → exit 0
+    regression_test.go:238: terraform import virtax_point.warm pnt_4 → exit 0
+    regression_test.go:237: terraform state rm virtax_disk.clone → exit 0
+    regression_test.go:238: terraform import virtax_disk.clone dsk_5 → exit 0
+    regression_test.go:250: terraform plan → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:251: terraform apply -auto-approve → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:250: terraform plan → exit 1: Error: Refusing to replace an imported machine with virtax_machine.fork, on main.tf line 36, in resource "virtax_machine" "fork": 36: resource "virtax_machine" "fork" { This machine was imported to be kept, and the configuration would destroy and recreate it: point_id: Virtax does not report which Point a machine was forked from, so this cannot be verified. Omit it Nothing was planned. To keep the machine, make the c
+    regression_test.go:251: terraform apply -auto-approve → exit 1: Error: Refusing to replace an imported machine with virtax_machine.fork, on main.tf line 36, in resource "virtax_machine" "fork": 36: resource "virtax_machine" "fork" { This machine was imported to be kept, and the configuration would destroy and recreate it: point_id: Virtax does not report which Point a machine was forked from, so this cannot be verified. Omit it Nothing was planned. To keep the machine, make the c
+    regression_test.go:250: terraform plan → exit 1: Error: Imported disk has unknown origin with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Omit source arguments to keep the imported disk. Adding a source would replace it.
+    regression_test.go:251: terraform apply -auto-approve → exit 1: Error: Imported disk has unknown origin with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Omit source arguments to keep the imported disk. Adding a source would replace it.
+    regression_test.go:256: terraform plan -out=p → exit 0
+    regression_test.go:256: terraform show -json p → exit 0
+    regression_test.go:257: terraform apply -auto-approve → exit 0
+    regression_test.go:263: terraform plan → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:266: terraform destroy -auto-approve -target=virtax_machine.fork → exit 0: Warning: Resource targeting is in effect You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration. The -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message
+    regression_test.go:268: terraform apply -auto-approve → exit 0
+    regression_test.go:269: terraform plan -out=p → exit 0
+    regression_test.go:269: terraform show -json p → exit 0
+    regression_test.go:270: terraform destroy -auto-approve → exit 0
+--- PASS: TestF03_ImportedOrigin (17.28s)
+PASS

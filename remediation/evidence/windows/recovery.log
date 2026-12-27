@@ -1,0 +1,7 @@
+verify exit 1 FAILED | the fork runs another process than the source | leftovers 8
+tracked 7
+compare before cleanup exit 1
+Plan: 0 to add, 0 to change, 7 to destroy.
+Destroy complete! Resources: 7 destroyed.
+compare after cleanup exit 0
+

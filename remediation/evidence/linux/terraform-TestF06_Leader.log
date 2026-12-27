@@ -1,0 +1,8 @@
+=== RUN   TestF06_Leader
+    regression_test.go:391: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:392: terraform apply -auto-approve → exit 0
+    regression_test.go:399: terraform apply -auto-approve → exit 0
+    regression_test.go:401: terraform destroy -auto-approve → exit 0
+    regression_test.go:403: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC Unavailable: the control plane has no leader right now. Nothing was changed. Retry when the cluster is healthy
+--- PASS: TestF06_Leader (15.11s)
+PASS

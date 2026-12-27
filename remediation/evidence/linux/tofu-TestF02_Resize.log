@@ -1,0 +1,24 @@
+=== RUN   TestF02_Resize
+    regression_test.go:201: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:202: tofu apply -auto-approve → exit 0
+    regression_test.go:206: tofu plan -out=p → exit 0
+    regression_test.go:206: tofu show -json p → exit 0
+    regression_test.go:209: tofu apply -auto-approve → exit 0
+    regression_test.go:210: tofu plan -out=p → exit 0
+    regression_test.go:210: tofu show -json p → exit 0
+    regression_test.go:206: tofu plan -out=p → exit 0
+    regression_test.go:206: tofu show -json p → exit 0
+    regression_test.go:209: tofu apply -auto-approve → exit 0
+    regression_test.go:210: tofu plan -out=p → exit 0
+    regression_test.go:210: tofu show -json p → exit 0
+    regression_test.go:206: tofu plan -out=p → exit 0
+    regression_test.go:206: tofu show -json p → exit 0
+    regression_test.go:209: tofu apply -auto-approve → exit 0
+    regression_test.go:210: tofu plan -out=p → exit 0
+    regression_test.go:210: tofu show -json p → exit 0
+    regression_test.go:215: tofu apply -auto-approve → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 24, in resource "virtax_machine" "vm": 24: max_memory_bytes = 2147483648 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1500000000. 2147483648 is between two steps: use 2036870912 or 2171088640.
+    regression_test.go:218: tofu apply -auto-approve → exit 1: Error: Memory off step with virtax_machine.vm, on main.tf line 21, in resource "virtax_machine" "vm": 21: memory_bytes = 1000000000 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1000000000 is between two steps: use 939524096 or 1073741824.
+    regression_test.go:220: tofu apply -auto-approve → exit 1: Error: Shape exceeds limit with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { CPU count must fit uint32. Requested size must fit the maximums.
+    regression_test.go:226: tofu destroy -auto-approve → exit 0
+--- PASS: TestF02_Resize (7.34s)
+PASS

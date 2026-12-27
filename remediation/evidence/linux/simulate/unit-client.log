@@ -1,0 +1,5 @@
+=== RUN   TestEndpoints
+--- PASS: TestEndpoints (0.00s)
+=== RUN   TestBearer
+--- PASS: TestBearer (0.00s)
+PASS

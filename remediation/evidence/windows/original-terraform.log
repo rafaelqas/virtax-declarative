@@ -1,0 +1,58 @@
+=== RUN   TestCLI
+    cli_test.go:78: terraform init → 0 (2.739s)
+    cli_test.go:79: terraform validate → 0 (1.452s)
+    cli_test.go:80: terraform providers schema -json → 0 (1.249s)
+    cli_test.go:81: terraform plan -detailed-exitcode → 2 (1.464s)
+    cli_test.go:82: terraform apply -auto-approve → 0 (1.698s)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (1.322s)
+    cli_test.go:82: terraform apply -auto-approve → 0 (1.562s)
+    cli_test.go:81: terraform plan -detailed-exitcode → 2 (1.213s)
+    cli_test.go:82: terraform apply -auto-approve → 0 (1.64s)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (1.105s)
+    cli_test.go:81: terraform plan -detailed-exitcode → 1 (1.063s)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (905ms)
+    cli_test.go:131: terraform state rm virtax_network.private → 0 (1.114s)
+    cli_test.go:132: terraform import virtax_network.private net_3 → 0 (888ms)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (1.017s)
+    cli_test.go:131: terraform state rm virtax_machine.source → 0 (1.447s)
+    cli_test.go:132: terraform import virtax_machine.source mch_4 → 0 (902ms)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (1.194s)
+    cli_test.go:131: terraform state rm virtax_point.warm → 0 (1.137s)
+    cli_test.go:132: terraform import virtax_point.warm pnt_6 → 0 (733ms)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (990ms)
+    cli_test.go:127: terraform plan → 1 (865ms)
+    cli_test.go:131: terraform state rm virtax_disk.scratch → 0 (1.021s)
+    cli_test.go:132: terraform import virtax_disk.scratch dsk_2 → 0 (834ms)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (952ms)
+    cli_test.go:135: terraform apply -auto-approve -var=extra_bytes=2147483648 → 0 (1.116s)
+    cli_test.go:136: terraform plan → 1 (897ms)
+    cli_test.go:82: terraform apply -auto-approve → 0 (1.189s)
+    cli_test.go:81: terraform plan -detailed-exitcode → 0 (1.001s)
+    cli_test.go:157: [apply -auto-approve -var=revision=next]: exit status 1, expected 0
+        virtax_network.private: Refreshing state... [id=net_3]
+        virtax_disk.scratch: Refreshing state... [id=dsk_2]
+        virtax_disk.base: Refreshing state... [id=dsk_1]
+        virtax_machine.source: Refreshing state... [id=mch_4]
+        virtax_point.warm: Refreshing state... [id=pnt_6]
+
+        Planning failed. Terraform encountered an error while generating this plan.
+
+
+        Error: Refusing to replace an imported point
+
+          with virtax_point.warm,
+          on main.tf line 57, in resource "virtax_point" "warm":
+          57: resource "virtax_point" "warm" {
+
+        This point was imported to be kept, and the configuration would destroy and
+        recreate it:
+
+          revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it
+
+        Nothing was planned. To keep the point, make the configuration match. To
+        replace it on purpose, make the configuration match first, destroy it with
+        -target and its address, then restore the argument and apply.
+--- FAIL: TestCLI (39.30s)
+FAIL
+FAIL	virtax-declarative/internal/acceptance	39.538s
+FAIL

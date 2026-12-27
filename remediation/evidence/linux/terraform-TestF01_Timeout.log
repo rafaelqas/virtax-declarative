@@ -1,0 +1,20 @@
+=== RUN   TestF01_Timeout
+    regression_test.go:116: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:117: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { operation timed out or was canceled, refresh state before retrying. disk dsk_1 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untaint).
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:121: terraform untaint virtax_disk.boot → exit 0
+    regression_test.go:123: terraform plan -out=p → exit 0
+    regression_test.go:123: terraform show -json p → exit 0
+    regression_test.go:117: terraform apply -auto-approve → exit 1: Error: Virtax machine created, completion unconfirmed with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { operation timed out or was canceled, refresh state before retrying. machine mch_2 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untain
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:121: terraform untaint virtax_machine.vm → exit 0
+    regression_test.go:123: terraform plan -out=p → exit 0
+    regression_test.go:123: terraform show -json p → exit 0
+    regression_test.go:117: terraform apply -auto-approve → exit 1: Error: Virtax point created, completion unconfirmed with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { operation timed out or was canceled, refresh state before retrying. point pnt_4 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untaint).
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:121: terraform untaint virtax_point.warm → exit 0
+    regression_test.go:123: terraform plan -out=p → exit 0
+    regression_test.go:123: terraform show -json p → exit 0
+    regression_test.go:127: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01_Timeout (14.08s)
+PASS

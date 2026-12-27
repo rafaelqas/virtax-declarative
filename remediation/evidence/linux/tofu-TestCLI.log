@@ -1,0 +1,38 @@
+=== RUN   TestCLI
+    cli_test.go:29: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    cli_test.go:30: tofu validate → exit 0
+    cli_test.go:31: tofu providers schema -json → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 2
+    cli_test.go:33: tofu apply -auto-approve → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:33: tofu apply -auto-approve → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 2
+    cli_test.go:33: tofu apply -auto-approve → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 1: Error: Cannot read Virtax network with virtax_network.private, on main.tf line 36, in resource "virtax_network" "private": 36: resource "virtax_network" "private" { Virtax RPC PermissionDenied: check VIRTAX_API_KEY and cluster permissions Error: Cannot read Virtax disk with virtax_disk.base, on main.tf line 42, in resource "virtax_disk" "base": 42: resource "virtax_disk" "base" { Virtax RPC PermissionDenied: check VI
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:82: tofu state rm virtax_network.private → exit 0
+    cli_test.go:83: tofu import virtax_network.private net_3 → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:82: tofu state rm virtax_machine.source → exit 0
+    cli_test.go:83: tofu import virtax_machine.source mch_4 → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:82: tofu state rm virtax_point.warm → exit 0
+    cli_test.go:83: tofu import virtax_point.warm pnt_6 → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:78: tofu plan → exit 1: Error: Disk origin removed with virtax_disk.scratch, on main.tf line 80, in resource "virtax_disk" "scratch": 80: resource "virtax_disk" "scratch" { Keep the original source in configuration. A replacement requires an explicit origin.
+    cli_test.go:82: tofu state rm virtax_disk.scratch → exit 0
+    cli_test.go:83: tofu import virtax_disk.scratch dsk_1 → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:86: tofu apply -auto-approve -var=extra_bytes=2147483648 → exit 0
+    cli_test.go:87: tofu plan → exit 1: Error: Disk shrink rejected with virtax_disk.scratch, on main.tf line 80, in resource "virtax_disk" "scratch": 80: resource "virtax_disk" "scratch" { size_bytes cannot be smaller than current capacity.
+    cli_test.go:33: tofu apply -auto-approve → exit 0
+    cli_test.go:32: tofu plan -detailed-exitcode → exit 0
+    cli_test.go:111: tofu apply -auto-approve -var=revision=next → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 58, in resource "virtax_point" "warm": 58: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    cli_test.go:116: tofu destroy -auto-approve -target=virtax_point.warm → exit 0: Warning: Resource targeting is in effect You are creating a plan with either the -target option or the -exclude option, which means that the result of this plan may not represent all of the changes requested by the current configuration. The -target and -exclude options are not for routine use, and are provided only for exceptional situations such as recovering from errors or mistakes, or when OpenTofu specifically s
+    cli_test.go:117: tofu apply -auto-approve -var=revision=next → exit 0
+    cli_test.go:119: tofu apply -auto-approve -var=revision=last → exit 0
+    cli_test.go:120: tofu plan -detailed-exitcode -var=revision=last → exit 0
+    cli_test.go:128: tofu destroy -auto-approve -var=revision=last → exit 0
+--- PASS: TestCLI (24.53s)
+PASS

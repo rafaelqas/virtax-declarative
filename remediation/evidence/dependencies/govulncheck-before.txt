@@ -1,0 +1,242 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-7052
+    Excessive CPU usage in ReverseProxy when forwarding many trailers in
+    net/http/httputil
+  More info: https://pkg.go.dev/vuln/GO-2026-7052
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.51.0
+    Fixed in: golang.org/x/net@v0.64.0
+    Example traces found:
+      #1: main.go:16:12: virtax.main calls log.Fatal, which eventually calls http2.responseWriterState.writeChunk
+
+Vulnerability #2: GO-2026-7051
+    Excessive CPU consumption in IDNA processing in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7051
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.51.0
+    Fixed in: golang.org/x/net@v0.64.0
+    Example traces found:
+      #1: main.go:13:32: virtax.main calls providerserver.Serve, which eventually calls idna.Profile.ToASCII
+      #2: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls idna.Profile.ToUnicode
+
+Vulnerability #3: GO-2026-6617
+    HTTP/2 server crash due to HPACK encoder race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.51.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ConnectionError.Error
+      #2: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ErrCode.String
+      #3: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameHeader.String
+      #4: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameType.String
+      #5: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrame
+      #6: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WritePing
+      #12: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettings
+      #14: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.Setting.String
+      #17: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.SettingID.String
+      #18: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.SettingsFrame.ForeachSetting
+      #19: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.StreamError.Error
+      #20: main.go:16:12: virtax.main calls log.Fatal, which eventually calls http2.chunkWriter.Write
+      #21: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.connError.Error
+      #22: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.duplicatePseudoHeaderError.Error
+      #23: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldNameError.Error
+      #24: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldValueError.Error
+      #25: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.pseudoHeaderError.Error
+
+Vulnerability #4: GO-2026-6612
+    Double flow control refund on HTTP/2 server streams in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.51.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ConnectionError.Error
+      #2: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ErrCode.String
+      #3: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameHeader.String
+      #4: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameType.String
+      #5: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrame
+      #6: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WritePing
+      #12: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettings
+      #14: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.Setting.String
+      #17: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.SettingID.String
+      #18: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.SettingsFrame.ForeachSetting
+      #19: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.StreamError.Error
+      #20: main.go:16:12: virtax.main calls log.Fatal, which eventually calls http2.chunkWriter.Write
+      #21: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.connError.Error
+      #22: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.duplicatePseudoHeaderError.Error
+      #23: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldNameError.Error
+      #24: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldValueError.Error
+      #25: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.pseudoHeaderError.Error
+
+Vulnerability #5: GO-2026-6611
+    Excessive CPU consumption from repeated initial window changes in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.51.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ConnectionError.Error
+      #2: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ErrCode.String
+      #3: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameHeader.String
+      #4: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameType.String
+      #5: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrame
+      #6: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WritePing
+      #12: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettings
+      #14: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.Setting.String
+      #17: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.SettingID.String
+      #18: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.SettingsFrame.ForeachSetting
+      #19: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.StreamError.Error
+      #20: main.go:16:12: virtax.main calls log.Fatal, which eventually calls http2.chunkWriter.Write
+      #21: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.connError.Error
+      #22: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.duplicatePseudoHeaderError.Error
+      #23: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldNameError.Error
+      #24: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldValueError.Error
+      #25: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.pseudoHeaderError.Error
+
+Vulnerability #6: GO-2026-6603
+    HTTP/2 server memory exhaustion due to Trailer headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.51.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+      #1: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ConnectionError.Error
+      #2: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.ErrCode.String
+      #3: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameHeader.String
+      #4: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.FrameType.String
+      #5: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrame
+      #6: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameForHeader
+      #7: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.ReadFrameHeader
+      #8: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteContinuation
+      #9: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteGoAway
+      #10: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteHeaders
+      #11: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WritePing
+      #12: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteRSTStream
+      #13: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettings
+      #14: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteSettingsAck
+      #15: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.Framer.WriteWindowUpdate
+      #16: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.Setting.String
+      #17: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.SettingID.String
+      #18: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls http2.SettingsFrame.ForeachSetting
+      #19: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.StreamError.Error
+      #20: main.go:16:12: virtax.main calls log.Fatal, which eventually calls http2.chunkWriter.Write
+      #21: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.connError.Error
+      #22: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.duplicatePseudoHeaderError.Error
+      #23: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldNameError.Error
+      #24: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.headerFieldValueError.Error
+      #25: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls http2.pseudoHeaderError.Error
+
+Vulnerability #7: GO-2026-6443
+    Server panic via missing authority or Host headers in google.golang.org/grpc
+  More info: https://pkg.go.dev/vuln/GO-2026-6443
+  Module: google.golang.org/grpc
+    Found in: google.golang.org/grpc@v1.81.1
+    Fixed in: google.golang.org/grpc@v1.82.2
+    Example traces found:
+      #1: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls transport.http2Server.HandleStreams
+
+Vulnerability #8: GO-2026-6348
+    Heap Memory Exhaustion (OOM) via HTTP/2 DATA Frame Fragmentation in
+    google.golang.org/grpc
+  More info: https://pkg.go.dev/vuln/GO-2026-6348
+  Module: google.golang.org/grpc
+    Found in: google.golang.org/grpc@v1.81.1
+    Fixed in: google.golang.org/grpc@v1.83.1
+    Example traces found:
+      #1: internal/proto/control/machine/machine_grpc.pb.go:292:34: machine.machineClient.Moving calls grpc.clientStream.SendMsg, which eventually calls mem.BufferSlice.MaterializeToBuffer
+      #2: internal/proto/control/machine/machine_grpc.pb.go:292:34: machine.machineClient.Moving calls grpc.clientStream.SendMsg, which eventually calls mem.IsBelowBufferPoolingThreshold
+      #3: internal/proto/control/machine/machine_grpc.pb.go:292:34: machine.machineClient.Moving calls grpc.clientStream.SendMsg, which eventually calls mem.NewBuffer
+      #4: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls mem.ReadAll
+      #5: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.Close
+      #6: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.Header
+      #7: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.Read
+      #8: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.RecvCompress
+      #9: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.TrailersOnly
+      #10: internal/proto/cluster/changes.pb.go:10019:50: cluster.file_virtax_cluster_changes_proto_rawDescGZIP calls sync.Once.Do, which eventually calls transport.NewHTTP2Client
+      #11: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls transport.NewServerTransport
+      #12: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ServerStream.Read
+      #13: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.Stream.ReadMessageHeader
+      #14: internal/client/client.go:87:53: client.Client.Close calls grpc.ClientConn.Close, which eventually calls transport.http2Client.Close
+      #15: internal/client/client.go:87:53: client.Client.Close calls grpc.ClientConn.Close, which eventually calls transport.http2Client.GracefulClose
+      #16: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.http2Client.NewStream
+      #17: internal/double/double.go:106:39: double.Server.Close calls grpc.Server.Stop, which eventually calls transport.http2Server.Close
+      #18: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls transport.http2Server.HandleStreams
+
+Vulnerability #9: GO-2026-6061
+    Vulnerabilities in the xDS RBAC authorization engine and the HTTP/2
+    transport server implementation in google.golang.org/grpc
+  More info: https://pkg.go.dev/vuln/GO-2026-6061
+  Module: google.golang.org/grpc
+    Found in: google.golang.org/grpc@v1.81.1
+    Fixed in: google.golang.org/grpc@v1.82.1
+    Example traces found:
+      #1: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.Close
+      #2: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.Header
+      #3: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.Read
+      #4: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.RecvCompress
+      #5: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.TrailersOnly
+      #6: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ClientStream.Write
+      #7: internal/proto/cluster/changes.pb.go:10019:50: cluster.file_virtax_cluster_changes_proto_rawDescGZIP calls sync.Once.Do, which eventually calls transport.NewHTTP2Client
+      #8: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls transport.NewServerTransport
+      #9: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.ServerStream.Read
+      #10: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.Stream.ReadMessageHeader
+      #11: internal/client/client.go:87:53: client.Client.Close calls grpc.ClientConn.Close, which eventually calls transport.http2Client.Close
+      #12: internal/client/client.go:87:53: client.Client.Close calls grpc.ClientConn.Close, which eventually calls transport.http2Client.GracefulClose
+      #13: internal/proto/control/machine/machine_grpc.pb.go:295:36: machine.machineClient.Moving calls grpc.clientStream.CloseSend, which eventually calls transport.http2Client.NewStream
+      #14: internal/double/double.go:106:39: double.Server.Close calls grpc.Server.Stop, which eventually calls transport.http2Server.Drain
+      #15: internal/double/double.go:102:2: double.Server.Listen calls grpc.Server.Serve, which eventually calls transport.http2Server.HandleStreams
+
+Vulnerability #10: GO-2026-5970
+    Infinite loop on invalid input in golang.org/x/text
+  More info: https://pkg.go.dev/vuln/GO-2026-5970
+  Module: golang.org/x/text
+    Found in: golang.org/x/text@v0.34.0
+    Fixed in: golang.org/x/text@v0.39.0
+    Example traces found:
+      #1: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls norm.Form.Bytes
+      #2: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls norm.Form.IsNormalString
+      #3: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls norm.Form.QuickSpan
+      #4: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls norm.Form.String
+
+Vulnerability #11: GO-2026-5026
+    Invoking failure to reject ASCII-only Punycode-encoded labels in
+    golang.org/x/net/idna
+  More info: https://pkg.go.dev/vuln/GO-2026-5026
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.51.0
+    Fixed in: golang.org/x/net@v0.57.0
+    Example traces found:
+      #1: main.go:13:32: virtax.main calls providerserver.Serve, which eventually calls idna.Profile.ToASCII
+      #2: internal/double/double.go:525:42: double.machines.Create calls fmt.Sprintf, which eventually calls idna.Profile.ToUnicode
+
+Your code is affected by 11 vulnerabilities from 3 modules.
+This scan also found 3 vulnerabilities in packages you import and 10
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.

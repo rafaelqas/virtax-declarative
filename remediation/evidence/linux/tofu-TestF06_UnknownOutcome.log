@@ -1,0 +1,10 @@
+=== RUN   TestF06_UnknownOutcome
+    regression_test.go:371: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:372: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { outcome unknown for creation_id cb99c46e4cce5865a1a2f58b0e758c73. The object may still appear. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID (or terraform import) for a confirmed match. No create retry was sent
+    regression_test.go:382: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { resource_key already present in this stack: dsk_1. No create was sent. If this is what an earlier apply left behind, inspect it and use tofu import ADDRESS ID (or terraform import). If this replaces it with create_before_destroy, give the new object its own resource_key
+    regression_test.go:384: tofu import virtax_disk.data dsk_1 → exit 0
+    regression_test.go:385: tofu plan -out=p → exit 0
+    regression_test.go:385: tofu show -json p → exit 0
+    regression_test.go:386: tofu destroy -auto-approve → exit 0
+--- PASS: TestF06_UnknownOutcome (9.78s)
+PASS

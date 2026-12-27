@@ -64,7 +64,7 @@ The check stops and removes nothing. Machines may still be running and using the
 3. If growth had started, also `export TF_VAR_extra_bytes=2147483648`.
 4. Compare `tofu state list` with `leftovers`. An object of this run that is missing from the state can be imported, see [Import](resources.md#import). Fork, clone and scratch need their origin arguments removed from this directory's `main.tf` first.
 5. Review `tofu plan -destroy`, then run `tofu destroy`. It only removes what the state holds.
-6. Ask the server again. This reads only, and exits 0 when nothing is left and nothing else changed:
+6. Ask the server again. This reads only, and exits 0 when nothing is left and nothing else changed. Through a tunnel add `--tunnel`:
 
    ```sh
    python3 ../../scripts/verify.py --compare "$PWD"

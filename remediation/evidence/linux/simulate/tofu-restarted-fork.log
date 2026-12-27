@@ -1,0 +1,68 @@
+Working directory: /tmp/tofu-simulate-restarted-fork/virtax-simulated-3665e5_6/live-20261227t043948z-c3b3b268
+{"at": "2026-12-27T04:39:48+00:00", "step": "prepare", "what": "provider binary", "sha256": "827d77dd2e17320a606391e29436f048aaf1d2e136b2146afb58f171963cadb7", "prebuilt": true}
+{"at": "2026-12-27T04:39:48+00:00", "step": "prepare", "what": "command", "command": "tofu version", "code": 0, "output": "001.txt"}
+{"at": "2026-12-27T04:39:48+00:00", "step": "prepare", "what": "cli", "version": "OpenTofu v1.13.13"}
+{"at": "2026-12-27T04:39:49+00:00", "step": "prepare", "what": "command", "command": "tofu init", "code": 0, "output": "002.txt"}
+{"at": "2026-12-27T04:39:49+00:00", "step": "prepare", "what": "command", "command": "tofu validate", "code": 0, "output": "003.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "prepare", "what": "command", "command": "tofu providers schema -json", "code": 0, "output": "004.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx version --json", "code": 0, "output": "005.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "vx", "release": "v0.1.21", "commit": "double"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "006.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "007.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "008.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "009.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "010.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "011.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "012.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "013.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "baseline", "objects": 5, "sha256": "b478c541d1863b1e0f0906d10a0d6684f61d958f381559f148161341033ef628"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "014.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "015.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "016.txt"}
+{"at": "2026-12-27T04:39:50+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "017.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "command", "command": "tofu plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "018.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "command", "command": "tofu show -json private/check.tfplan", "code": 0, "output": "019.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "planned", "changes": {"virtax_disk.base": ["create"], "virtax_disk.clone": ["create"], "virtax_disk.scratch": ["create"], "virtax_machine.fork": ["create"], "virtax_machine.source": ["create"], "virtax_network.private": ["create"], "virtax_point.warm": ["create"]}}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "020.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "021.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "022.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "023.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "look around", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "seed the source", "what": "command", "command": "vx --json network list", "code": 0, "output": "024.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "seed the source", "what": "command", "command": "vx --json disk list", "code": 0, "output": "025.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "seed the source", "what": "command", "command": "vx --json machine list", "code": 0, "output": "026.txt"}
+{"at": "2026-12-27T04:39:51+00:00", "step": "seed the source", "what": "command", "command": "vx --json point list", "code": 0, "output": "027.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "tofu apply -auto-approve -target=virtax_machine.source", "code": 0, "output": "028.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx --json network list", "code": 0, "output": "029.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx --json disk list", "code": 0, "output": "030.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx --json machine list", "code": 0, "output": "031.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx --json point list", "code": 0, "output": "032.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "tofu output -raw source_id", "code": 0, "output": "033.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "034.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw SET continuity live-20261227t043948z-c3b3b268", "code": 0, "output": "035.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- stat -f -c %T /var/lib", "code": 0, "output": "036.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "guest storage", "filesystem": "ext2/ext3"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- sh -c printf %s 'captured' > /var/lib/virtax-check && sync", "code": 0, "output": "037.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "038.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "fork", "what": "command", "command": "vx --json network list", "code": 0, "output": "039.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "fork", "what": "command", "command": "vx --json disk list", "code": 0, "output": "040.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "fork", "what": "command", "command": "vx --json machine list", "code": 0, "output": "041.txt"}
+{"at": "2026-12-27T04:39:53+00:00", "step": "fork", "what": "command", "command": "vx --json point list", "code": 0, "output": "042.txt"}
+{"at": "2026-12-27T04:39:55+00:00", "step": "fork", "what": "command", "command": "tofu apply -auto-approve", "code": 0, "output": "043.txt"}
+{"at": "2026-12-27T04:39:55+00:00", "step": "fork", "what": "command", "command": "vx --json network list", "code": 0, "output": "044.txt"}
+{"at": "2026-12-27T04:39:55+00:00", "step": "fork", "what": "command", "command": "vx --json disk list", "code": 0, "output": "045.txt"}
+{"at": "2026-12-27T04:39:55+00:00", "step": "fork", "what": "command", "command": "vx --json machine list", "code": 0, "output": "046.txt"}
+{"at": "2026-12-27T04:39:55+00:00", "step": "fork", "what": "command", "command": "vx --json point list", "code": 0, "output": "047.txt"}
+{"at": "2026-12-27T04:39:55+00:00", "step": "fork", "what": "command", "command": "tofu output -raw fork_id", "code": 0, "output": "048.txt"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "fork", "what": "command", "command": "tofu state pull", "code": 0, "output": "049.txt"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "fork", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "050.txt"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "fork", "what": "failed: the fork runs another process than the source"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "summary", "what": "proved: The API key is in no file this run wrote", "claim": "no-credential-written"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "summary", "what": "command", "command": "vx --json network list", "code": 0, "output": "051.txt"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "summary", "what": "command", "command": "vx --json disk list", "code": 0, "output": "052.txt"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "summary", "what": "command", "command": "vx --json machine list", "code": 0, "output": "053.txt"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "summary", "what": "command", "command": "vx --json point list", "code": 0, "output": "054.txt"}
+{"at": "2026-12-27T04:39:56+00:00", "step": "summary", "what": "leftovers", "objects": [{"id": "dsk_7", "kind": "disk", "origin": "this run"}, {"id": "dsk_2", "kind": "disk", "origin": "this run"}, {"id": "dsk_4", "kind": "disk", "origin": "this run"}, {"id": "dsk_5", "kind": "disk", "origin": "this run"}, {"id": "mch_3", "kind": "machine", "origin": "this run"}, {"id": "mch_8", "kind": "machine", "origin": "this run"}, {"id": "net_1", "kind": "network", "origin": "this run"}, {"id": "pnt_6", "kind": "point", "origin": "this run"}]}
+{"at": "2026-12-27T04:39:56+00:00", "step": "summary", "what": "FAILED", "error": "the fork runs another process than the source", "failed_at": "fork", "unproved": ["cleanup", "continuity", "drift-repaired", "external-preserved", "failed-create-tracked", "growth", "import-is-safe", "interrupted-create-tracked", "memory-isolation", "no-change", "shrink-refused", "source-continues", "state-survives-failures", "storage-isolation"]}
+Nothing was removed automatically. Follow "After a failure" in docs/demo.md with /tmp/tofu-simulate-restarted-fork/virtax-simulated-3665e5_6/live-20261227t043948z-c3b3b268
+{"scenario": "restarted-fork", "cli": "tofu", "exit": 1, "as_expected": true, "status": "FAILED", "failed_at": "fork", "error": "the fork runs another process than the source", "unproved": ["cleanup", "continuity", "drift-repaired", "external-preserved", "failed-create-tracked", "growth", "import-is-safe", "interrupted-create-tracked", "memory-isolation", "no-change", "shrink-refused", "source-continues", "state-survives-failures", "storage-isolation"], "leftovers": [{"id": "dsk_7", "kind": "disk", "origin": "this run"}, {"id": "dsk_2", "kind": "disk", "origin": "this run"}, {"id": "dsk_4", "kind": "disk", "origin": "this run"}, {"id": "dsk_5", "kind": "disk", "origin": "this run"}, {"id": "mch_3", "kind": "machine", "origin": "this run"}, {"id": "mch_8", "kind": "machine", "origin": "this run"}, {"id": "net_1", "kind": "network", "origin": "this run"}, {"id": "pnt_6", "kind": "point", "origin": "this run"}]}

@@ -1,0 +1,322 @@
+=== RUN   TestCLI
+    cli_test.go:29: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    cli_test.go:30: terraform validate → exit 0
+    cli_test.go:31: terraform providers schema -json → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 2
+    cli_test.go:33: terraform apply -auto-approve → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:33: terraform apply -auto-approve → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 2
+    cli_test.go:33: terraform apply -auto-approve → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 1: Error: Cannot read Virtax network with virtax_network.private, on main.tf line 36, in resource "virtax_network" "private": 36: resource "virtax_network" "private" { Virtax RPC PermissionDenied: check VIRTAX_API_KEY and cluster permissions Error: Cannot read Virtax disk with virtax_disk.base, on main.tf line 42, in resource "virtax_disk" "base": 42: resource "virtax_disk" "base" { Virtax RPC PermissionDenied: check VI
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:82: terraform state rm virtax_network.private → exit 0
+    cli_test.go:83: terraform import virtax_network.private net_2 → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:82: terraform state rm virtax_machine.source → exit 0
+    cli_test.go:83: terraform import virtax_machine.source mch_4 → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:82: terraform state rm virtax_point.warm → exit 0
+    cli_test.go:83: terraform import virtax_point.warm pnt_6 → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:78: terraform plan → exit 1: Error: Disk origin removed with virtax_disk.scratch, on main.tf line 80, in resource "virtax_disk" "scratch": 80: resource "virtax_disk" "scratch" { Keep the original source in configuration. A replacement requires an explicit origin.
+    cli_test.go:82: terraform state rm virtax_disk.scratch → exit 0
+    cli_test.go:83: terraform import virtax_disk.scratch dsk_3 → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:86: terraform apply -auto-approve -var=extra_bytes=2147483648 → exit 0
+    cli_test.go:87: terraform plan → exit 1: Error: Disk shrink rejected with virtax_disk.scratch, on main.tf line 80, in resource "virtax_disk" "scratch": 80: resource "virtax_disk" "scratch" { size_bytes cannot be smaller than current capacity.
+    cli_test.go:33: terraform apply -auto-approve → exit 0
+    cli_test.go:32: terraform plan -detailed-exitcode → exit 0
+    cli_test.go:111: terraform apply -auto-approve -var=revision=next → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 58, in resource "virtax_point" "warm": 58: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    cli_test.go:116: terraform destroy -auto-approve -target=virtax_point.warm → exit 0: Warning: Resource targeting is in effect You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration. The -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message
+    cli_test.go:117: terraform apply -auto-approve -var=revision=next → exit 0
+    cli_test.go:119: terraform apply -auto-approve -var=revision=last → exit 0
+    cli_test.go:120: terraform plan -detailed-exitcode -var=revision=last → exit 0
+    cli_test.go:128: terraform destroy -auto-approve -var=revision=last → exit 0
+--- PASS: TestCLI (43.79s)
+=== RUN   TestF01_FailedImage
+    regression_test.go:78: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:79: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax could not make this disk, or cannot vouch for it. For an image, check its name and tag, that the cluster can reach the registry, and the CPU architecture. vx disk get shows the server's reason. disk dsk_1 exists and stays in state as tainted: the ne
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:82: terraform apply -auto-approve → exit 0: Warning: Virtax disk dsk_1 needs attention with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax reports that this disk failed or cannot be vouched for. Inspect it with vx disk get before relying on it. Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+    regression_test.go:85: terraform plan -out=p → exit 0
+    regression_test.go:85: terraform show -json p → exit 0
+    regression_test.go:86: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01_FailedImage (5.46s)
+=== RUN   TestF01_TransientErrors
+=== RUN   TestF01_TransientErrors/unavailable
+    regression_test.go:94: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:95: terraform apply -auto-approve → exit 0
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:97: terraform plan -out=p → exit 0
+    regression_test.go:97: terraform show -json p → exit 0
+    regression_test.go:98: terraform destroy -auto-approve → exit 0
+=== RUN   TestF01_TransientErrors/stale
+    regression_test.go:94: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:95: terraform apply -auto-approve → exit 0
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:97: terraform plan -out=p → exit 0
+    regression_test.go:97: terraform show -json p → exit 0
+    regression_test.go:98: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01_TransientErrors (13.44s)
+    --- PASS: TestF01_TransientErrors/unavailable (7.52s)
+    --- PASS: TestF01_TransientErrors/stale (5.92s)
+=== RUN   TestF01_Timeout
+    regression_test.go:116: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:117: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { operation timed out or was canceled, refresh state before retrying. disk dsk_1 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untaint).
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:121: terraform untaint virtax_disk.boot → exit 0
+    regression_test.go:123: terraform plan -out=p → exit 0
+    regression_test.go:123: terraform show -json p → exit 0
+    regression_test.go:117: terraform apply -auto-approve → exit 1: Error: Virtax machine created, completion unconfirmed with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { operation timed out or was canceled, refresh state before retrying. machine mch_2 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untain
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:121: terraform untaint virtax_machine.vm → exit 0
+    regression_test.go:123: terraform plan -out=p → exit 0
+    regression_test.go:123: terraform show -json p → exit 0
+    regression_test.go:117: terraform apply -auto-approve → exit 1: Error: Virtax point created, completion unconfirmed with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { operation timed out or was canceled, refresh state before retrying. point pnt_4 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untaint).
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:121: terraform untaint virtax_point.warm → exit 0
+    regression_test.go:123: terraform plan -out=p → exit 0
+    regression_test.go:123: terraform show -json p → exit 0
+    regression_test.go:127: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01_Timeout (18.00s)
+=== RUN   TestF01_Interrupt
+=== RUN   TestF01_Interrupt/settling
+    regression_test.go:135: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:152: terraform apply -auto-approve (interrupted) → exit 1: Error: execution halted Error: execution halted Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { operation timed out or was canceled, refresh state before retrying. disk dsk_1 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with to
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:161: terraform destroy -auto-approve → exit 0
+=== RUN   TestF01_Interrupt/unanswered
+    regression_test.go:135: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:152: terraform apply -auto-approve (interrupted) → exit 1: Error: execution halted Error: execution halted Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { operation timed out or was canceled, refresh state before retrying. disk dsk_1 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with to
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:161: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01_Interrupt (8.44s)
+    --- PASS: TestF01_Interrupt/settling (4.14s)
+    --- PASS: TestF01_Interrupt/unanswered (4.30s)
+=== RUN   TestF02_MaximumOffStep
+    regression_test.go:169: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:171: terraform plan → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 22, in resource "virtax_machine" "vm": 22: max_memory_bytes = 1600000000 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1600000000 is between two steps: use 1476395008 or 1610612736.
+    regression_test.go:172: terraform apply -auto-approve → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 22, in resource "virtax_machine" "vm": 22: max_memory_bytes = 1600000000 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1600000000 is between two steps: use 1476395008 or 1610612736.
+    regression_test.go:176: terraform plan → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 21, in resource "virtax_machine" "vm": 21: max_memory_bytes = 1600000000 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1600000000 is between two steps: use 1476395008 or 1610612736.
+    regression_test.go:179: terraform apply -auto-approve → exit 0
+    regression_test.go:180: terraform plan -out=p → exit 0
+    regression_test.go:180: terraform show -json p → exit 0
+    regression_test.go:181: terraform destroy -auto-approve → exit 0
+--- PASS: TestF02_MaximumOffStep (6.28s)
+=== RUN   TestF02_UnknownMaximum
+    regression_test.go:187: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:188: terraform apply -auto-approve → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 24, in resource "virtax_machine" "vm": 24: max_memory_bytes = terraform_data.most.output Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1600000000 is between two steps: use 1476395008 or 1610612736.
+    regression_test.go:193: terraform destroy -auto-approve → exit 0
+--- PASS: TestF02_UnknownMaximum (2.79s)
+=== RUN   TestF02_Resize
+    regression_test.go:201: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:202: terraform apply -auto-approve → exit 0
+    regression_test.go:206: terraform plan -out=p → exit 0
+    regression_test.go:206: terraform show -json p → exit 0
+    regression_test.go:209: terraform apply -auto-approve → exit 0
+    regression_test.go:210: terraform plan -out=p → exit 0
+    regression_test.go:210: terraform show -json p → exit 0
+    regression_test.go:206: terraform plan -out=p → exit 0
+    regression_test.go:206: terraform show -json p → exit 0
+    regression_test.go:209: terraform apply -auto-approve → exit 0
+    regression_test.go:210: terraform plan -out=p → exit 0
+    regression_test.go:210: terraform show -json p → exit 0
+    regression_test.go:206: terraform plan -out=p → exit 0
+    regression_test.go:206: terraform show -json p → exit 0
+    regression_test.go:209: terraform apply -auto-approve → exit 0
+    regression_test.go:210: terraform plan -out=p → exit 0
+    regression_test.go:210: terraform show -json p → exit 0
+    regression_test.go:215: terraform apply -auto-approve → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 24, in resource "virtax_machine" "vm": 24: max_memory_bytes = 2147483648 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1500000000. 2147483648 is between two steps: use 2036870912 or 2171088640.
+    regression_test.go:218: terraform apply -auto-approve → exit 1: Error: Memory off step with virtax_machine.vm, on main.tf line 21, in resource "virtax_machine" "vm": 21: memory_bytes = 1000000000 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1000000000 is between two steps: use 939524096 or 1073741824.
+    regression_test.go:220: terraform apply -auto-approve → exit 1: Error: Shape exceeds limit with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { CPU count must fit uint32. Requested size must fit the maximums.
+    regression_test.go:226: terraform destroy -auto-approve → exit 0
+--- PASS: TestF02_Resize (17.05s)
+=== RUN   TestF03_ImportedOrigin
+    regression_test.go:233: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:234: terraform apply -auto-approve → exit 0
+    regression_test.go:237: terraform state rm virtax_disk.clone → exit 0
+    regression_test.go:238: terraform import virtax_disk.clone dsk_5 → exit 0
+    regression_test.go:237: terraform state rm virtax_disk.boot → exit 0
+    regression_test.go:238: terraform import virtax_disk.boot dsk_1 → exit 0
+    regression_test.go:237: terraform state rm virtax_machine.vm → exit 0
+    regression_test.go:238: terraform import virtax_machine.vm mch_2 → exit 0
+    regression_test.go:237: terraform state rm virtax_machine.fork → exit 0
+    regression_test.go:238: terraform import virtax_machine.fork mch_6 → exit 0
+    regression_test.go:237: terraform state rm virtax_point.warm → exit 0
+    regression_test.go:238: terraform import virtax_point.warm pnt_4 → exit 0
+    regression_test.go:250: terraform plan → exit 1: Error: Imported disk has unknown origin with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Omit source arguments to keep the imported disk. Adding a source would replace it.
+    regression_test.go:251: terraform apply -auto-approve → exit 1: Error: Imported disk has unknown origin with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Omit source arguments to keep the imported disk. Adding a source would replace it.
+    regression_test.go:250: terraform plan → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:251: terraform apply -auto-approve → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:250: terraform plan → exit 1: Error: Refusing to replace an imported machine with virtax_machine.fork, on main.tf line 36, in resource "virtax_machine" "fork": 36: resource "virtax_machine" "fork" { This machine was imported to be kept, and the configuration would destroy and recreate it: point_id: Virtax does not report which Point a machine was forked from, so this cannot be verified. Omit it Nothing was planned. To keep the machine, make the c
+    regression_test.go:251: terraform apply -auto-approve → exit 1: Error: Refusing to replace an imported machine with virtax_machine.fork, on main.tf line 36, in resource "virtax_machine" "fork": 36: resource "virtax_machine" "fork" { This machine was imported to be kept, and the configuration would destroy and recreate it: point_id: Virtax does not report which Point a machine was forked from, so this cannot be verified. Omit it Nothing was planned. To keep the machine, make the c
+    regression_test.go:256: terraform plan -out=p → exit 0
+    regression_test.go:256: terraform show -json p → exit 0
+    regression_test.go:257: terraform apply -auto-approve → exit 0
+    regression_test.go:263: terraform plan → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:266: terraform destroy -auto-approve -target=virtax_machine.fork → exit 0: Warning: Resource targeting is in effect You are creating a plan with the -target option, which means that the result of this plan may not represent all of the changes requested by the current configuration. The -target option is not for routine use, and is provided only for exceptional situations such as recovering from errors or mistakes, or when Terraform specifically suggests to use it as part of an error message
+    regression_test.go:268: terraform apply -auto-approve → exit 0
+    regression_test.go:269: terraform plan -out=p → exit 0
+    regression_test.go:269: terraform show -json p → exit 0
+    regression_test.go:270: terraform destroy -auto-approve → exit 0
+--- PASS: TestF03_ImportedOrigin (24.96s)
+=== RUN   TestF03_ImportedMismatch
+    regression_test.go:280: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:281: terraform apply -auto-approve → exit 0
+    regression_test.go:284: terraform state rm virtax_machine.vm → exit 0
+    regression_test.go:285: terraform import virtax_machine.vm mch_3 → exit 0
+    regression_test.go:284: terraform state rm virtax_network.net → exit 0
+    regression_test.go:285: terraform import virtax_network.net net_2 → exit 0
+    regression_test.go:287: terraform plan -out=p → exit 0
+    regression_test.go:287: terraform show -json p → exit 0
+    regression_test.go:290: terraform apply -auto-approve → exit 1: Error: Refusing to replace an imported network with virtax_network.net, on main.tf line 10, in resource "virtax_network" "net": 10: resource "virtax_network" "net" { This network was imported to be kept, and the configuration would destroy and recreate it: range: the object has "10.1.0.0/24" Nothing was planned. To keep the network, make the configuration match. To replace it on purpose, make the configuration match
+    regression_test.go:293: terraform plan -out=p → exit 0
+    regression_test.go:293: terraform show -json p → exit 0
+    regression_test.go:294: terraform destroy -auto-approve → exit 0
+--- PASS: TestF03_ImportedMismatch (10.73s)
+=== RUN   TestF03_ImportBlock
+    regression_test.go:300: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:301: terraform apply -auto-approve → exit 0
+    regression_test.go:303: terraform state rm virtax_point.warm → exit 0
+    regression_test.go:306: terraform apply -auto-approve → exit 1: Error: Refusing to replace an imported point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { This point was imported to be kept, and the configuration would destroy and recreate it: revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it Nothing was planned. To keep the point, make the co
+    regression_test.go:308: terraform apply -auto-approve → exit 0
+    regression_test.go:309: terraform plan -out=p → exit 0
+    regression_test.go:309: terraform show -json p → exit 0
+    regression_test.go:310: terraform destroy -auto-approve → exit 0
+--- PASS: TestF03_ImportBlock (7.62s)
+=== RUN   TestF04_Destroy
+=== RUN   TestF04_Destroy/dead_worker
+    regression_test.go:318: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:319: terraform apply -auto-approve → exit 0
+    regression_test.go:321: terraform destroy -auto-approve → exit 0
+=== RUN   TestF04_Destroy/slow_worker
+    regression_test.go:318: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:319: terraform apply -auto-approve → exit 0
+    regression_test.go:321: terraform destroy -auto-approve → exit 0
+--- PASS: TestF04_Destroy (13.91s)
+    --- PASS: TestF04_Destroy/dead_worker (6.83s)
+    --- PASS: TestF04_Destroy/slow_worker (7.08s)
+=== RUN   TestF04_StuckMachineStaysTracked
+    regression_test.go:329: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:330: terraform apply -auto-approve → exit 0
+    regression_test.go:332: terraform destroy -auto-approve → exit 1: Error: Cannot delete Virtax machine Virtax RPC FailedPrecondition: the machine is in PHASE_RUNNING, which does not allow this. Wait for it to settle or inspect it with vx
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:335: terraform destroy -auto-approve → exit 0
+--- PASS: TestF04_StuckMachineStaysTracked (8.65s)
+=== RUN   TestF05_CreateBeforeDestroy
+    regression_test.go:344: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:345: terraform apply -auto-approve → exit 0
+    regression_test.go:348: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { resource_key already present in this stack: pnt_4. No create was sent. If this is what an earlier apply left behind, inspect it and use tofu import ADDRESS ID (or terraform import). If this replaces it with create_before_destroy, give the new object its own resource_key
+    regression_test.go:351: terraform apply -auto-approve → exit 0
+    regression_test.go:352: terraform plan -out=p → exit 0
+    regression_test.go:352: terraform show -json p → exit 0
+    regression_test.go:353: terraform destroy -auto-approve → exit 0
+--- PASS: TestF05_CreateBeforeDestroy (6.95s)
+=== RUN   TestF06_LostReply
+    regression_test.go:359: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:360: terraform apply -auto-approve → exit 0
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:365: terraform destroy -auto-approve → exit 0
+--- PASS: TestF06_LostReply (6.33s)
+=== RUN   TestF06_UnknownOutcome
+    regression_test.go:371: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:372: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { outcome unknown for creation_id 2280dca3fbd9423728ab86f1944799c4. The object may still appear. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID (or terraform import) for a confirmed match. No create retry was sent
+    regression_test.go:382: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { resource_key already present in this stack: dsk_1. No create was sent. If this is what an earlier apply left behind, inspect it and use tofu import ADDRESS ID (or terraform import). If this replaces it with create_before_destroy, give the new object its own resource_key
+    regression_test.go:384: terraform import virtax_disk.data dsk_1 → exit 0
+    regression_test.go:385: terraform plan -out=p → exit 0
+    regression_test.go:385: terraform show -json p → exit 0
+    regression_test.go:386: terraform destroy -auto-approve → exit 0
+--- PASS: TestF06_UnknownOutcome (12.82s)
+=== RUN   TestF06_Leader
+    regression_test.go:391: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:392: terraform apply -auto-approve → exit 0
+    regression_test.go:399: terraform apply -auto-approve → exit 0
+    regression_test.go:401: terraform destroy -auto-approve → exit 0
+    regression_test.go:403: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC Unavailable: the control plane has no leader right now. Nothing was changed. Retry when the cluster is healthy
+--- PASS: TestF06_Leader (16.65s)
+=== RUN   TestF06_BusyDisk
+    regression_test.go:411: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:412: terraform apply -auto-approve → exit 0
+    regression_test.go:413: terraform plan -out=p → exit 0
+    regression_test.go:413: terraform show -json p → exit 0
+    regression_test.go:414: terraform destroy -auto-approve → exit 0
+--- PASS: TestF06_BusyDisk (5.20s)
+=== RUN   TestF07_Diagnostics
+    regression_test.go:420: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:421: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax machine with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { Virtax RPC ResourceExhausted: no worker has room for this machine. Lower cpus or memory_bytes, or free capacity in the cluster
+    regression_test.go:427: terraform apply -auto-approve → exit 0
+    regression_test.go:429: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax network with virtax_network.b, on main.tf line 28, in resource "virtax_network" "b": 28: resource "virtax_network" "b" { Virtax RPC FailedPrecondition: range overlaps another network or an address in use. Choose another range
+    regression_test.go:430: terraform destroy -auto-approve → exit 0
+--- PASS: TestF07_Diagnostics (4.88s)
+=== RUN   TestF08_LimitsAtPlan
+    regression_test.go:446: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:447: terraform plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { name can have at most 128 characters.
+    regression_test.go:447: terraform plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { resource_key can have at most 255 characters.
+    regression_test.go:447: terraform plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { A label key can have at most 63 characters.
+    regression_test.go:447: terraform plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { The value of label "k" can have at most 255 characters.
+    regression_test.go:447: terraform plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { An object can have 64 labels and this provider uses three of them: set at most 61, not 62.
+    regression_test.go:451: terraform apply -auto-approve → exit 0
+    regression_test.go:452: terraform destroy -auto-approve → exit 0
+--- PASS: TestF08_LimitsAtPlan (6.35s)
+=== RUN   TestF09_StoppedMachine
+    regression_test.go:458: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:459: terraform apply -auto-approve → exit 0
+    regression_test.go:460: terraform plan → exit 0
+    regression_test.go:468: terraform plan → exit 0: Warning: Virtax machine mch_2 needs attention with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { The machine is in PHASE_STOPPED, not running. This provider does not manage power, so the plan shows no change for it. Start it with vx machine start, or replace it.
+    regression_test.go:471: terraform destroy -auto-approve → exit 0
+--- PASS: TestF09_StoppedMachine (4.53s)
+=== RUN   TestF10_PlaintextRemote
+    regression_test.go:477: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:480: terraform plan → exit 1: Error: Cannot configure Virtax with provider["registry.terraform.io/virtax-declarative/virtax"], on main.tf line 6, in provider "virtax": 6: provider "virtax" { set VIRTAX_API to https:// plus a DNS name. In-cluster names and IP addresses are refused because they would carry VIRTAX_API_KEY without TLS. Enable [cluster.api] in the cluster configuration, or open an encrypted tunnel to a control node's port 7400 and use
+    regression_test.go:480: terraform plan → exit 1: Error: Cannot configure Virtax with provider["registry.terraform.io/virtax-declarative/virtax"], on main.tf line 6, in provider "virtax": 6: provider "virtax" { set VIRTAX_API to https:// plus a DNS name. In-cluster names and IP addresses are refused because they would carry VIRTAX_API_KEY without TLS. Enable [cluster.api] in the cluster configuration, or open an encrypted tunnel to a control node's port 7400 and use
+    regression_test.go:480: terraform plan → exit 1: Error: Cannot configure Virtax with provider["registry.terraform.io/virtax-declarative/virtax"], on main.tf line 6, in provider "virtax": 6: provider "virtax" { set VIRTAX_API to https:// plus a DNS name. In-cluster names and IP addresses are refused because they would carry VIRTAX_API_KEY without TLS. Enable [cluster.api] in the cluster configuration, or open an encrypted tunnel to a control node's port 7400 and use
+--- PASS: TestF10_PlaintextRemote (3.04s)
+=== RUN   TestF14_Absence
+    regression_test.go:487: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:488: terraform apply -auto-approve → exit 0
+    regression_test.go:490: terraform apply -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC NotFound: the answer does not name this object, so it is not proof that the object is gone. State was kept. Check VIRTAX_API and any proxy in between
+    regression_test.go:491: terraform destroy -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC NotFound: the answer does not name this object, so it is not proof that the object is gone. State was kept. Check VIRTAX_API and any proxy in between
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:495: terraform plan -out=p → exit 0
+    regression_test.go:495: terraform show -json p → exit 0
+    regression_test.go:500: terraform plan -out=p → exit 0
+    regression_test.go:500: terraform show -json p → exit 0
+    regression_test.go:503: terraform apply -auto-approve → exit 0
+    regression_test.go:504: terraform destroy -auto-approve → exit 0
+--- PASS: TestF14_Absence (11.76s)
+=== RUN   TestStateSurvivesRefusedAccess
+    regression_test.go:509: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:510: terraform apply -auto-approve → exit 0
+    regression_test.go:511: terraform state pull → exit 0
+    regression_test.go:514: terraform apply -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC PermissionDenied: check VIRTAX_API_KEY and cluster permissions
+    regression_test.go:515: terraform destroy -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC PermissionDenied: check VIRTAX_API_KEY and cluster permissions
+    regression_test.go:514: terraform apply -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC Unavailable: check VIRTAX_API, TLS and timeout, then refresh
+    regression_test.go:515: terraform destroy -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax RPC Unavailable: check VIRTAX_API, TLS and timeout, then refresh
+    regression_test.go:518: terraform state pull → exit 0
+    regression_test.go:521: terraform plan -out=p → exit 0
+    regression_test.go:521: terraform show -json p → exit 0
+    regression_test.go:522: terraform destroy -auto-approve → exit 0
+--- PASS: TestStateSurvivesRefusedAccess (27.25s)
+=== RUN   TestP01_AsyncLifecycleAndDestroyOrder
+    regression_test.go:530: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:531: terraform apply -auto-approve → exit 0
+    regression_test.go:532: terraform plan -out=p → exit 0
+    regression_test.go:532: terraform show -json p → exit 0
+    regression_test.go:535: terraform plan -out=p → exit 0
+    regression_test.go:535: terraform show -json p → exit 0
+    regression_test.go:538: terraform destroy -auto-approve → exit 0
+--- PASS: TestP01_AsyncLifecycleAndDestroyOrder (13.03s)
+=== RUN   TestP02_ForeignObjectsSurvive
+    regression_test.go:547: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+    regression_test.go:549: terraform import virtax_disk.data foreign → exit 1: Error: Refusing unmanaged disk ownership mismatch: check the ID and stack_id, resource_key and creation_id labels before continuing
+    regression_test.go:549: terraform import virtax_disk.data frozen → exit 1: Error: Cannot represent Virtax disk frozen disks belong to a Point and cannot be managed independently
+    regression_test.go:554: terraform apply -auto-approve → exit 0
+    regression_test.go:555: terraform destroy -auto-approve → exit 0
+--- PASS: TestP02_ForeignObjectsSurvive (4.07s)
+=== RUN   TestP03_KeyStaysOutOfLogsAndState
+    regression_test.go:565: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for windows_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksum
+--- PASS: TestP03_KeyStaysOutOfLogsAndState (1.44s)
+PASS
+ok  	virtax-declarative/internal/acceptance	312.467s
