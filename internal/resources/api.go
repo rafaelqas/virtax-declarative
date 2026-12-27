@@ -243,41 +243,56 @@ func observe(data model, o object) error {
 	return nil
 }
 
+// wait polls until the object settles. The object is known to exist, so a
+// control plane that does not answer for a while is no reason to give up on it.
+// It returns the latest state it saw together with any error.
 func (r *managed) wait(ctx context.Context, b *Common, stopping bool) (object, error) {
+	var latest object
+	visible := time.Now().Add(leaderWait)
 	for {
-		o, e := r.checked(ctx, b)
-		if e != nil {
-			return nil, e
+		o, err := r.checked(ctx, b)
+		switch {
+		case err == nil:
+			latest = o
+			ready, err := settled(o, stopping)
+			if ready || err != nil {
+				return o, err
+			}
+		case ctx.Err() != nil:
+			return latest, ctx.Err()
+		case unavailable(err):
+		case latest == nil && !stopping && r.missing(err, b.ID.ValueString()) && time.Now().Before(visible):
+			// The node that answers has not caught up with the create yet.
+		default:
+			return latest, err
 		}
-		ready := true
-		switch x := o.(type) {
-		case *v.Disk:
-			if x.Failed != nil || x.Doubtful != nil {
-				return nil, errors.New("disk failed or is doubtful, inspect it in Virtax")
-			}
-			ready = x.Ready
-		case *v.Point:
-			if x.Failed != nil || x.Doubtful != nil {
-				return nil, errors.New("Point failed or is doubtful, inspect it in Virtax")
-			}
-			ready = x.Ready
-		case *c.Placed:
-			goal := v.Phase_PHASE_RUNNING
-			if stopping {
-				goal = v.Phase_PHASE_STOPPED
-			}
-			ready = x.Phase == goal && x.Wanted == goal
-			if !stopping && x.Wanted == v.Phase_PHASE_STOPPED {
-				return nil, errors.New("machine stopped before becoming ready, check the image entrypoint")
-			}
-		}
-		if ready {
-			return o, nil
-		}
-		select {
-		case <-ctx.Done():
-			return nil, ctx.Err()
-		case <-time.After(500 * time.Millisecond):
+		if err := pause(ctx, 500*time.Millisecond); err != nil {
+			return latest, err
 		}
 	}
+}
+
+func settled(o object, stopping bool) (bool, error) {
+	switch x := o.(type) {
+	case *v.Disk:
+		if x.Failed != nil || x.Doubtful != nil {
+			return false, errors.New("Virtax could not make this disk, or cannot vouch for it. For an image, check its name and tag, that the cluster can reach the registry, and the CPU architecture. vx disk get shows the server's reason")
+		}
+		return x.Ready, nil
+	case *v.Point:
+		if x.Failed != nil || x.Doubtful != nil {
+			return false, errors.New("Point failed or is doubtful, vx point get shows the server's reason")
+		}
+		return x.Ready, nil
+	case *c.Placed:
+		goal := v.Phase_PHASE_RUNNING
+		if stopping {
+			goal = v.Phase_PHASE_STOPPED
+		}
+		if !stopping && x.Wanted == v.Phase_PHASE_STOPPED {
+			return false, errors.New("the machine stopped before it was seen running. Its command may have exited: use a long-running image, or read its output with vx")
+		}
+		return x.Phase == goal && x.Wanted == goal, nil
+	}
+	return true, nil
 }

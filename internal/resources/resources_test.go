@@ -117,16 +117,17 @@ func TestReadAndOwnership(t *testing.T) {
 	if diags := state.Set(ctx, data); diags.HasError() {
 		t.Fatal(diags)
 	}
+	// Only a typed answer about this very object proves that it is gone (F-14).
+	gone, _ := status.New(codes.NotFound, "sensitive detail").WithDetails(&v.NoSuchNetwork{Network: "net"})
+	s.err = gone.Err()
+	resp := resource.ReadResponse{State: state}
+	if r.Read(ctx, resource.ReadRequest{State: state}, &resp); !resp.State.Raw.IsNull() || resp.Diagnostics.HasError() {
+		t.Fatal("missing object retained")
+	}
 	for _, code := range []codes.Code{codes.Unauthenticated, codes.PermissionDenied, codes.Unavailable, codes.DeadlineExceeded, codes.NotFound} {
 		s.err = status.Error(code, "sensitive detail")
 		resp := resource.ReadResponse{State: state}
 		r.Read(ctx, resource.ReadRequest{State: state}, &resp)
-		if code == codes.NotFound {
-			if !resp.State.Raw.IsNull() || resp.Diagnostics.HasError() {
-				t.Fatal("missing object retained")
-			}
-			continue
-		}
 		if !resp.State.Raw.Equal(state.Raw) || !resp.Diagnostics.HasError() || strings.Contains(resp.Diagnostics[0].Detail(), "sensitive detail") {
 			t.Fatalf("unsafe handling of %v", code)
 		}
