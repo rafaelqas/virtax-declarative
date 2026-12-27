@@ -21,7 +21,7 @@ type virtax struct{}
 func New() provider.Provider { return &virtax{} }
 func (*virtax) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
 	resp.TypeName = "virtax"
-	resp.Version = "0.1.0"
+	resp.Version = "0.1.1"
 }
 
 func (*virtax) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {

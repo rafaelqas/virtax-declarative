@@ -11,3 +11,4 @@ bin/
 .terraform.lock.hcl
 evidence/
 terraform-provider-virtax
+dist/

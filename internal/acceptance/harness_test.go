@@ -5,6 +5,7 @@
 //	VIRTAX_TEST_CLI=terraform VIRTAX_TEST_ADDR=::1 go test -count=1 ./internal/acceptance
 //
 // The provider only dials port 7400 on loopback, so one run per address.
+// VIRTAX_TEST_PROVIDER=FILE tests that binary instead of building one.
 // VIRTAX_TEST_COVER=DIR collects coverage of the plugin processes in DIR.
 package acceptance
 
@@ -41,7 +42,7 @@ func TestMain(t *testing.M) {
 		panic(err)
 	}
 	mirror = filepath.Join(dir, "mirror")
-	bin := filepath.Join(mirror, "registry.terraform.io", "virtax-declarative", "virtax", "0.1.0", runtime.GOOS+"_"+runtime.GOARCH, "terraform-provider-virtax_v0.1.0")
+	bin := filepath.Join(mirror, "registry.terraform.io", "virtax-declarative", "virtax", "0.1.1", runtime.GOOS+"_"+runtime.GOARCH, "terraform-provider-virtax_v0.1.1")
 	if runtime.GOOS == "windows" {
 		bin += ".exe"
 	}
@@ -49,7 +50,18 @@ func TestMain(t *testing.M) {
 	if os.Getenv("VIRTAX_TEST_COVER") != "" {
 		args = append(args, "-cover", "-coverpkg=virtax-declarative,virtax-declarative/internal/client,virtax-declarative/internal/provider,virtax-declarative/internal/resources")
 	}
-	if out, err := exec.Command("go", append(args, "../..")...).CombinedOutput(); err != nil {
+	if built := os.Getenv("VIRTAX_TEST_PROVIDER"); built != "" {
+		raw, err := os.ReadFile(built)
+		if err == nil {
+			err = os.MkdirAll(filepath.Dir(bin), 0700)
+		}
+		if err == nil {
+			err = os.WriteFile(bin, raw, 0700)
+		}
+		if err != nil {
+			panic(err)
+		}
+	} else if out, err := exec.Command("go", append(args, "../..")...).CombinedOutput(); err != nil {
 		panic(string(out))
 	}
 	code := t.Run()

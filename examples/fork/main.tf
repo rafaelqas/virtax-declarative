@@ -3,7 +3,7 @@ terraform {
   required_providers {
     virtax = {
       source  = "registry.terraform.io/virtax-declarative/virtax"
-      version = "0.1.0"
+      version = "0.1.1"
     }
   }
 }
@@ -13,8 +13,9 @@ variable "stack_id" {
 }
 
 variable "image" {
-  type    = string
-  default = "docker.io/library/redis:7.4-alpine"
+  type = string
+  # redis:7.4.12-alpine for every architecture, as Docker Hub served it on 2026-12-27.
+  default = "docker.io/library/redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
 }
 
 variable "revision" {
