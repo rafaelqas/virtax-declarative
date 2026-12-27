@@ -9,3 +9,8 @@ Required Notice: Copyright (c) 2026 Azin Tech Operating Company B.V.
 
 The Go package mappings and generated bindings are specific to this
 project. No Virtax server, kernel, installer or guest code is included.
+
+See THIRD_PARTY.txt for Go and linked module licenses. Source for the
+unmodified Go dependencies, including MPL-2.0 components, is available
+using the exact module paths and versions in go.mod. Run go mod download
+-json to locate the corresponding source directories and archives.
