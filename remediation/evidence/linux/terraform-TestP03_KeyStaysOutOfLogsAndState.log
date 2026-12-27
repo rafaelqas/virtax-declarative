@@ -1,0 +1,4 @@
+=== RUN   TestP03_KeyStaysOutOfLogsAndState
+    regression_test.go:565: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+--- PASS: TestP03_KeyStaysOutOfLogsAndState (1.24s)
+PASS

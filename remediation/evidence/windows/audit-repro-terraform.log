@@ -1,0 +1,128 @@
+=== RUN   TestF01a_FailedImageStaysManaged
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax could not make this disk, or cannot vouch for it. For an image, check its name and tag, that the cluster can reach the registry, and the CPU architecture. vx disk get shows the server's reason. disk dsk_1 exists and stays in state as tainted: the ne
+    repro_test.go:133: terraform state list → exit 0
+    repro_test.go:124: terraform apply -auto-approve → exit 0
+    repro_test.go:219: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01a_FailedImageStaysManaged (3.48s)
+=== RUN   TestF01b_TransientPollErrorIsTolerated
+    repro_test.go:124: terraform apply -auto-approve → exit 0
+    repro_test.go:133: terraform state list → exit 0
+--- PASS: TestF01b_TransientPollErrorIsTolerated (2.40s)
+=== RUN   TestF01c_TimeoutKeepsObjectInState
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { operation timed out or was canceled, refresh state before retrying. disk dsk_1 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untaint).
+    repro_test.go:133: terraform state list → exit 0
+    repro_test.go:246: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01c_TimeoutKeepsObjectInState (3.80s)
+=== RUN   TestF02_MaxMemoryRounding
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 22, in resource "virtax_machine" "vm": 22: max_memory_bytes = 1600000000 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1600000000 is between two steps: use 1476395008 or 1610612736.
+    repro_test.go:257: valid max_memory_bytes is rejected after the machine was created
+    repro_test.go:137: terraform plan -out=p → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 22, in resource "virtax_machine" "vm": 22: max_memory_bytes = 1600000000 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1073741824. 1600000000 is between two steps: use 1476395008 or 1610612736.
+    repro_test.go:137: setup step failed:
+        Warning: Provider development overrides are in effect
+
+        The following provider development overrides are set in the CLI
+        configuration:
+         - virtax-declarative/virtax in %LOCAL%\virtax-audit3923356340
+
+        The behavior may therefore not match any released version of the provider and
+        applying changes may cause the state to become incompatible with published
+        releases.
+
+        Error: Maximum memory off step
+
+          with virtax_machine.vm,
+          on main.tf line 22, in resource "virtax_machine" "vm":
+          22:   max_memory_bytes = 1600000000
+
+        Memory changes in steps of 128 MiB (134217728 bytes) counted from
+        memory_bytes, here 1073741824. 1600000000 is between two steps: use
+        1476395008 or 1610612736.
+--- FAIL: TestF02_MaxMemoryRounding (1.12s)
+=== RUN   TestF03_ImportedForkIsNotReplaced
+    repro_test.go:268: terraform apply -auto-approve → exit 0
+    repro_test.go:278: terraform state rm virtax_machine.fork → exit 0
+    repro_test.go:279: terraform import virtax_machine.fork mch_6 → exit 0
+    repro_test.go:137: terraform plan -out=p → exit 1: Error: Refusing to replace an imported machine with virtax_machine.fork, on main.tf line 35, in resource "virtax_machine" "fork": 35: resource "virtax_machine" "fork" { This machine was imported to be kept, and the configuration would destroy and recreate it: point_id: Virtax does not report which Point a machine was forked from, so this cannot be verified. Omit it Nothing was planned. To keep the machine, make the c
+    repro_test.go:137: setup step failed:
+        Warning: Provider development overrides are in effect
+
+        The following provider development overrides are set in the CLI
+        configuration:
+         - virtax-declarative/virtax in %LOCAL%\virtax-audit3923356340
+
+        The behavior may therefore not match any released version of the provider and
+        applying changes may cause the state to become incompatible with published
+        releases.
+        virtax_disk.boot: Refreshing state... [id=dsk_1]
+        virtax_machine.vm: Refreshing state... [id=mch_2]
+        virtax_point.warm: Refreshing state... [id=pnt_4]
+        virtax_disk.clone: Refreshing state... [id=dsk_5]
+        virtax_machine.fork: Refreshing state... [id=mch_6]
+
+        Planning failed. Terraform encountered an error while generating this plan.
+
+
+        Error: Refusing to replace an imported machine
+
+          with virtax_machine.fork,
+          on main.tf line 35, in resource "virtax_machine" "fork":
+          35: resource "virtax_machine" "fork" {
+
+        This machine was imported to be kept, and the configuration would destroy and
+        recreate it:
+
+          point_id: Virtax does not report which Point a machine was forked from, so this cannot be verified. Omit it
+
+        Nothing was planned. To keep the machine, make the configuration match. To
+        replace it on purpose, make the configuration match first, destroy it with
+        -target and its address, then restore the argument and apply.
+--- FAIL: TestF03_ImportedForkIsNotReplaced (2.36s)
+=== RUN   TestF04_DestroyOnDeadWorker
+    repro_test.go:294: terraform apply -auto-approve → exit 0
+    repro_test.go:298: terraform destroy -auto-approve → exit 0
+--- PASS: TestF04_DestroyOnDeadWorker (3.97s)
+=== RUN   TestF05_CreateBeforeDestroy
+    repro_test.go:308: terraform apply -auto-approve → exit 0
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax point with virtax_point.warm, on main.tf line 23, in resource "virtax_point" "warm": 23: resource "virtax_point" "warm" { resource_key already present in this stack: pnt_4. No create was sent. If this is what an earlier apply left behind, inspect it and use tofu import ADDRESS ID (or terraform import). If this replaces it with create_before_destroy, give the new object its own resource_key
+    repro_test.go:311: create_before_destroy can never replace a virtax resource
+--- FAIL: TestF05_CreateBeforeDestroy (1.51s)
+=== RUN   TestF06_ReconciliationWaitsForVisibility
+    repro_test.go:124: terraform apply -auto-approve → exit 0
+    repro_test.go:133: terraform state list → exit 0
+--- PASS: TestF06_ReconciliationWaitsForVisibility (3.41s)
+=== RUN   TestF06b_NoLeaderIsRetried
+    repro_test.go:124: terraform apply -auto-approve → exit 0
+--- PASS: TestF06b_NoLeaderIsRetried (0.87s)
+=== RUN   TestF07_DiagnosticsAreActionable
+    repro_test.go:343: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax machine with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { Virtax RPC ResourceExhausted: no worker has room for this machine. Lower cpus or memory_bytes, or free capacity in the cluster
+    repro_test.go:351: terraform apply -auto-approve → exit 0
+    repro_test.go:353: terraform apply -auto-approve → exit 1: Error: Maximum memory off step with virtax_machine.vm, on main.tf line 22, in resource "virtax_machine" "vm": 22: max_memory_bytes = 2147483648 Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here 1500000000. 2147483648 is between two steps: use 2036870912 or 2171088640.
+--- PASS: TestF07_DiagnosticsAreActionable (2.09s)
+=== RUN   TestF08_LimitsAreCheckedAtPlan
+    repro_test.go:363: terraform plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { name can have at most 128 characters.
+--- PASS: TestF08_LimitsAreCheckedAtPlan (0.50s)
+=== RUN   TestF09_StoppedMachineIsDrift
+    repro_test.go:372: terraform apply -auto-approve → exit 0
+    repro_test.go:378: terraform plan -detailed-exitcode → exit 0
+    repro_test.go:379: the workload is down and plan -detailed-exitcode answers 0 (no changes)
+--- FAIL: TestF09_StoppedMachineIsDrift (1.57s)
+=== RUN   TestP01_AsyncLifecycleAndDestroyOrder
+    repro_test.go:388: terraform apply -auto-approve → exit 0
+    repro_test.go:137: terraform plan -out=p → exit 0
+    repro_test.go:138: terraform show -json p → exit 0
+    repro_test.go:137: terraform plan -out=p → exit 0
+    repro_test.go:138: terraform show -json p → exit 0
+    repro_test.go:397: terraform destroy -auto-approve → exit 0
+--- PASS: TestP01_AsyncLifecycleAndDestroyOrder (10.77s)
+=== RUN   TestP02_ForeignObjectsSurvive
+    repro_test.go:411: terraform import virtax_disk.data foreign → exit 1: Error: Refusing unmanaged disk ownership mismatch: check the ID and stack_id, resource_key and creation_id labels before continuing
+    repro_test.go:411: terraform import virtax_disk.data frozen → exit 1: Error: Cannot represent Virtax disk frozen disks belong to a Point and cannot be managed independently
+    repro_test.go:416: terraform apply -auto-approve → exit 0
+    repro_test.go:417: terraform destroy -auto-approve → exit 0
+--- PASS: TestP02_ForeignObjectsSurvive (2.15s)
+=== RUN   TestP03_KeyStaysOutOfLogsAndState
+    repro_test.go:428: terraform apply -auto-approve → exit 0: Error:<nil> connectedAddress:{Addr: ServerName: Attributes:<nil> BalancerAttributes:<nil> Metadata:<nil>}} 2026-12-27T01:28:10.016-0300 [DEBUG] provider.terraform-provider-virtax.exe: 2026/12/27 01:28:10 INFO: [core] CPU time info is unavailable on non-linux environments. 2026/12/27 01:28:10 INFO: [core] [Channel #1 SubChannel #2]Subchannel Connectivity change to READY 2026/12/27 01:28:10 INFO: [pick-first-lb] [pick-
+--- PASS: TestP03_KeyStaysOutOfLogsAndState (0.82s)
+FAIL
+FAIL	virtax-declarative/audit/repro	45.582s
+FAIL

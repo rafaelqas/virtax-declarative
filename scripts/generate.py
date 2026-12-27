@@ -17,16 +17,17 @@ if git("rev-parse", "HEAD") != commit or git("status", "--porcelain"):
 files = {}
 for package, names in [
     ("machine", "machine model"),
-    ("cluster", "cluster ingress access storage changes"),
+    ("cluster", "cluster ingress access storage changes nodes"),
     ("control", "network disk machine point"),
 ]:
     for name in names.split():
         target = "control/" + name if package == "control" else package
         files[f"virtax/{package}/{name}.proto"] = "virtax-declarative/internal/proto/" + target
 
-cmd = ["protoc", *["-I" + str(root / directory / "proto")
-                   for directory in ("machine", "cluster", "control/api")]]
-for plugin in ("go", "go-grpc"):
-    cmd += [f"--{plugin}_out=.", f"--{plugin}_opt=module=virtax-declarative"]
+include = ["-I" + str(root / directory / "proto") for directory in ("machine", "cluster", "control/api")]
+# Only the public control services get client stubs. nodes.proto is read for its
+# typed NoLeader and OutcomeUnknown answers, its node-to-node service is not used.
+for plugin, wanted in (("go", files), ("go-grpc", [f for f in files if "/control/" in f])):
+    cmd = ["protoc", *include, f"--{plugin}_out=.", f"--{plugin}_opt=module=virtax-declarative"]
     cmd += [f"--{plugin}_opt=M{k}={v}" for k, v in files.items()]
-sp.run([*cmd, *files], check=True)
+    sp.run([*cmd, *wanted], check=True)

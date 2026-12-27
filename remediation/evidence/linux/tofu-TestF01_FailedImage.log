@@ -1,0 +1,10 @@
+=== RUN   TestF01_FailedImage
+    regression_test.go:78: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:79: tofu apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax could not make this disk, or cannot vouch for it. For an image, check its name and tag, that the cluster can reach the registry, and the CPU architecture. vx disk get shows the server's reason. disk dsk_1 exists and stays in state as tainted: the ne
+    harness_test.go:202: tofu state list → exit 0
+    regression_test.go:82: tofu apply -auto-approve → exit 0: Warning: Virtax disk dsk_1 needs attention with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { Virtax reports that this disk failed or cannot be vouched for. Inspect it with vx disk get before relying on it. Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+    regression_test.go:85: tofu plan -out=p → exit 0
+    regression_test.go:85: tofu show -json p → exit 0
+    regression_test.go:86: tofu destroy -auto-approve → exit 0
+--- PASS: TestF01_FailedImage (2.56s)
+PASS

@@ -22,18 +22,25 @@ import (
 )
 
 type Client struct {
-	Network    network.NetworkClient
-	Disk       disk.DiskClient
-	Machine    machine.MachineClient
-	Point      point.PointClient
-	Stack      string
-	Timeout    time.Duration
-	CreateLock sync.Mutex
-	conn       *grpc.ClientConn
+	Network network.NetworkClient
+	Disk    disk.DiskClient
+	Machine machine.MachineClient
+	Point   point.PointClient
+	Stack   string
+	Timeout time.Duration
+	locks   sync.Map // of *sync.Mutex
+	conn    *grpc.ClientConn
+}
+
+// Lock holds one key within this process and returns its release.
+func (c *Client) Lock(key string) func() {
+	lock, _ := c.locks.LoadOrStore(key, &sync.Mutex{})
+	lock.(*sync.Mutex).Lock()
+	return lock.(*sync.Mutex).Unlock
 }
 
 var dnsLabel = regexp.MustCompile("^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
-var badAPI = errors.New("set VIRTAX_API to https:// plus a DNS name, or 127.0.0.1 for a local control tunnel")
+var badAPI = errors.New("set VIRTAX_API to https:// plus a DNS name. In-cluster names and IP addresses are refused because they would carry VIRTAX_API_KEY without TLS. Enable [cluster.api] in the cluster configuration, or open an encrypted tunnel to a control node's port 7400 and use 127.0.0.1")
 
 func endpoint(api string) (string, credentials.TransportCredentials, error) {
 	if api == "127.0.0.1" || api == "::1" {

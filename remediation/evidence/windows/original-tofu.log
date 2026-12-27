@@ -1,0 +1,58 @@
+=== RUN   TestCLI
+    cli_test.go:78: tofu init → 0 (386ms)
+    cli_test.go:79: tofu validate → 0 (949ms)
+    cli_test.go:80: tofu providers schema -json → 0 (571ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 2 (919ms)
+    cli_test.go:82: tofu apply -auto-approve → 0 (1.245s)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (1.057s)
+    cli_test.go:82: tofu apply -auto-approve → 0 (938ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 2 (845ms)
+    cli_test.go:82: tofu apply -auto-approve → 0 (1.087s)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (833ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 1 (859ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (809ms)
+    cli_test.go:131: tofu state rm virtax_network.private → 0 (107ms)
+    cli_test.go:132: tofu import virtax_network.private net_3 → 0 (643ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (804ms)
+    cli_test.go:131: tofu state rm virtax_machine.source → 0 (197ms)
+    cli_test.go:132: tofu import virtax_machine.source mch_4 → 0 (634ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (814ms)
+    cli_test.go:131: tofu state rm virtax_point.warm → 0 (103ms)
+    cli_test.go:132: tofu import virtax_point.warm pnt_6 → 0 (611ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (844ms)
+    cli_test.go:127: tofu plan → 1 (861ms)
+    cli_test.go:131: tofu state rm virtax_disk.scratch → 0 (125ms)
+    cli_test.go:132: tofu import virtax_disk.scratch dsk_1 → 0 (650ms)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (937ms)
+    cli_test.go:135: tofu apply -auto-approve -var=extra_bytes=2147483648 → 0 (1.055s)
+    cli_test.go:136: tofu plan → 1 (983ms)
+    cli_test.go:82: tofu apply -auto-approve → 0 (1.045s)
+    cli_test.go:81: tofu plan -detailed-exitcode → 0 (893ms)
+    cli_test.go:157: [apply -auto-approve -var=revision=next]: exit status 1, expected 0
+        virtax_disk.scratch: Refreshing state... [id=dsk_1]
+        virtax_network.private: Refreshing state... [id=net_3]
+        virtax_disk.base: Refreshing state... [id=dsk_2]
+        virtax_machine.source: Refreshing state... [id=mch_4]
+        virtax_point.warm: Refreshing state... [id=pnt_6]
+
+        Planning failed. OpenTofu encountered an error while generating this plan.
+
+
+        Error: Refusing to replace an imported point
+
+          with virtax_point.warm,
+          on main.tf line 57, in resource "virtax_point" "warm":
+          57: resource "virtax_point" "warm" {
+
+        This point was imported to be kept, and the configuration would destroy and
+        recreate it:
+
+          revision: this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it
+
+        Nothing was planned. To keep the point, make the configuration match. To
+        replace it on purpose, make the configuration match first, destroy it with
+        -target and its address, then restore the argument and apply.
+--- FAIL: TestCLI (27.82s)
+FAIL
+FAIL	virtax-declarative/internal/acceptance	28.094s
+FAIL

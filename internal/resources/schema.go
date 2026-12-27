@@ -2,12 +2,16 @@ package resources
 
 import (
 	"context"
+	"fmt"
 	"math"
 	"net/netip"
+	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
@@ -169,7 +173,22 @@ func validate(m model, d *diag.Diagnostics) {
 	}
 	check(m.base().Key)
 	check(m.base().Name)
+	// Counted in characters, as apply.rs: within_limits does.
+	long := func(what, text string, most int) {
+		if utf8.RuneCountInString(text) > most {
+			d.AddError("Over a Virtax limit", fmt.Sprintf("%s can have at most %d characters.", what, most))
+		}
+	}
+	long("name", m.base().Name.ValueString(), MaxName)
+	long("resource_key", m.base().Key.ValueString(), MaxLabelValue)
+	if n := len(m.base().Labels.Elements()); n > maxLabels {
+		d.AddError("Over a Virtax limit", fmt.Sprintf("An object can have 64 labels and this provider uses three of them: set at most %d, not %d.", maxLabels, n))
+	}
 	for k, v := range m.base().Labels.Elements() {
+		long("A label key", k, maxLabelKey)
+		if text, ok := v.(types.String); ok {
+			long("The value of label "+strconv.Quote(k), text.ValueString(), MaxLabelValue)
+		}
 		if k == stackLabel || k == keyLabel || k == creationLabel || v.IsNull() {
 			d.AddError("Invalid label", "stack_id, resource_key and creation_id are reserved. Label values must be strings.")
 		}
@@ -199,7 +218,7 @@ func validate(m model, d *diag.Diagnostics) {
 		check(v.Network)
 		check(v.Point)
 		for _, n := range []types.Int64{v.CPUs, v.Memory, v.MaxCPUs, v.MaxMemory} {
-			if !v.Point.IsUnknown() && !v.Point.IsNull() && !n.IsNull() {
+			if !v.Point.IsUnknown() && !v.Point.IsNull() && !n.IsNull() && !n.IsUnknown() {
 				d.AddError("Point determines machine shape", "Omit CPU, memory and maximums when point_id is set.")
 				break
 			}
@@ -209,10 +228,41 @@ func validate(m model, d *diag.Diagnostics) {
 		}
 		if v.CPUs.ValueInt64() > math.MaxUint32 || v.MaxCPUs.ValueInt64() > math.MaxUint32 || exceeds(v.CPUs, v.MaxCPUs) || exceeds(v.Memory, v.MaxMemory) {
 			d.AddError("Shape exceeds limit", "CPU count must fit uint32. Requested size must fit the maximums.")
+		} else if v.Point.IsNull() && !v.Memory.IsUnknown() && v.MaxMemory.ValueInt64() > 0 {
+			// Virtax silently rounds such a maximum down (apply.rs: stepped), and
+			// the configuration would then never match the machine.
+			start := number(v.Memory, defaultMemory)
+			if start > v.MaxMemory.ValueInt64() {
+				d.AddAttributeError(path.Root("max_memory_bytes"), "Shape exceeds limit", fmt.Sprintf("max_memory_bytes is below the starting memory of %d bytes.", start))
+			} else if hint := misstep(start, v.MaxMemory.ValueInt64()); hint != "" {
+				d.AddAttributeError(path.Root("max_memory_bytes"), "Maximum memory off step", hint)
+			}
 		}
 	case *pointModel:
 		check(v.Machine)
 	}
+}
+
+// Limits of apply.rs: LIMITS. Three of the 64 labels are the provider's own.
+const (
+	MaxName       = 128
+	MaxLabelValue = 255
+	maxLabelKey   = 63
+	maxLabels     = 64 - 3
+	memoryStep    = 128 << 20
+	defaultMemory = 1 << 30
+)
+
+// misstep explains a memory size that is not a whole number of steps from another.
+func misstep(from, to int64) string {
+	off := (to - from) % memoryStep
+	if off == 0 {
+		return ""
+	}
+	if off < 0 {
+		off += memoryStep
+	}
+	return fmt.Sprintf("Memory changes in steps of 128 MiB (134217728 bytes) counted from memory_bytes, here %d. %d is between two steps: use %d or %d.", from, to, to-off, to-off+memoryStep)
 }
 
 func exceeds(n, max types.Int64) bool {
@@ -232,6 +282,10 @@ func (v *diskModel) sources() int {
 	}
 	return n
 }
+
+// importedKey marks, in private state, an object that entered state by import.
+// Only ModifyPlan reads it, to refuse replacing what was meant to be kept.
+const importedKey = "imported"
 
 func (r *managed) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	if req.Plan.Raw.IsNull() {
@@ -253,6 +307,12 @@ func (r *managed) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	config := r.blank()
+	resp.Diagnostics.Append(req.Config.Get(ctx, config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	replaced := replacements(old, m, config)
 	switch v := m.(type) {
 	case *diskModel:
 		prior := old.(*diskModel)
@@ -264,6 +324,7 @@ func (r *managed) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest
 		}
 		if prior.sources() == 0 && v.sources() != 0 {
 			resp.Diagnostics.AddError("Imported disk has unknown origin", "Omit source arguments to keep the imported disk. Adding a source would replace it.")
+			return
 		}
 	case *machineModel:
 		prior := old.(*machineModel)
@@ -275,6 +336,60 @@ func (r *managed) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest
 		}
 		if exceeds(v.CPUs, v.MaxCPUs) || exceeds(v.Memory, v.MaxMemory) {
 			resp.Diagnostics.AddError("Resize exceeds machine limits", "Set explicit maximums when creating the machine.")
+		} else if len(replaced) == 0 && v.Memory.ValueInt64() > 0 && prior.Memory.ValueInt64() > 0 {
+			if hint := misstep(prior.Memory.ValueInt64(), v.Memory.ValueInt64()); hint != "" {
+				resp.Diagnostics.AddAttributeError(path.Root("memory_bytes"), "Memory off step", hint)
+			}
 		}
 	}
+	imported, diags := req.Private.GetKey(ctx, importedKey)
+	resp.Diagnostics.Append(diags...)
+	if imported != nil && len(replaced) != 0 {
+		resp.Diagnostics.AddError("Refusing to replace an imported "+r.kind, "This "+r.kind+" was imported to be kept, and the configuration would destroy and recreate it:\n\n  "+strings.Join(replaced, "\n  ")+"\n\nNothing was planned. To keep the "+r.kind+", make the configuration match. To replace it on purpose, make the configuration match first, destroy it with -target and its address, then restore the argument and apply.")
+	}
+}
+
+// replacements names every argument whose planned value makes Virtax objects be
+// replaced, with what to write to avoid it. It mirrors the schema's RequiresReplace.
+func replacements(old, plan, config model) []string {
+	var out []string
+	text := func(name string, was, want types.String, unseen string) {
+		switch {
+		case was.Equal(want):
+		case was.IsNull() && unseen != "":
+			out = append(out, name+": "+unseen)
+		case was.IsNull():
+			out = append(out, name+": the object has none. Omit it")
+		default:
+			out = append(out, name+": the object has "+strconv.Quote(was.ValueString()))
+		}
+	}
+	text("resource_key", old.base().Key, plan.base().Key, "")
+	switch was := old.(type) {
+	case *networkModel:
+		text("range", was.Range, plan.(*networkModel).Range, "")
+	case *diskModel:
+		now := plan.(*diskModel)
+		text("image", was.Image, now.Image, "")
+		text("copy_from", was.Copy, now.Copy, "")
+		if !was.Empty.Equal(now.Empty) {
+			out = append(out, "empty: the origin of the disk is not known. Omit it")
+		}
+	case *machineModel:
+		now, given := plan.(*machineModel), config.(*machineModel)
+		text("disk_id", was.Disk, now.Disk, "")
+		text("network_id", was.Network, now.Network, "")
+		text("point_id", was.Point, now.Point, "Virtax does not report which Point a machine was forked from, so this cannot be verified. Omit it")
+		if !given.MaxCPUs.IsNull() && !was.MaxCPUs.Equal(now.MaxCPUs) {
+			out = append(out, fmt.Sprintf("max_cpus: the machine has %d", was.MaxCPUs.ValueInt64()))
+		}
+		if !given.MaxMemory.IsNull() && !was.MaxMemory.Equal(now.MaxMemory) {
+			out = append(out, fmt.Sprintf("max_memory_bytes: the machine has %d", was.MaxMemory.ValueInt64()))
+		}
+	case *pointModel:
+		now := plan.(*pointModel)
+		text("machine_id", was.Machine, now.Machine, "")
+		text("revision", was.Revision, now.Revision, "this value lives only in configuration, so Virtax cannot confirm that the Point was captured for it. Omit it")
+	}
+	return out
 }

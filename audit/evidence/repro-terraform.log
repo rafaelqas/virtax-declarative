@@ -1,0 +1,98 @@
+=== RUN   TestF01a_FailedImageStaysManaged
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { disk failed or is doubtful, inspect it in Virtax. Inspect the object, then use tofu import ADDRESS dsk_1 before another apply. 
+    repro_test.go:133: terraform state list → exit 0
+    repro_test.go:213: ORPHAN: server holds 1 object(s), state is empty
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { resource_key already present in this stack. Inspect matches and use tofu import ADDRESS ID. No create was sent 
+    repro_test.go:217: STUCK: correcting the image does not converge
+    repro_test.go:219: terraform destroy -auto-approve → exit 0
+    repro_test.go:221: LEAK: destroy succeeded with 1 object(s) left on the server
+--- FAIL: TestF01a_FailedImageStaysManaged (2.08s)
+=== RUN   TestF01b_TransientPollErrorIsTolerated
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC Unavailable: check VIRTAX_API, TLS and timeout, then refresh. Inspect the object, then use tofu import ADDRESS dsk_1 before another apply. 
+    repro_test.go:231: one transient Get error failed a create with 20s of budget left
+    repro_test.go:133: terraform state list → exit 0
+    repro_test.go:234: ORPHAN: server holds 1 object(s), state is empty
+--- FAIL: TestF01b_TransientPollErrorIsTolerated (0.67s)
+=== RUN   TestF01c_TimeoutKeepsObjectInState
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { operation timed out or was canceled, refresh state before retrying. Inspect the object, then use tofu import ADDRESS dsk_1 before another apply. 
+    repro_test.go:133: terraform state list → exit 0
+    repro_test.go:244: ORPHAN: server holds 1 object(s), state is empty
+    repro_test.go:246: terraform destroy -auto-approve → exit 0
+    repro_test.go:248: LEAK: destroy exits 0 with 1 object(s) left on the server
+--- FAIL: TestF01c_TimeoutKeepsObjectInState (3.07s)
+=== RUN   TestF02_MaxMemoryRounding
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Provider produced inconsistent result after apply When applying changes to virtax_machine.vm, provider "provider[\"registry.terraform.io/virtax-declarative/virtax\"]" produced an unexpected new value: .max_memory_bytes: was cty.NumberIntVal(1.6e+09), but now cty.NumberIntVal(1.476395008e+09). This is a bug in the provider, which should be reported in the provider's own issue tracker. 
+    repro_test.go:257: valid max_memory_bytes is rejected after the machine was created
+    repro_test.go:137: terraform plan -out=p → exit 0
+    repro_test.go:138: terraform show -json p → exit 0
+    repro_test.go:260: NO CONVERGENCE: next plan wants [delete create] on virtax_machine.vm
+--- FAIL: TestF02_MaxMemoryRounding (1.41s)
+=== RUN   TestF03_ImportedForkIsNotReplaced
+    repro_test.go:268: terraform apply -auto-approve → exit 0
+    repro_test.go:278: terraform state rm virtax_machine.fork → exit 0
+    repro_test.go:279: terraform import virtax_machine.fork mch_6 → exit 0
+    repro_test.go:137: terraform plan -out=p → exit 0
+    repro_test.go:138: terraform show -json p → exit 0
+    repro_test.go:281: DESTRUCTIVE: importing the running fork plans [delete create]
+    repro_test.go:283: terraform state rm virtax_point.warm → exit 0
+    repro_test.go:284: terraform import virtax_point.warm pnt_4 → exit 0
+    repro_test.go:137: terraform plan -out=p → exit 0
+    repro_test.go:138: terraform show -json p → exit 0
+    repro_test.go:286: DESTRUCTIVE: importing the Point plans [delete create]
+--- FAIL: TestF03_ImportedForkIsNotReplaced (3.12s)
+=== RUN   TestF04_DestroyOnDeadWorker
+    repro_test.go:294: terraform apply -auto-approve → exit 0
+    repro_test.go:298: terraform destroy -auto-approve → exit 1: Error: Cannot delete Virtax machine operation timed out or was canceled, refresh state before retrying 
+    repro_test.go:299: destroy never succeeds, Remove calls sent: 0
+--- FAIL: TestF04_DestroyOnDeadWorker (6.34s)
+=== RUN   TestF05_CreateBeforeDestroy
+    repro_test.go:308: terraform apply -auto-approve → exit 0
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax point with virtax_point.warm, on main.tf line 23, in resource "virtax_point" "warm": 23: resource "virtax_point" "warm" { resource_key already present in this stack. Inspect matches and use tofu import ADDRESS ID. No create was sent 
+    repro_test.go:311: create_before_destroy can never replace a virtax resource
+--- FAIL: TestF05_CreateBeforeDestroy (1.35s)
+=== RUN   TestF06_ReconciliationWaitsForVisibility
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { outcome unknown for creation_id e33500ac55f7ae99e3c2f90454b1e526. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID for a confirmed match. No create retry was sent 
+    repro_test.go:321: gave up after 600ms of a 20s budget, the object appeared afterwards
+    repro_test.go:133: terraform state list → exit 0
+    repro_test.go:325: ORPHAN: server holds 1 object(s), state is empty
+--- FAIL: TestF06_ReconciliationWaitsForVisibility (1.86s)
+=== RUN   TestF06b_NoLeaderIsRetried
+    repro_test.go:124: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { outcome unknown for creation_id f82b6948e2db9ad69a03477b79c1aafb. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID for a confirmed match. No create retry was sent 
+    repro_test.go:335: a leader election of one call fails the apply as an unknown outcome
+--- FAIL: TestF06b_NoLeaderIsRetried (0.59s)
+=== RUN   TestF07_DiagnosticsAreActionable
+    repro_test.go:343: terraform apply -auto-approve → exit 1: Error: Cannot create Virtax machine with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { Virtax RPC ResourceExhausted: inspect the object and refresh state before retrying 
+    repro_test.go:345: NoRoom (ResourceExhausted) gives no hint about capacity
+    repro_test.go:351: terraform apply -auto-approve → exit 0
+    repro_test.go:353: terraform apply -auto-approve → exit 1: Error: Cannot update Virtax machine with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { Virtax RPC InvalidArgument: check names, sizes, source and references 
+    repro_test.go:355: NotAStep gives no hint about the 128 MiB step
+--- FAIL: TestF07_DiagnosticsAreActionable (1.84s)
+=== RUN   TestF08_LimitsAreCheckedAtPlan
+    repro_test.go:363: terraform plan → exit 0
+    repro_test.go:364: a 129 character name passes plan and fails in the middle of apply
+--- FAIL: TestF08_LimitsAreCheckedAtPlan (0.46s)
+=== RUN   TestF09_StoppedMachineIsDrift
+    repro_test.go:372: terraform apply -auto-approve → exit 0
+    repro_test.go:378: terraform plan -detailed-exitcode → exit 0
+    repro_test.go:379: the workload is down and plan -detailed-exitcode answers 0 (no changes)
+--- FAIL: TestF09_StoppedMachineIsDrift (1.07s)
+=== RUN   TestP01_AsyncLifecycleAndDestroyOrder
+    repro_test.go:388: terraform apply -auto-approve → exit 0
+    repro_test.go:137: terraform plan -out=p → exit 0
+    repro_test.go:138: terraform show -json p → exit 0
+    repro_test.go:137: terraform plan -out=p → exit 0
+    repro_test.go:138: terraform show -json p → exit 0
+    repro_test.go:397: terraform destroy -auto-approve → exit 0
+--- PASS: TestP01_AsyncLifecycleAndDestroyOrder (10.24s)
+=== RUN   TestP02_ForeignObjectsSurvive
+    repro_test.go:411: terraform import virtax_disk.data foreign → exit 1: Error: Refusing unmanaged disk ownership mismatch: check the ID and stack_id, resource_key and creation_id labels before continuing 
+    repro_test.go:411: terraform import virtax_disk.data frozen → exit 1: Error: Cannot represent Virtax disk frozen disks belong to a Point and cannot be managed independently 
+    repro_test.go:416: terraform apply -auto-approve → exit 0
+    repro_test.go:417: terraform destroy -auto-approve → exit 0
+--- PASS: TestP02_ForeignObjectsSurvive (2.16s)
+=== RUN   TestP03_KeyStaysOutOfLogsAndState
+    repro_test.go:428: terraform apply -auto-approve → exit 0: Error:<nil> connectedAddress:{Addr: ServerName: Attributes:<nil> BalancerAttributes:<nil> Metadata:<nil>}} 2026-12-27T00:25:21.262-0300 [DEBUG] provider.terraform-provider-virtax.exe: 2026/12/27 00:25:21 INFO: [core] CPU time info is unavailable on non-linux environments. 2026/12/27 00:25:21 INFO: [core] [Channel #1 SubChannel #2]Subchannel Connectivity change to READY 2026/12/27 00:25:21 INFO: [pick-first-lb] [pick-
+--- PASS: TestP03_KeyStaysOutOfLogsAndState (0.69s)
+FAIL
+FAIL	virtax-declarative/audit/repro	40.961s
+FAIL

@@ -1,0 +1,15 @@
+Private working directory: %TEMP%\virtax-livesim-8qp2n0y3\live-20261227t032835z-51096f01
+provider binary {'sha256': 'efaa6de53be9dded9b02821b608215ecb3c2597b3a7b28a850e483789abb47e1'}
+tofu version {'code': 0}
+tofu version {'version': 'OpenTofu v1.13.13'}
+tofu init {'code': 0}
+tofu validate {'code': 0}
+tofu providers schema -json {'code': 0}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 2}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {'virtax_disk.base': ['create'], 'virtax_disk.clone': ['create'], 'virtax_disk.scratch': ['create'], 'virtax_machine.fork': ['create'], 'virtax_machine.source': ['create'], 'virtax_network.private': ['create'], 'virtax_point.warm': ['create']}}
+vx version --json {'code': 0}
+vx version {'release': 'v0.1.21', 'commit': 'double'}
+vx disk get external {'code': 0}
+tofu apply -auto-approve -target=virtax_machine.source {'code': 1}
+{"scenario": "transient-error", "verify.py": "FAIL: Unexpected CLI exit. Inspect the private working directory before retrying.", "left on server": {"networks": ["net_1"], "disks": ["dsk_2", "external"]}, "sentinel": {"name": "theirs", "size": 5368709120}}

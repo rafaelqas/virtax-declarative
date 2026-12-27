@@ -1,0 +1,14 @@
+=== RUN   TestF14_Absence
+    regression_test.go:487: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:488: terraform apply -auto-approve → exit 0
+    regression_test.go:490: terraform apply -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC NotFound: the answer does not name this object, so it is not proof that the object is gone. State was kept. Check VIRTAX_API and any proxy in between
+    regression_test.go:491: terraform destroy -auto-approve → exit 1: Error: Cannot read Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC NotFound: the answer does not name this object, so it is not proof that the object is gone. State was kept. Check VIRTAX_API and any proxy in between
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:495: terraform plan -out=p → exit 0
+    regression_test.go:495: terraform show -json p → exit 0
+    regression_test.go:500: terraform plan -out=p → exit 0
+    regression_test.go:500: terraform show -json p → exit 0
+    regression_test.go:503: terraform apply -auto-approve → exit 0
+    regression_test.go:504: terraform destroy -auto-approve → exit 0
+--- PASS: TestF14_Absence (8.70s)
+PASS

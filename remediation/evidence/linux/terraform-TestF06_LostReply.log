@@ -1,0 +1,7 @@
+=== RUN   TestF06_LostReply
+    regression_test.go:359: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:360: terraform apply -auto-approve → exit 0
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:365: terraform destroy -auto-approve → exit 0
+--- PASS: TestF06_LostReply (5.10s)
+PASS

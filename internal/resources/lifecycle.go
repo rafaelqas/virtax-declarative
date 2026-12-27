@@ -12,8 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"google.golang.org/protobuf/proto"
 
 	c "virtax-declarative/internal/proto/cluster"
@@ -21,56 +20,6 @@ import (
 	m "virtax-declarative/internal/proto/control/machine"
 	v "virtax-declarative/internal/proto/machine"
 )
-
-var ownership = errors.New("ownership mismatch: check the ID and stack_id, resource_key and creation_id labels before continuing")
-
-// Never pass server-controlled strings or raw transport errors to diagnostics.
-func safe(err error) error {
-	if err == nil {
-		return nil
-	}
-	if errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled) {
-		return errors.New("operation timed out or was canceled, refresh state before retrying")
-	}
-	if s, ok := status.FromError(err); ok {
-		hint := "inspect the object and refresh state before retrying"
-		switch s.Code() {
-		case codes.PermissionDenied, codes.Unauthenticated:
-			hint = "check VIRTAX_API_KEY and cluster permissions"
-		case codes.Unavailable, codes.DeadlineExceeded:
-			hint = "check VIRTAX_API, TLS and timeout, then refresh"
-		case codes.FailedPrecondition:
-			hint = "check dependencies, machine phase and resource limits"
-		case codes.InvalidArgument:
-			hint = "check names, sizes, source and references"
-		}
-		return fmt.Errorf("Virtax RPC %s: %s", s.Code(), hint)
-	}
-	return err
-}
-
-// A missing dependency reported as a detail must not evict a different object.
-func (r *managed) missing(err error, id string) bool {
-	if status.Code(err) != codes.NotFound {
-		return false
-	}
-	details := status.Convert(err).Details()
-	if len(details) == 0 {
-		return true
-	}
-	switch detail := details[0].(type) {
-	case *v.NoSuchDisk:
-		return r.kind == "disk" && detail.Disk == id
-	case *v.NoSuchMachine:
-		return r.kind == "machine" && detail.Machine == id
-	case *v.NoSuchNetwork:
-		return r.kind == "network" && detail.Network == id
-	case *v.NoSuchPoint:
-		return r.kind == "point" && detail.Point == id
-	default:
-		return false
-	}
-}
 
 func (r *managed) owns(b *Common, o object) bool {
 	if o == nil || o.GetId() == "" || b.Key.ValueString() == "" {
@@ -97,6 +46,7 @@ func (r *managed) ImportState(ctx context.Context, req resource.ImportStateReque
 		return
 	}
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
+	resp.Diagnostics.Append(resp.Private.SetKey(ctx, importedKey, []byte("true"))...)
 }
 
 func (r *managed) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -108,10 +58,17 @@ func (r *managed) Read(ctx context.Context, req resource.ReadRequest, resp *reso
 	ctx, cancel := context.WithTimeout(ctx, r.Timeout)
 	defer cancel()
 	b := data.base()
-	o, err := r.get(ctx, b.ID.ValueString())
+	var o object
+	get := func() (err error) { o, err = r.get(ctx, b.ID.ValueString()); return err }
+	err := read(ctx, get)
 	if r.missing(err, b.ID.ValueString()) {
-		resp.State.RemoveResource(ctx)
-		return
+		// A control node answers from its own copy, which may trail the leader
+		// for a moment. Forget an object only when it is still gone later.
+		pause(ctx, min(time.Second, r.Timeout/4))
+		if err = read(ctx, get); r.missing(err, b.ID.ValueString()) {
+			resp.State.RemoveResource(ctx)
+			return
+		}
 	}
 	if err != nil {
 		resp.Diagnostics.AddError("Cannot read Virtax "+r.kind, safe(err).Error())
@@ -129,54 +86,100 @@ func (r *managed) Read(ctx context.Context, req resource.ReadRequest, resp *reso
 		resp.Diagnostics.AddError("Cannot represent Virtax "+r.kind, err.Error())
 		return
 	}
+	if note := health(o); note != "" {
+		resp.Diagnostics.AddWarning("Virtax "+r.kind+" "+b.ID.ValueString()+" needs attention", note)
+	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, data)...)
 }
 
-func ambiguous(err error) bool {
-	switch status.Code(err) {
-	case codes.DeadlineExceeded, codes.Unavailable, codes.Unknown, codes.Internal, codes.Canceled, codes.Aborted, codes.DataLoss:
-		return true
+// health reports what the plan cannot show as a change.
+func health(o object) string {
+	switch x := o.(type) {
+	case *c.Placed:
+		if x.Phase != v.Phase_PHASE_RUNNING {
+			return "The machine is in " + x.Phase.String() + ", not running. This provider does not manage power, so the plan shows no change for it. Start it with vx machine start, or replace it."
+		}
+	case *v.Disk:
+		if x.Failed != nil || x.Doubtful != nil {
+			return "Virtax reports that this disk failed or cannot be vouched for. Inspect it with vx disk get before relying on it."
+		}
+	case *v.Point:
+		if x.Failed != nil || x.Doubtful != nil {
+			return "Virtax reports that this Point failed or cannot be vouched for. Inspect it with vx point get before forking from it."
+		}
 	}
-	return errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)
+	return ""
 }
 
 func (r *managed) createOnce(ctx context.Context, data model) (object, error) {
-	// Serialize preflight and submission in this provider process only.
-	r.CreateLock.Lock()
-	defer r.CreateLock.Unlock()
 	b := data.base()
-	matches, err := r.find(ctx, b.Key.ValueString())
+	// Serialize preflight and submission of one key in this provider process.
+	// Other keys are not held up by a slow call.
+	defer r.Lock(r.kind + "/" + b.Key.ValueString())()
+	var matches []object
+	err := read(ctx, func() (err error) { matches, err = r.find(ctx, b.Key.ValueString()); return err })
 	if err != nil {
 		return nil, safe(err)
 	}
 	if len(matches) != 0 {
-		return nil, errors.New("resource_key already present in this stack. Inspect matches and use tofu import ADDRESS ID. No create was sent")
+		ids := make([]string, len(matches))
+		for i, o := range matches {
+			ids[i] = clean(o.GetId())
+		}
+		return nil, fmt.Errorf("resource_key already present in this stack: %s. No create was sent. If this is what an earlier apply left behind, inspect it and use tofu import ADDRESS ID (or terraform import). If this replaces it with create_before_destroy, give the new object its own resource_key", strings.Join(ids, ", "))
 	}
 	var token [16]byte
 	rand.Read(token[:])
 	b.Creation = types.StringValue(fmt.Sprintf("%x", token))
 	// Reserve part of the overall deadline for a read-only reconciliation.
+	reserve := min(10*time.Second, r.Timeout/4)
 	deadline, _ := ctx.Deadline()
-	attempt, cancel := context.WithDeadline(ctx, deadline.Add(-min(10*time.Second, r.Timeout/4)))
+	attempt, cancel := context.WithDeadline(ctx, deadline.Add(-reserve))
 	defer cancel()
-	o, err := r.issueCreate(attempt, data)
+	var o object
+	err = write(attempt, func() (err error) { o, err = r.issueCreate(attempt, data); return err })
 	if err == nil && r.owns(b, o) {
 		return o, nil
 	}
 	if err != nil && !ambiguous(err) {
 		return nil, safe(err)
 	}
-	matches, listErr := r.find(ctx, b.Key.ValueString())
-	if listErr == nil && len(matches) == 1 && r.owns(b, matches[0]) {
-		return matches[0], nil
+	if o = r.reconcile(ctx, b, reserve); o != nil {
+		return o, nil
 	}
-	return nil, fmt.Errorf("outcome unknown for creation_id %s. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID for a confirmed match. No create retry was sent", b.Creation.ValueString())
+	return nil, fmt.Errorf("outcome unknown for creation_id %s. The object may still appear. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID (or terraform import) for a confirmed match. No create retry was sent", b.Creation.ValueString())
+}
+
+// reconcile looks for the object of an attempt whose answer was lost. A change
+// can be agreed after its answer was given up, so one empty List proves nothing.
+// It also runs after an interrupt, for the reserved time only.
+func (r *managed) reconcile(ctx context.Context, b *Common, reserve time.Duration) object {
+	window := reserve
+	if deadline, ok := ctx.Deadline(); ok && ctx.Err() == nil {
+		window = max(reserve, min(30*time.Second, time.Until(deadline)))
+	}
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), window)
+	defer cancel()
+	for delay := 200 * time.Millisecond; ; delay = min(2*delay, 2*time.Second) {
+		matches, err := r.find(ctx, b.Key.ValueString())
+		if err == nil && len(matches) == 1 && r.owns(b, matches[0]) {
+			return matches[0]
+		}
+		if err == nil && len(matches) != 0 || pause(ctx, delay) != nil {
+			return nil
+		}
+	}
 }
 
 func (r *managed) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	data := r.blank()
 	resp.Diagnostics.Append(req.Plan.Get(ctx, data)...)
 	if resp.Diagnostics.HasError() {
+		return
+	}
+	// Values that were unknown while planning are known now. Check them again
+	// before anything is sent.
+	if validate(data, &resp.Diagnostics); resp.Diagnostics.HasError() {
 		return
 	}
 	ctx, cancel := context.WithTimeout(ctx, r.Timeout)
@@ -186,22 +189,34 @@ func (r *managed) Create(ctx context.Context, req resource.CreateRequest, resp *
 		resp.Diagnostics.AddError("Cannot create Virtax "+r.kind, err.Error())
 		return
 	}
+	// The object exists from here on. Every way out records it, so that the
+	// CLI keeps it as tainted when something below fails.
 	b := data.base()
 	b.ID = types.StringValue(o.GetId())
-	o, err = r.wait(ctx, b, false)
-	if err == nil {
-		if disk, ok := data.(*diskModel); ok {
-			o, err = r.grow(ctx, disk, o.(*v.Disk))
-		}
+	latest, err := r.wait(ctx, b, false)
+	if disk, ok := data.(*diskModel); ok && err == nil {
+		latest, err = r.grow(ctx, disk, latest.(*v.Disk))
 	}
-	if err == nil {
-		err = observe(data, o)
+	if latest != nil {
+		o = latest
 	}
-	if err != nil {
-		resp.Diagnostics.AddError("Virtax "+r.kind+" created, completion unconfirmed", fmt.Sprintf("%s. Inspect the object, then use tofu import ADDRESS %s before another apply.", safe(err), b.ID.ValueString()))
-		return
+	if seen := observe(data, o); err == nil {
+		err = seen
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, data)...)
+	if err == nil {
+		return
+	}
+	known, e := tftypes.Transform(resp.State.Raw, func(_ *tftypes.AttributePath, x tftypes.Value) (tftypes.Value, error) {
+		if !x.IsKnown() {
+			return tftypes.NewValue(x.Type(), nil), nil
+		}
+		return x, nil
+	})
+	if e == nil {
+		resp.State.Raw = known
+	}
+	resp.Diagnostics.AddError("Virtax "+r.kind+" created, completion unconfirmed", fmt.Sprintf("%s. %s %s exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with tofu untaint ADDRESS (or terraform untaint).", safe(err), r.kind, clean(b.ID.ValueString())))
 }
 
 func (r *managed) grow(ctx context.Context, x *diskModel, actual *v.Disk) (object, error) {
@@ -215,7 +230,10 @@ func (r *managed) grow(ctx context.Context, x *diskModel, actual *v.Disk) (objec
 	if want == actual.Size {
 		return actual, nil
 	}
-	_, err := r.Disk.Grow(ctx, &d.GrowRequest{Disk: actual.Id, Size: want})
+	err := write(ctx, func() error {
+		_, err := r.Disk.Grow(ctx, &d.GrowRequest{Disk: actual.Id, Size: want})
+		return err
+	})
 	if err != nil {
 		return nil, err
 	}
@@ -230,10 +248,12 @@ func (r *managed) applyUpdate(ctx context.Context, data model, old model) (objec
 	if !b.Key.Equal(prior.Key) {
 		return nil, ownership
 	}
-	o, err := r.checked(ctx, prior)
-	if err != nil {
+	var o object
+	fetch := func() (err error) { o, err = r.checked(ctx, prior); return err }
+	if err := read(ctx, fetch); err != nil {
 		return nil, err
 	}
+	var err error
 	switch x := data.(type) {
 	case *diskModel:
 		o, err = r.grow(ctx, x, o.(*v.Disk))
@@ -245,11 +265,14 @@ func (r *managed) applyUpdate(ctx context.Context, data model, old model) (objec
 				resize.Cpus = proto.Uint32(uint32(n))
 			}
 			if n := x.Memory.ValueInt64(); n > 0 && n != int64(vm.Shape.GetMemory()) {
+				if hint := misstep(int64(vm.Shape.GetMemory()), n); hint != "" {
+					return nil, errors.New(hint)
+				}
 				resize.Memory = proto.Uint64(uint64(n))
 			}
 		}
 		if resize.Cpus != nil || resize.Memory != nil {
-			o, err = r.Machine.Resize(ctx, resize)
+			err = write(ctx, func() (err error) { o, err = r.Machine.Resize(ctx, resize); return err })
 		}
 	}
 	if err != nil {
@@ -259,11 +282,12 @@ func (r *managed) applyUpdate(ctx context.Context, data model, old model) (objec
 		return nil, ownership
 	}
 	if b.Name.ValueString() != o.GetName() || !maps.Equal(r.description(b).Labels.Labels, o.GetLabels()) {
-		if err = r.rename(ctx, b); err != nil {
+		if err = write(ctx, func() error { return r.rename(ctx, b) }); err != nil {
 			return nil, err
 		}
 	}
-	return r.checked(ctx, b)
+	err = read(ctx, fetch)
+	return o, err
 }
 
 func (r *managed) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
@@ -287,30 +311,53 @@ func (r *managed) Update(ctx context.Context, req resource.UpdateRequest, resp *
 }
 
 func (r *managed) destroy(ctx context.Context, b *Common) error {
-	o, err := r.checked(ctx, b)
-	if r.missing(err, b.ID.ValueString()) {
+	id := b.ID.ValueString()
+	var o object
+	fetch := func() (err error) { o, err = r.checked(ctx, b); return err }
+	err := read(ctx, fetch)
+	if r.missing(err, id) {
 		return nil
 	}
 	if err != nil {
 		return err
 	}
-	if vm, ok := o.(*c.Placed); ok && (vm.Phase != v.Phase_PHASE_STOPPED || vm.Wanted != v.Phase_PHASE_STOPPED) {
+	// A hibernated machine can be removed as it is.
+	if vm, ok := o.(*c.Placed); ok && vm.Wanted != v.Phase_PHASE_HIBERNATED && (vm.Phase != v.Phase_PHASE_STOPPED || vm.Wanted != v.Phase_PHASE_STOPPED) {
 		if vm.Wanted != v.Phase_PHASE_STOPPED {
-			_, err = r.Machine.Stop(ctx, &m.StopRequest{Machine: vm.Id, Force: proto.Bool(false)})
+			err = write(ctx, func() error {
+				_, err := r.Machine.Stop(ctx, &m.StopRequest{Machine: vm.Id, Force: proto.Bool(false)})
+				return err
+			})
 			if err != nil {
 				return err
 			}
 		}
-		if _, err = r.wait(ctx, b, true); err != nil {
+		// A live worker confirms the stop. A dead one never does, and then
+		// Virtax itself allows Remove (apply.rs: worker_gone). It also refuses
+		// Remove while the machine may still run, so asking is always safe.
+		grace, cancel := context.WithTimeout(ctx, min(30*time.Second, r.Timeout/2))
+		_, err = r.wait(grace, b, true)
+		cancel()
+		if errors.Is(err, ownership) {
 			return err
 		}
 	}
 	// Never follow links to disks, machines, or networks for deletion.
-	err = r.remove(ctx, b.ID.ValueString())
-	if r.missing(err, b.ID.ValueString()) {
-		return nil
-	}
-	return err
+	// IDs are never reused, so repeating Remove cannot reach another object.
+	// Ownership is read again before each attempt.
+	return again(ctx, r.Timeout, func(err error) bool {
+		_, moving := detail(err).(*v.WrongPhase)
+		return moving || notMade(err) || ambiguous(err)
+	}, func() error {
+		err := read(ctx, fetch)
+		if err == nil {
+			err = r.remove(ctx, id)
+		}
+		if r.missing(err, id) {
+			return nil
+		}
+		return err
+	})
 }
 
 func (r *managed) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {

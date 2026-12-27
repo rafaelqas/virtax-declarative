@@ -1,0 +1,19 @@
+=== RUN   TestF01_TransientErrors
+=== RUN   TestF01_TransientErrors/stale
+    regression_test.go:94: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:95: terraform apply -auto-approve → exit 0
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:97: terraform plan -out=p → exit 0
+    regression_test.go:97: terraform show -json p → exit 0
+    regression_test.go:98: terraform destroy -auto-approve → exit 0
+=== RUN   TestF01_TransientErrors/unavailable
+    regression_test.go:94: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:95: terraform apply -auto-approve → exit 0
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:97: terraform plan -out=p → exit 0
+    regression_test.go:97: terraform show -json p → exit 0
+    regression_test.go:98: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01_TransientErrors (10.40s)
+    --- PASS: TestF01_TransientErrors/stale (4.44s)
+    --- PASS: TestF01_TransientErrors/unavailable (5.96s)
+PASS

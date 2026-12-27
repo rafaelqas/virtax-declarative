@@ -1,0 +1,369 @@
+Working directory: %LOCAL%\virtax-simulated-jwic0zci\live-20261227t044501z-c17dc4c5
+{"at": "2026-12-27T04:45:02+00:00", "step": "prepare", "what": "provider binary", "sha256": "4d296865625a1048d4cca5724ae7fbf3cb53cce6d66d7c1fb6912e892a6f8837", "prebuilt": true}
+{"at": "2026-12-27T04:45:02+00:00", "step": "prepare", "what": "command", "command": "terraform version", "code": 0, "output": "001.txt"}
+{"at": "2026-12-27T04:45:02+00:00", "step": "prepare", "what": "cli", "version": "Terraform v1.14.6"}
+{"at": "2026-12-27T04:45:02+00:00", "step": "prepare", "what": "command", "command": "terraform init", "code": 0, "output": "002.txt"}
+{"at": "2026-12-27T04:45:05+00:00", "step": "prepare", "what": "command", "command": "terraform validate", "code": 0, "output": "003.txt"}
+{"at": "2026-12-27T04:45:06+00:00", "step": "prepare", "what": "command", "command": "terraform providers schema -json", "code": 0, "output": "004.txt"}
+{"at": "2026-12-27T04:45:06+00:00", "step": "look around", "what": "command", "command": "vx version --json", "code": 0, "output": "005.txt"}
+{"at": "2026-12-27T04:45:06+00:00", "step": "look around", "what": "vx", "release": "v0.1.21", "commit": "double"}
+{"at": "2026-12-27T04:45:06+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "006.txt"}
+{"at": "2026-12-27T04:45:06+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "007.txt"}
+{"at": "2026-12-27T04:45:06+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "008.txt"}
+{"at": "2026-12-27T04:45:06+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "009.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "010.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "011.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "012.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "013.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "baseline", "objects": 5, "sha256": "b478c541d1863b1e0f0906d10a0d6684f61d958f381559f148161341033ef628"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "014.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "015.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "016.txt"}
+{"at": "2026-12-27T04:45:07+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "017.txt"}
+{"at": "2026-12-27T04:45:08+00:00", "step": "look around", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "018.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "look around", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "019.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "look around", "what": "planned", "changes": {"virtax_disk.base": ["create"], "virtax_disk.clone": ["create"], "virtax_disk.scratch": ["create"], "virtax_machine.fork": ["create"], "virtax_machine.source": ["create"], "virtax_network.private": ["create"], "virtax_point.warm": ["create"]}}
+{"at": "2026-12-27T04:45:09+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "020.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "021.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "022.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "023.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "look around", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "seed the source", "what": "command", "command": "vx --json network list", "code": 0, "output": "024.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "seed the source", "what": "command", "command": "vx --json disk list", "code": 0, "output": "025.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "seed the source", "what": "command", "command": "vx --json machine list", "code": 0, "output": "026.txt"}
+{"at": "2026-12-27T04:45:09+00:00", "step": "seed the source", "what": "command", "command": "vx --json point list", "code": 0, "output": "027.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "terraform apply -auto-approve -target=virtax_machine.source", "code": 0, "output": "028.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx --json network list", "code": 0, "output": "029.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx --json disk list", "code": 0, "output": "030.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx --json machine list", "code": 0, "output": "031.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx --json point list", "code": 0, "output": "032.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "terraform output -raw source_id", "code": 0, "output": "033.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "034.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw SET continuity live-20261227t044501z-c17dc4c5", "code": 0, "output": "035.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- stat -f -c %T /var/lib", "code": 0, "output": "036.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "guest storage", "filesystem": "ext2/ext3"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- sh -c printf %s 'captured' > /var/lib/virtax-check && sync", "code": 0, "output": "037.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "seed the source", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "038.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "fork", "what": "command", "command": "vx --json network list", "code": 0, "output": "039.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "fork", "what": "command", "command": "vx --json disk list", "code": 0, "output": "040.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "fork", "what": "command", "command": "vx --json machine list", "code": 0, "output": "041.txt"}
+{"at": "2026-12-27T04:45:12+00:00", "step": "fork", "what": "command", "command": "vx --json point list", "code": 0, "output": "042.txt"}
+{"at": "2026-12-27T04:45:15+00:00", "step": "fork", "what": "command", "command": "terraform apply -auto-approve", "code": 0, "output": "043.txt"}
+{"at": "2026-12-27T04:45:15+00:00", "step": "fork", "what": "command", "command": "vx --json network list", "code": 0, "output": "044.txt"}
+{"at": "2026-12-27T04:45:15+00:00", "step": "fork", "what": "command", "command": "vx --json disk list", "code": 0, "output": "045.txt"}
+{"at": "2026-12-27T04:45:15+00:00", "step": "fork", "what": "command", "command": "vx --json machine list", "code": 0, "output": "046.txt"}
+{"at": "2026-12-27T04:45:15+00:00", "step": "fork", "what": "command", "command": "vx --json point list", "code": 0, "output": "047.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "fork", "what": "command", "command": "terraform output -raw fork_id", "code": 0, "output": "048.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "fork", "what": "command", "command": "terraform state pull", "code": 0, "output": "049.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "fork", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "050.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "fork", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- redis-cli --raw GET continuity", "code": 0, "output": "051.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "fork", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- cat /var/lib/virtax-check", "code": 0, "output": "052.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "fork", "what": "command", "command": "terraform output -raw point_id", "code": 0, "output": "053.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "fork", "what": "proved: The fork resumed the running process and its memory", "claim": "continuity", "source": "mch_3", "fork": "mch_8", "point": "pnt_6", "run_id_sha256": "af88cd2cad6d913370dd47c02ee1762dbfe62ea9a5481e496d5ca7656ecad4e2"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "054.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw SET divergence from-source", "code": 0, "output": "055.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw SET only-from-source 1", "code": 0, "output": "056.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- sh -c printf %s 'from-source' > /var/lib/virtax-check && sync", "code": 0, "output": "057.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- redis-cli --raw SET divergence from-fork", "code": 0, "output": "058.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- redis-cli --raw SET only-from-fork 1", "code": 0, "output": "059.txt"}
+{"at": "2026-12-27T04:45:16+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- sh -c printf %s 'from-fork' > /var/lib/virtax-check && sync", "code": 0, "output": "060.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw GET divergence", "code": 0, "output": "061.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw EXISTS only-from-fork", "code": 0, "output": "062.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- redis-cli --raw GET divergence", "code": 0, "output": "063.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- redis-cli --raw EXISTS only-from-source", "code": 0, "output": "064.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "proved: Writes to memory after the fork stay on their side", "claim": "memory-isolation"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- sh -c sync && echo 3 > /proc/sys/vm/drop_caches", "code": 0, "output": "065.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- sh -c sync && echo 3 > /proc/sys/vm/drop_caches", "code": 0, "output": "066.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- cat /var/lib/virtax-check", "code": 0, "output": "067.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_8 --timeout 10s -- cat /var/lib/virtax-check", "code": 0, "output": "068.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "proved: Writes to disk after the fork stay on their side", "claim": "storage-isolation"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "069.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "proved: The source process went on undisturbed", "claim": "source-continues"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx --json network list", "code": 0, "output": "070.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx --json disk list", "code": 0, "output": "071.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx --json machine list", "code": 0, "output": "072.txt"}
+{"at": "2026-12-27T04:45:17+00:00", "step": "isolation", "what": "command", "command": "vx --json point list", "code": 0, "output": "073.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "074.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "075.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "planned", "changes": {}}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "command", "command": "vx --json network list", "code": 0, "output": "076.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "command", "command": "vx --json disk list", "code": 0, "output": "077.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "command", "command": "vx --json machine list", "code": 0, "output": "078.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "command", "command": "vx --json point list", "code": 0, "output": "079.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "isolation", "what": "proved: A second plan is empty", "claim": "no-change"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "state survives failures", "what": "command", "command": "terraform state pull", "code": 0, "output": "080.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "state survives failures", "what": "command", "command": "vx --json network list", "code": 0, "output": "081.txt"}
+{"at": "2026-12-27T04:45:18+00:00", "step": "state survives failures", "what": "command", "command": "vx --json disk list", "code": 0, "output": "082.txt"}
+{"at": "2026-12-27T04:45:19+00:00", "step": "state survives failures", "what": "command", "command": "vx --json machine list", "code": 0, "output": "083.txt"}
+{"at": "2026-12-27T04:45:19+00:00", "step": "state survives failures", "what": "command", "command": "vx --json point list", "code": 0, "output": "084.txt"}
+{"at": "2026-12-27T04:45:19+00:00", "step": "state survives failures", "what": "command", "command": "terraform plan", "code": 1, "output": "085.txt"}
+{"at": "2026-12-27T04:45:19+00:00", "step": "state survives failures", "what": "command", "command": "vx --json network list", "code": 0, "output": "086.txt"}
+{"at": "2026-12-27T04:45:19+00:00", "step": "state survives failures", "what": "command", "command": "vx --json disk list", "code": 0, "output": "087.txt"}
+{"at": "2026-12-27T04:45:19+00:00", "step": "state survives failures", "what": "command", "command": "vx --json machine list", "code": 0, "output": "088.txt"}
+{"at": "2026-12-27T04:45:19+00:00", "step": "state survives failures", "what": "command", "command": "vx --json point list", "code": 0, "output": "089.txt"}
+{"at": "2026-12-27T04:45:20+00:00", "step": "state survives failures", "what": "command", "command": "terraform state pull", "code": 0, "output": "090.txt"}
+{"at": "2026-12-27T04:45:20+00:00", "step": "state survives failures", "what": "wrong key: refused, state and server unchanged"}
+{"at": "2026-12-27T04:45:20+00:00", "step": "state survives failures", "what": "command", "command": "terraform state pull", "code": 0, "output": "091.txt"}
+{"at": "2026-12-27T04:45:20+00:00", "step": "state survives failures", "what": "command", "command": "vx --json network list", "code": 0, "output": "092.txt"}
+{"at": "2026-12-27T04:45:20+00:00", "step": "state survives failures", "what": "command", "command": "vx --json disk list", "code": 0, "output": "093.txt"}
+{"at": "2026-12-27T04:45:20+00:00", "step": "state survives failures", "what": "command", "command": "vx --json machine list", "code": 0, "output": "094.txt"}
+{"at": "2026-12-27T04:45:20+00:00", "step": "state survives failures", "what": "command", "command": "vx --json point list", "code": 0, "output": "095.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "terraform apply -auto-approve", "code": 1, "output": "096.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json network list", "code": 0, "output": "097.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json disk list", "code": 0, "output": "098.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json machine list", "code": 0, "output": "099.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json point list", "code": 0, "output": "100.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "terraform state pull", "code": 0, "output": "101.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "wrong key on apply: refused, state and server unchanged"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "terraform state pull", "code": 0, "output": "102.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json network list", "code": 0, "output": "103.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json disk list", "code": 0, "output": "104.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json machine list", "code": 0, "output": "105.txt"}
+{"at": "2026-12-27T04:45:21+00:00", "step": "state survives failures", "what": "command", "command": "vx --json point list", "code": 0, "output": "106.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "state survives failures", "what": "command", "command": "terraform plan", "code": 1, "output": "107.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "state survives failures", "what": "command", "command": "vx --json network list", "code": 0, "output": "108.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "state survives failures", "what": "command", "command": "vx --json disk list", "code": 0, "output": "109.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "state survives failures", "what": "command", "command": "vx --json machine list", "code": 0, "output": "110.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "state survives failures", "what": "command", "command": "vx --json point list", "code": 0, "output": "111.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "state survives failures", "what": "command", "command": "terraform state pull", "code": 0, "output": "112.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "state survives failures", "what": "unreachable API: refused, state and server unchanged"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "failed create", "what": "command", "command": "vx --json network list", "code": 0, "output": "113.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "failed create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "114.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "failed create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "115.txt"}
+{"at": "2026-12-27T04:45:32+00:00", "step": "failed create", "what": "command", "command": "vx --json point list", "code": 0, "output": "116.txt"}
+{"at": "2026-12-27T04:45:34+00:00", "step": "failed create", "what": "command", "command": "terraform apply -auto-approve -target=virtax_disk.extra", "code": 1, "output": "117.txt"}
+{"at": "2026-12-27T04:45:34+00:00", "step": "failed create", "what": "command", "command": "vx --json network list", "code": 0, "output": "118.txt"}
+{"at": "2026-12-27T04:45:34+00:00", "step": "failed create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "119.txt"}
+{"at": "2026-12-27T04:45:34+00:00", "step": "failed create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "120.txt"}
+{"at": "2026-12-27T04:45:34+00:00", "step": "failed create", "what": "command", "command": "vx --json point list", "code": 0, "output": "121.txt"}
+{"at": "2026-12-27T04:45:34+00:00", "step": "failed create", "what": "command", "command": "terraform state pull", "code": 0, "output": "122.txt"}
+{"at": "2026-12-27T04:45:34+00:00", "step": "failed create", "what": "tracked", "status": "tainted"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "failed create", "what": "command", "command": "terraform destroy -auto-approve -target=virtax_disk.extra", "code": 0, "output": "123.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "failed create", "what": "command", "command": "vx --json network list", "code": 0, "output": "124.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "failed create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "125.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "failed create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "126.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "failed create", "what": "command", "command": "vx --json point list", "code": 0, "output": "127.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "failed create", "what": "proved: A create that failed after acceptance stayed in state and was removed", "claim": "failed-create-tracked"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "128.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "129.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "130.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "131.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "132.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "133.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "134.txt"}
+{"at": "2026-12-27T04:45:35+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "135.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "136.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "137.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "138.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "139.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "140.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "141.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "142.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "143.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "144.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "145.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "146.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "147.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "interrupted apply", "code": 1}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "148.txt"}
+{"at": "2026-12-27T04:45:36+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "149.txt"}
+{"at": "2026-12-27T04:45:37+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "150.txt"}
+{"at": "2026-12-27T04:45:37+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "151.txt"}
+{"at": "2026-12-27T04:45:37+00:00", "step": "interrupted create", "what": "command", "command": "terraform state pull", "code": 0, "output": "152.txt"}
+{"at": "2026-12-27T04:45:37+00:00", "step": "interrupted create", "what": "tracked", "status": "tainted"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "terraform destroy -auto-approve -target=virtax_disk.extra", "code": 0, "output": "153.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "154.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "155.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "156.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "157.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "proved: An interrupted create stayed in state and was removed", "claim": "interrupted-create-tracked"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "158.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "159.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "160.txt"}
+{"at": "2026-12-27T04:45:38+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "161.txt"}
+{"at": "2026-12-27T04:45:39+00:00", "step": "interrupted create", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "162.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "interrupted create", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "163.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "interrupted create", "what": "planned", "changes": {}}
+{"at": "2026-12-27T04:45:40+00:00", "step": "interrupted create", "what": "command", "command": "vx --json network list", "code": 0, "output": "164.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "interrupted create", "what": "command", "command": "vx --json disk list", "code": 0, "output": "165.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "interrupted create", "what": "command", "command": "vx --json machine list", "code": 0, "output": "166.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "interrupted create", "what": "command", "command": "vx --json point list", "code": 0, "output": "167.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "interrupted create", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "terraform output -raw network_id", "code": 0, "output": "168.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json network list", "code": 0, "output": "169.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json disk list", "code": 0, "output": "170.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json machine list", "code": 0, "output": "171.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json point list", "code": 0, "output": "172.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx network update net_1 --name external-change", "code": 0, "output": "173.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json network list", "code": 0, "output": "174.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json disk list", "code": 0, "output": "175.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json machine list", "code": 0, "output": "176.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json point list", "code": 0, "output": "177.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json network list", "code": 0, "output": "178.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json disk list", "code": 0, "output": "179.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json machine list", "code": 0, "output": "180.txt"}
+{"at": "2026-12-27T04:45:40+00:00", "step": "drift", "what": "command", "command": "vx --json point list", "code": 0, "output": "181.txt"}
+{"at": "2026-12-27T04:45:41+00:00", "step": "drift", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "182.txt"}
+{"at": "2026-12-27T04:45:41+00:00", "step": "drift", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "183.txt"}
+{"at": "2026-12-27T04:45:41+00:00", "step": "drift", "what": "planned", "changes": {"virtax_network.private": ["update"]}}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json network list", "code": 0, "output": "184.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json disk list", "code": 0, "output": "185.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json machine list", "code": 0, "output": "186.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json point list", "code": 0, "output": "187.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "terraform apply private/check.tfplan", "code": 0, "output": "188.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json network list", "code": 0, "output": "189.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json disk list", "code": 0, "output": "190.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json machine list", "code": 0, "output": "191.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json point list", "code": 0, "output": "192.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json network list", "code": 0, "output": "193.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json disk list", "code": 0, "output": "194.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json machine list", "code": 0, "output": "195.txt"}
+{"at": "2026-12-27T04:45:42+00:00", "step": "drift", "what": "command", "command": "vx --json point list", "code": 0, "output": "196.txt"}
+{"at": "2026-12-27T04:45:43+00:00", "step": "drift", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "197.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "198.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "planned", "changes": {}}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "command", "command": "vx --json network list", "code": 0, "output": "199.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "command", "command": "vx --json disk list", "code": 0, "output": "200.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "command", "command": "vx --json machine list", "code": 0, "output": "201.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "command", "command": "vx --json point list", "code": 0, "output": "202.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "drift", "what": "proved: A change made outside was detected and repaired, as read from the server", "claim": "drift-repaired", "network": "net_1"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "203.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "204.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "205.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "206.txt"}
+{"at": "2026-12-27T04:45:44+00:00", "step": "import", "what": "command", "command": "terraform state pull", "code": 0, "output": "207.txt"}
+{"at": "2026-12-27T04:45:45+00:00", "step": "import", "what": "command", "command": "terraform state rm virtax_machine.fork", "code": 0, "output": "208.txt"}
+{"at": "2026-12-27T04:45:45+00:00", "step": "import", "what": "command", "command": "terraform import virtax_machine.fork mch_8", "code": 0, "output": "209.txt"}
+{"at": "2026-12-27T04:45:46+00:00", "step": "import", "what": "command", "command": "terraform state pull", "code": 0, "output": "210.txt"}
+{"at": "2026-12-27T04:45:46+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "211.txt"}
+{"at": "2026-12-27T04:45:46+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "212.txt"}
+{"at": "2026-12-27T04:45:46+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "213.txt"}
+{"at": "2026-12-27T04:45:46+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "214.txt"}
+{"at": "2026-12-27T04:45:47+00:00", "step": "import", "what": "command", "command": "terraform plan", "code": 1, "output": "215.txt"}
+{"at": "2026-12-27T04:45:47+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "216.txt"}
+{"at": "2026-12-27T04:45:47+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "217.txt"}
+{"at": "2026-12-27T04:45:47+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "218.txt"}
+{"at": "2026-12-27T04:45:47+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "219.txt"}
+{"at": "2026-12-27T04:45:47+00:00", "step": "import", "what": "command", "command": "terraform state pull", "code": 0, "output": "220.txt"}
+{"at": "2026-12-27T04:45:47+00:00", "step": "import", "what": "import of virtax_machine.fork with its original configuration: refused, state and server unchanged"}
+{"at": "2026-12-27T04:45:48+00:00", "step": "import", "what": "command", "command": "terraform state rm virtax_disk.scratch", "code": 0, "output": "221.txt"}
+{"at": "2026-12-27T04:45:48+00:00", "step": "import", "what": "command", "command": "terraform import virtax_disk.scratch dsk_4", "code": 0, "output": "222.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "terraform state pull", "code": 0, "output": "223.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "224.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "225.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "226.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "227.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "terraform plan", "code": 1, "output": "228.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "229.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "230.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "231.txt"}
+{"at": "2026-12-27T04:45:49+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "232.txt"}
+{"at": "2026-12-27T04:45:50+00:00", "step": "import", "what": "command", "command": "terraform state pull", "code": 0, "output": "233.txt"}
+{"at": "2026-12-27T04:45:50+00:00", "step": "import", "what": "import of virtax_disk.scratch with its original configuration: refused, state and server unchanged"}
+{"at": "2026-12-27T04:45:51+00:00", "step": "import", "what": "command", "command": "terraform state rm virtax_disk.base", "code": 0, "output": "234.txt"}
+{"at": "2026-12-27T04:45:51+00:00", "step": "import", "what": "command", "command": "terraform import virtax_disk.base dsk_2", "code": 0, "output": "235.txt"}
+{"at": "2026-12-27T04:45:51+00:00", "step": "import", "what": "imported", "address": "virtax_disk.base", "id": "dsk_2"}
+{"at": "2026-12-27T04:45:52+00:00", "step": "import", "what": "command", "command": "terraform state rm virtax_disk.clone", "code": 0, "output": "236.txt"}
+{"at": "2026-12-27T04:45:52+00:00", "step": "import", "what": "command", "command": "terraform import virtax_disk.clone dsk_7", "code": 0, "output": "237.txt"}
+{"at": "2026-12-27T04:45:52+00:00", "step": "import", "what": "imported", "address": "virtax_disk.clone", "id": "dsk_7"}
+{"at": "2026-12-27T04:45:52+00:00", "step": "import", "what": "imported", "address": "virtax_disk.scratch", "id": "dsk_4"}
+{"at": "2026-12-27T04:45:52+00:00", "step": "import", "what": "imported", "address": "virtax_machine.fork", "id": "mch_8"}
+{"at": "2026-12-27T04:45:53+00:00", "step": "import", "what": "command", "command": "terraform state rm virtax_machine.source", "code": 0, "output": "238.txt"}
+{"at": "2026-12-27T04:45:54+00:00", "step": "import", "what": "command", "command": "terraform import virtax_machine.source mch_3", "code": 0, "output": "239.txt"}
+{"at": "2026-12-27T04:45:54+00:00", "step": "import", "what": "imported", "address": "virtax_machine.source", "id": "mch_3"}
+{"at": "2026-12-27T04:45:55+00:00", "step": "import", "what": "command", "command": "terraform state rm virtax_network.private", "code": 0, "output": "240.txt"}
+{"at": "2026-12-27T04:45:55+00:00", "step": "import", "what": "command", "command": "terraform import virtax_network.private net_1", "code": 0, "output": "241.txt"}
+{"at": "2026-12-27T04:45:55+00:00", "step": "import", "what": "imported", "address": "virtax_network.private", "id": "net_1"}
+{"at": "2026-12-27T04:45:56+00:00", "step": "import", "what": "command", "command": "terraform state rm virtax_point.warm", "code": 0, "output": "242.txt"}
+{"at": "2026-12-27T04:45:57+00:00", "step": "import", "what": "command", "command": "terraform import virtax_point.warm pnt_6", "code": 0, "output": "243.txt"}
+{"at": "2026-12-27T04:45:57+00:00", "step": "import", "what": "imported", "address": "virtax_point.warm", "id": "pnt_6"}
+{"at": "2026-12-27T04:45:57+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "244.txt"}
+{"at": "2026-12-27T04:45:57+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "245.txt"}
+{"at": "2026-12-27T04:45:57+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "246.txt"}
+{"at": "2026-12-27T04:45:57+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "247.txt"}
+{"at": "2026-12-27T04:45:57+00:00", "step": "import", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "248.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "249.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "planned", "changes": {}}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "250.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "251.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "252.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "253.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "terraform state pull", "code": 0, "output": "254.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json network list", "code": 0, "output": "255.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json disk list", "code": 0, "output": "256.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json machine list", "code": 0, "output": "257.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "command", "command": "vx --json point list", "code": 0, "output": "258.txt"}
+{"at": "2026-12-27T04:45:58+00:00", "step": "import", "what": "proved: Importing never planned a replacement, and all seven objects were imported unchanged", "claim": "import-is-safe", "objects": 7}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "terraform output -raw scratch_id", "code": 0, "output": "259.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "260.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "261.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "262.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "263.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "264.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "265.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "266.txt"}
+{"at": "2026-12-27T04:45:59+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "267.txt"}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "268.txt"}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "269.txt"}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "planned", "changes": {"virtax_disk.scratch": ["update"]}}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "270.txt"}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "271.txt"}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "272.txt"}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "273.txt"}
+{"at": "2026-12-27T04:46:00+00:00", "step": "growth", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "terraform apply private/check.tfplan", "code": 0, "output": "274.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "275.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "276.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "277.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "278.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "279.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "280.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "281.txt"}
+{"at": "2026-12-27T04:46:01+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "282.txt"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "283.txt"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "284.txt"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "planned", "changes": {}}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "285.txt"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "286.txt"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "287.txt"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "288.txt"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-27T04:46:02+00:00", "step": "growth", "what": "proved: The server reports the larger disk under the same ID", "claim": "growth", "disk": "dsk_4", "size": 2147483648}
+{"at": "2026-12-27T04:46:03+00:00", "step": "growth", "what": "command", "command": "terraform state pull", "code": 0, "output": "289.txt"}
+{"at": "2026-12-27T04:46:03+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "290.txt"}
+{"at": "2026-12-27T04:46:03+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "291.txt"}
+{"at": "2026-12-27T04:46:03+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "292.txt"}
+{"at": "2026-12-27T04:46:03+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "293.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "terraform apply -auto-approve -var=extra_bytes=1073741824", "code": 1, "output": "294.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "295.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "296.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "297.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "298.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "terraform state pull", "code": 0, "output": "299.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "shrink: refused, state and server unchanged"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json network list", "code": 0, "output": "300.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json disk list", "code": 0, "output": "301.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json machine list", "code": 0, "output": "302.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "command", "command": "vx --json point list", "code": 0, "output": "303.txt"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "proved: A shrink was refused and the server's size did not change", "claim": "shrink-refused"}
+{"at": "2026-12-27T04:46:04+00:00", "step": "growth", "what": "proved: Refused, unreachable and rejected operations left state and server unchanged", "claim": "state-survives-failures"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "command", "command": "terraform destroy -auto-approve", "code": 0, "output": "304.txt"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "command", "command": "terraform state pull", "code": 0, "output": "305.txt"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "command", "command": "vx --json network list", "code": 0, "output": "306.txt"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "command", "command": "vx --json disk list", "code": 0, "output": "307.txt"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "command", "command": "vx --json machine list", "code": 0, "output": "308.txt"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "command", "command": "vx --json point list", "code": 0, "output": "309.txt"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "proved: The server holds exactly the objects it held before", "claim": "cleanup", "objects": 5, "sha256": "b478c541d1863b1e0f0906d10a0d6684f61d958f381559f148161341033ef628"}
+{"at": "2026-12-27T04:46:06+00:00", "step": "cleanup", "what": "proved: The external objects are unchanged in every recorded field", "claim": "external-preserved", "kinds": ["disk", "machine", "network", "point"]}
+{"at": "2026-12-27T04:46:07+00:00", "step": "summary", "what": "proved: The API key is in no file this run wrote", "claim": "no-credential-written"}
+{"at": "2026-12-27T04:46:07+00:00", "step": "summary", "what": "command", "command": "vx --json network list", "code": 0, "output": "310.txt"}
+{"at": "2026-12-27T04:46:07+00:00", "step": "summary", "what": "command", "command": "vx --json disk list", "code": 0, "output": "311.txt"}
+{"at": "2026-12-27T04:46:07+00:00", "step": "summary", "what": "command", "command": "vx --json machine list", "code": 0, "output": "312.txt"}
+{"at": "2026-12-27T04:46:07+00:00", "step": "summary", "what": "command", "command": "vx --json point list", "code": 0, "output": "313.txt"}
+{"at": "2026-12-27T04:46:07+00:00", "step": "summary", "what": "leftovers", "objects": []}
+{"at": "2026-12-27T04:46:07+00:00", "step": "summary", "what": "PASSED", "error": null, "failed_at": null, "unproved": []}
+{"scenario": "transient-errors", "cli": "terraform", "exit": 0, "as_expected": true, "status": "PASSED", "failed_at": null, "error": null, "unproved": [], "leftovers": []}

@@ -1,0 +1,8 @@
+=== RUN   TestF09_StoppedMachine
+    regression_test.go:458: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:459: tofu apply -auto-approve → exit 0
+    regression_test.go:460: tofu plan → exit 0
+    regression_test.go:468: tofu plan → exit 0: Warning: Virtax machine mch_2 needs attention with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { The machine is in PHASE_STOPPED, not running. This provider does not manage power, so the plan shows no change for it. Start it with vx machine start, or replace it.
+    regression_test.go:471: tofu destroy -auto-approve → exit 0
+--- PASS: TestF09_StoppedMachine (2.74s)
+PASS

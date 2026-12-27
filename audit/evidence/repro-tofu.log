@@ -1,0 +1,98 @@
+=== RUN   TestF01a_FailedImageStaysManaged
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { disk failed or is doubtful, inspect it in Virtax. Inspect the object, then use tofu import ADDRESS dsk_1 before another apply. 
+    repro_test.go:133: tofu state list → exit 0
+    repro_test.go:213: ORPHAN: server holds 1 object(s), state is empty
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.boot, on main.tf line 11, in resource "virtax_disk" "boot": 11: resource "virtax_disk" "boot" { resource_key already present in this stack. Inspect matches and use tofu import ADDRESS ID. No create was sent 
+    repro_test.go:217: STUCK: correcting the image does not converge
+    repro_test.go:219: tofu destroy -auto-approve → exit 0
+    repro_test.go:221: LEAK: destroy succeeded with 1 object(s) left on the server
+--- FAIL: TestF01a_FailedImageStaysManaged (2.16s)
+=== RUN   TestF01b_TransientPollErrorIsTolerated
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { Virtax RPC Unavailable: check VIRTAX_API, TLS and timeout, then refresh. Inspect the object, then use tofu import ADDRESS dsk_1 before another apply. 
+    repro_test.go:231: one transient Get error failed a create with 20s of budget left
+    repro_test.go:133: tofu state list → exit 0
+    repro_test.go:234: ORPHAN: server holds 1 object(s), state is empty
+--- FAIL: TestF01b_TransientPollErrorIsTolerated (0.72s)
+=== RUN   TestF01c_TimeoutKeepsObjectInState
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { operation timed out or was canceled, refresh state before retrying. Inspect the object, then use tofu import ADDRESS dsk_1 before another apply. 
+    repro_test.go:133: tofu state list → exit 0
+    repro_test.go:244: ORPHAN: server holds 1 object(s), state is empty
+    repro_test.go:246: tofu destroy -auto-approve → exit 0
+    repro_test.go:248: LEAK: destroy exits 0 with 1 object(s) left on the server
+--- FAIL: TestF01c_TimeoutKeepsObjectInState (3.12s)
+=== RUN   TestF02_MaxMemoryRounding
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Provider produced inconsistent result after apply When applying changes to virtax_machine.vm, provider "provider[\"registry.terraform.io/virtax-declarative/virtax\"]" produced an unexpected new value: .max_memory_bytes: was cty.NumberIntVal(1.6e+09), but now cty.NumberIntVal(1.476395008e+09). This is a bug in the provider, which should be reported in the provider's own issue tracker. 
+    repro_test.go:257: valid max_memory_bytes is rejected after the machine was created
+    repro_test.go:137: tofu plan -out=p → exit 0
+    repro_test.go:138: tofu show -json p → exit 0
+    repro_test.go:260: NO CONVERGENCE: next plan wants [delete create] on virtax_machine.vm
+--- FAIL: TestF02_MaxMemoryRounding (1.34s)
+=== RUN   TestF03_ImportedForkIsNotReplaced
+    repro_test.go:268: tofu apply -auto-approve → exit 0
+    repro_test.go:278: tofu state rm virtax_machine.fork → exit 0
+    repro_test.go:279: tofu import virtax_machine.fork mch_6 → exit 0
+    repro_test.go:137: tofu plan -out=p → exit 0
+    repro_test.go:138: tofu show -json p → exit 0
+    repro_test.go:281: DESTRUCTIVE: importing the running fork plans [delete create]
+    repro_test.go:283: tofu state rm virtax_point.warm → exit 0
+    repro_test.go:284: tofu import virtax_point.warm pnt_4 → exit 0
+    repro_test.go:137: tofu plan -out=p → exit 0
+    repro_test.go:138: tofu show -json p → exit 0
+    repro_test.go:286: DESTRUCTIVE: importing the Point plans [delete create]
+--- FAIL: TestF03_ImportedForkIsNotReplaced (3.10s)
+=== RUN   TestF04_DestroyOnDeadWorker
+    repro_test.go:294: tofu apply -auto-approve → exit 0
+    repro_test.go:298: tofu destroy -auto-approve → exit 1: Error: Cannot delete Virtax machine operation timed out or was canceled, refresh state before retrying 
+    repro_test.go:299: destroy never succeeds, Remove calls sent: 0
+--- FAIL: TestF04_DestroyOnDeadWorker (6.45s)
+=== RUN   TestF05_CreateBeforeDestroy
+    repro_test.go:308: tofu apply -auto-approve → exit 0
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax point with virtax_point.warm, on main.tf line 23, in resource "virtax_point" "warm": 23: resource "virtax_point" "warm" { resource_key already present in this stack. Inspect matches and use tofu import ADDRESS ID. No create was sent 
+    repro_test.go:311: create_before_destroy can never replace a virtax resource
+--- FAIL: TestF05_CreateBeforeDestroy (1.38s)
+=== RUN   TestF06_ReconciliationWaitsForVisibility
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { outcome unknown for creation_id ae66cf75feebc18d587cd15012feef59. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID for a confirmed match. No create retry was sent 
+    repro_test.go:321: gave up after 600ms of a 20s budget, the object appeared afterwards
+    repro_test.go:133: tofu state list → exit 0
+    repro_test.go:325: ORPHAN: server holds 1 object(s), state is empty
+--- FAIL: TestF06_ReconciliationWaitsForVisibility (1.92s)
+=== RUN   TestF06b_NoLeaderIsRetried
+    repro_test.go:124: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax disk with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { outcome unknown for creation_id 8fc9d34b4dc1e3c7cf2467b657ae5ad9. Inspect stack_id and resource_key in Virtax before retrying. Use tofu import ADDRESS ID for a confirmed match. No create retry was sent 
+    repro_test.go:335: a leader election of one call fails the apply as an unknown outcome
+--- FAIL: TestF06b_NoLeaderIsRetried (0.61s)
+=== RUN   TestF07_DiagnosticsAreActionable
+    repro_test.go:343: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax machine with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { Virtax RPC ResourceExhausted: inspect the object and refresh state before retrying 
+    repro_test.go:345: NoRoom (ResourceExhausted) gives no hint about capacity
+    repro_test.go:351: tofu apply -auto-approve → exit 0
+    repro_test.go:353: tofu apply -auto-approve → exit 1: Error: Cannot update Virtax machine with virtax_machine.vm, on main.tf line 17, in resource "virtax_machine" "vm": 17: resource "virtax_machine" "vm" { Virtax RPC InvalidArgument: check names, sizes, source and references 
+    repro_test.go:355: NotAStep gives no hint about the 128 MiB step
+--- FAIL: TestF07_DiagnosticsAreActionable (1.90s)
+=== RUN   TestF08_LimitsAreCheckedAtPlan
+    repro_test.go:363: tofu plan → exit 0
+    repro_test.go:364: a 129 character name passes plan and fails in the middle of apply
+--- FAIL: TestF08_LimitsAreCheckedAtPlan (0.48s)
+=== RUN   TestF09_StoppedMachineIsDrift
+    repro_test.go:372: tofu apply -auto-approve → exit 0
+    repro_test.go:378: tofu plan -detailed-exitcode → exit 0
+    repro_test.go:379: the workload is down and plan -detailed-exitcode answers 0 (no changes)
+--- FAIL: TestF09_StoppedMachineIsDrift (1.14s)
+=== RUN   TestP01_AsyncLifecycleAndDestroyOrder
+    repro_test.go:388: tofu apply -auto-approve → exit 0
+    repro_test.go:137: tofu plan -out=p → exit 0
+    repro_test.go:138: tofu show -json p → exit 0
+    repro_test.go:137: tofu plan -out=p → exit 0
+    repro_test.go:138: tofu show -json p → exit 0
+    repro_test.go:397: tofu destroy -auto-approve → exit 0
+--- PASS: TestP01_AsyncLifecycleAndDestroyOrder (10.19s)
+=== RUN   TestP02_ForeignObjectsSurvive
+    repro_test.go:411: tofu import virtax_disk.data foreign → exit 1: Error: Refusing unmanaged disk ownership mismatch: check the ID and stack_id, resource_key and creation_id labels before continuing 
+    repro_test.go:411: tofu import virtax_disk.data frozen → exit 1: Error: Cannot represent Virtax disk frozen disks belong to a Point and cannot be managed independently 
+    repro_test.go:416: tofu apply -auto-approve → exit 0
+    repro_test.go:417: tofu destroy -auto-approve → exit 0
+--- PASS: TestP02_ForeignObjectsSurvive (2.27s)
+=== RUN   TestP03_KeyStaysOutOfLogsAndState
+    repro_test.go:428: tofu apply -auto-approve → exit 0
+--- PASS: TestP03_KeyStaysOutOfLogsAndState (0.74s)
+FAIL
+FAIL	virtax-declarative/audit/repro	41.483s
+FAIL

@@ -1,0 +1,8 @@
+=== RUN   TestP02_ForeignObjectsSurvive
+    regression_test.go:547: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:549: tofu import virtax_disk.data foreign → exit 1: Error: Refusing unmanaged disk ownership mismatch: check the ID and stack_id, resource_key and creation_id labels before continuing
+    regression_test.go:549: tofu import virtax_disk.data frozen → exit 1: Error: Cannot represent Virtax disk frozen disks belong to a Point and cannot be managed independently
+    regression_test.go:554: tofu apply -auto-approve → exit 0
+    regression_test.go:555: tofu destroy -auto-approve → exit 0
+--- PASS: TestP02_ForeignObjectsSurvive (2.21s)
+PASS

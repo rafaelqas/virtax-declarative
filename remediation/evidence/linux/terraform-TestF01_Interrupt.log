@@ -1,0 +1,15 @@
+=== RUN   TestF01_Interrupt
+=== RUN   TestF01_Interrupt/settling
+    regression_test.go:135: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:152: terraform apply -auto-approve (interrupted) → exit 1: Error: execution halted Error: execution halted Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { operation timed out or was canceled, refresh state before retrying. disk dsk_1 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with to
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:161: terraform destroy -auto-approve → exit 0
+=== RUN   TestF01_Interrupt/unanswered
+    regression_test.go:135: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:152: terraform apply -auto-approve (interrupted) → exit 1: Error: execution halted Error: execution halted Error: Virtax disk created, completion unconfirmed with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { operation timed out or was canceled, refresh state before retrying. disk dsk_1 exists and stays in state as tainted: the next apply replaces it and destroy removes it. If it turns out healthy, keep it with to
+    harness_test.go:202: terraform state list → exit 0
+    regression_test.go:161: terraform destroy -auto-approve → exit 0
+--- PASS: TestF01_Interrupt (6.56s)
+    --- PASS: TestF01_Interrupt/settling (3.51s)
+    --- PASS: TestF01_Interrupt/unanswered (3.06s)
+PASS

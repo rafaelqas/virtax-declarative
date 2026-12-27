@@ -1,0 +1,11 @@
+=== RUN   TestF08_LimitsAtPlan
+    regression_test.go:446: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:447: tofu plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { The value of label "k" can have at most 255 characters.
+    regression_test.go:447: tofu plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { An object can have 64 labels and this provider uses three of them: set at most 61, not 62.
+    regression_test.go:447: tofu plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { name can have at most 128 characters.
+    regression_test.go:447: tofu plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { resource_key can have at most 255 characters.
+    regression_test.go:447: tofu plan → exit 1: Error: Over a Virtax limit with virtax_disk.data, on main.tf line 11, in resource "virtax_disk" "data": 11: resource "virtax_disk" "data" { A label key can have at most 63 characters.
+    regression_test.go:451: tofu apply -auto-approve → exit 0
+    regression_test.go:452: tofu destroy -auto-approve → exit 0
+--- PASS: TestF08_LimitsAtPlan (3.38s)
+PASS

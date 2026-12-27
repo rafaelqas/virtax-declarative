@@ -1,0 +1,10 @@
+=== RUN   TestF05_CreateBeforeDestroy
+    regression_test.go:344: tofu init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, OpenTofu was forced to calculate lock file checksums locally for the following providers: - registry.terraform.io/virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so OpenTofu running on another platform will fail to install these providers. To calculate a
+    regression_test.go:345: tofu apply -auto-approve → exit 0
+    regression_test.go:348: tofu apply -auto-approve → exit 1: Error: Cannot create Virtax point with virtax_point.warm, on main.tf line 24, in resource "virtax_point" "warm": 24: resource "virtax_point" "warm" { resource_key already present in this stack: pnt_4. No create was sent. If this is what an earlier apply left behind, inspect it and use tofu import ADDRESS ID (or terraform import). If this replaces it with create_before_destroy, give the new object its own resource_key
+    regression_test.go:351: tofu apply -auto-approve → exit 0
+    regression_test.go:352: tofu plan -out=p → exit 0
+    regression_test.go:352: tofu show -json p → exit 0
+    regression_test.go:353: tofu destroy -auto-approve → exit 0
+--- PASS: TestF05_CreateBeforeDestroy (3.44s)
+PASS

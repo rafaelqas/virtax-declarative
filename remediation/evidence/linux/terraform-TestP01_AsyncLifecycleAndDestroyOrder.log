@@ -1,0 +1,10 @@
+=== RUN   TestP01_AsyncLifecycleAndDestroyOrder
+    regression_test.go:530: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:531: terraform apply -auto-approve → exit 0
+    regression_test.go:532: terraform plan -out=p → exit 0
+    regression_test.go:532: terraform show -json p → exit 0
+    regression_test.go:535: terraform plan -out=p → exit 0
+    regression_test.go:535: terraform show -json p → exit 0
+    regression_test.go:538: terraform destroy -auto-approve → exit 0
+--- PASS: TestP01_AsyncLifecycleAndDestroyOrder (10.88s)
+PASS

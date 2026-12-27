@@ -1,0 +1,15 @@
+=== RUN   TestF03_ImportedMismatch
+    regression_test.go:280: terraform init → exit 0: Warning: Incomplete lock file information for providers Due to your customized provider installation methods, Terraform was forced to calculate lock file checksums locally for the following providers: - virtax-declarative/virtax The current .terraform.lock.hcl file only includes checksums for linux_amd64, so Terraform running on another platform will fail to install these providers. To calculate additional checksums
+    regression_test.go:281: terraform apply -auto-approve → exit 0
+    regression_test.go:284: terraform state rm virtax_network.net → exit 0
+    regression_test.go:285: terraform import virtax_network.net net_1 → exit 0
+    regression_test.go:284: terraform state rm virtax_machine.vm → exit 0
+    regression_test.go:285: terraform import virtax_machine.vm mch_3 → exit 0
+    regression_test.go:287: terraform plan -out=p → exit 0
+    regression_test.go:287: terraform show -json p → exit 0
+    regression_test.go:290: terraform apply -auto-approve → exit 1: Error: Refusing to replace an imported network with virtax_network.net, on main.tf line 10, in resource "virtax_network" "net": 10: resource "virtax_network" "net" { This network was imported to be kept, and the configuration would destroy and recreate it: range: the object has "10.1.0.0/24" Nothing was planned. To keep the network, make the configuration match. To replace it on purpose, make the configuration match
+    regression_test.go:293: terraform plan -out=p → exit 0
+    regression_test.go:293: terraform show -json p → exit 0
+    regression_test.go:294: terraform destroy -auto-approve → exit 0
+--- PASS: TestF03_ImportedMismatch (7.90s)
+PASS
