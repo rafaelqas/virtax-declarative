@@ -1,0 +1,104 @@
+tofu failed-create: verify exit 1, 9 leftovers
+tracked 8
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 8 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0
+
+tofu fork: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0
+
+tofu growth: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Disk shrink rejected
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0
+
+tofu import-first: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0
+
+tofu import-middle: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0
+
+tofu missing: verify exit 1, 8 leftovers
+imported 1
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0
+
+terraform failed-create: verify exit 1, 9 leftovers
+tracked 8
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 8 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0
+
+terraform fork: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0
+
+terraform growth: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Disk shrink rejected
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0
+
+terraform import-first: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0
+
+terraform import-middle: verify exit 1, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0
+
+terraform missing: verify exit 1, 8 leftovers
+imported 1
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0
+

@@ -46,7 +46,7 @@ Three reserved labels identify an object. The provider writes `stack_id`, `resou
 
 ### Import
 
-Before importing an external object, independently confirm ownership and prepare matching `stack_id` and `resource_key` labels in Virtax, preserving its other labels. The optional existing `creation_id` is retained. Import reads the object by ID and changes nothing on the server.
+Before importing an external object, independently confirm ownership and prepare matching `stack_id` and `resource_key` labels in Virtax, preserving its other labels. The optional existing `creation_id` is retained. Import reads the object by ID and changes nothing on the server. In every command here `terraform` can stand for `tofu`.
 
 ```sh
 tofu import virtax_network.private "$NETWORK_ID"

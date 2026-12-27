@@ -50,38 +50,50 @@ Around every plan the inventory is compared too.
 
 ## After a failure
 
-The check stops and removes nothing. Machines may still be running and using the budget.
+The check stops and removes nothing. Machines may still be running and using the budget. The steps are the same for OpenTofu and Terraform. Use the CLI that made the state. The `cli` line of `report/checks.jsonl` names it.
 
 1. Read `report/summary.json`. `failed_at` and `error` say what happened. `leftovers` lists what is on the server and was not before.
 2. Go to the printed directory and restore the environment. The stack is the directory's name.
 
    ```sh
    cd evidence/live-...
+   export CLI=tofu           # or terraform
    export TF_CLI_CONFIG_FILE="$PWD/local.rc" TF_VAR_stack_id="$(basename "$PWD")"
-   export VIRTAX_API=... VIRTAX_API_KEY=...
+   export VIRTAX_API=https://api.example.com
+   read -rs VIRTAX_API_KEY && export VIRTAX_API_KEY
+   cp terraform.tfstate private/terraform.tfstate.before-recovery
    ```
 
-3. If growth had started, also `export TF_VAR_extra_bytes=2147483648`.
-4. Compare `tofu state list` with `leftovers`. An object of this run that is missing from the state can be imported, see [Import](resources.md#import). Fork, clone and scratch need their origin arguments removed from this directory's `main.tf` first.
-5. Review `tofu plan -destroy`, then run `tofu destroy`. It only removes what the state holds.
-6. Ask the server again. This reads only, and exits 0 when nothing is left and nothing else changed. Through a tunnel add `--tunnel`:
+3. Compare `$CLI state list` with `leftovers`. Import an object of this run that is missing from the state, with `$CLI import ADDRESS ID`, before the next step. The seven addresses are the resources in `main.tf`. Frozen disks never appear in the state. They belong to the Point.
+4. Take the resources out of the configuration. The state still has them. Otherwise the CLI plans the configuration first and may refuse to go on, with “Refusing to replace an imported …”, “Disk shrink rejected” or “Disk origin removed”.
+
+   ```sh
+   mv main.tf main.tf.before && sed '/^resource /,$d' main.tf.before > main.tf && rm -f extra.tf
+   ```
+
+5. Review `$CLI plan -destroy`. It must only destroy, and only what step 3 listed. Then run `$CLI destroy`. If it says that a disk or network is still in use, run it again: the state of an imported object does not record what depends on it, so the order can be wrong once.
+6. Ask the server. This reads only, and exits 0 when nothing is left and nothing else changed. Through a tunnel add `--tunnel`:
 
    ```sh
    python3 ../../scripts/verify.py --compare "$PWD"
    ```
 
-7. Remove by hand what is still there, one ID at a time, after `vx machine get ID`, `vx point get ID` or `vx disk get ID` has shown the label `stack_id` with this stack. A machine has to be stopped before Virtax removes it:
+7. Remove by hand what is still there, one ID at a time and in this order. First `vx machine get ID`, `vx point get ID`, `vx disk get ID` or `vx network get ID` has to show the label `stack_id` with this stack.
 
    ```sh
-   vx machine stop ID && vx machine remove ID
+   vx machine stop ID --wait && vx machine remove ID
    vx point remove ID        # takes its frozen disks with it
-   vx disk remove ID
-   vx network remove ID
+   vx disk remove ID         # refused while a machine uses it or a Point holds it
+   vx network remove ID      # refused while a machine has a net on it
    ```
+
+   Then repeat step 6.
+
+The commands up to step 6 were tested against the local double with both CLIs, at [six points of failure](../remediation/evidence/recovery/). Step 7 follows the official v0.1.21 source and has not been run.
 
 **Never remove an object marked UNKNOWN because it appeared during the run.** Frozen disks have no labels. Match them to a Point first. Ask the owner about anything else.
 
-Keep the directory until step 6 exits 0. Then revoke the key.
+Keep the directory until step 6 exits 0. Then finish with [Afterwards](operator-checklist.md#7-afterwards): the external objects, the key and the bill.
 
 ## Screen recording, 2 minutes 50 seconds
 

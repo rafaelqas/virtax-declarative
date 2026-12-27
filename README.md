@@ -58,6 +58,8 @@ In PowerShell use `$env:VIRTAX_TEST_CLI = "tofu"` before the test and `Remove-It
 
 No registry has this provider yet. `python scripts/release.py` writes `dist/` with one archive per platform and `SHA256SUMS`, in the layout both registries expect. The same commit and Go version give the same bytes. Expected hashes are in [CHECKSUMS](remediation/CHECKSUMS.txt).
 
+Install from `dist/` only. `bin/` is for your own development builds, and `archive/` keeps the superseded 0.1.0 as evidence. Do not use it.
+
 Compare the hash, then put the archive, still zipped, in a filesystem mirror:
 
 ```text

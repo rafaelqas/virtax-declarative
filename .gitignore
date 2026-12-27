@@ -12,3 +12,8 @@ bin/
 evidence/
 terraform-provider-virtax
 dist/
+archive/**
+!archive/*/
+!archive/*/README.md
+!archive/*/SHA256SUMS
+handoff/

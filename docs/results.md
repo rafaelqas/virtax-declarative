@@ -1,5 +1,11 @@
 # Local verification report
 
+**0.1.1:** see the [remediation report](../remediation/REMEDIATION-REPORT.md). Nothing has run on real Virtax infrastructure.
+
+What follows is the original report on the first build, kept as history. An independent audit then found defects that these checks had missed.
+
+## First build, 0.1.0
+
 26 December 2026 BRT · Windows amd64 · Go 1.27.5 · Virtax contracts v0.1.21 · provider code at 2e724a6.
 
 | Check | Observed result |

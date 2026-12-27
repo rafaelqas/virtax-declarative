@@ -50,7 +50,7 @@ vx machine capture MACHINE_ID --name theirs                       # note the Poi
 vx point wait POINT_ID
 ```
 
-- [ ] `vx --json network list`, and the same for `disk`, `machine` and `point`, show them. Keep a copy.
+- [ ] `vx --json network list`, and the same for `disk`, `machine` and `point`, show them. Keep a copy, and write down the five IDs: network, disk, machine, Point and the disk frozen by the Point.
 
 ## 5. Go or no-go
 
@@ -72,10 +72,39 @@ vx point wait POINT_ID
 
 ## 7. Afterwards
 
-- [ ] Exit 0, or recovery finished and `verify.py --compare DIRECTORY` exits 0.
+Keep this order. The external objects go last, because the comparison needs them.
+
+**Prove**
+
+- [ ] Exit 0, or recovery finished and `verify.py --compare DIRECTORY` exits 0. Both are the same for OpenTofu and Terraform.
 - [ ] Compare the four lists with the copy from section 4 yourself. This is the only check that does not depend on our code.
-- [ ] Remove the four external objects by hand: machine, Point, disk, network.
-- [ ] Revoke the key: `vx key revoke KEY_ID`.
-- [ ] Read `report/` and share only that. Keep `private/` to yourself and delete it when the result is settled.
-- [ ] Shut the host down and confirm with the provider that billing ended.
-- [ ] Record the result as it is. INCOMPLETE is not a pass.
+- [ ] Read `report/` and save it away from the host.
+
+**Remove the external objects**, by the IDs written down in section 4:
+
+```sh
+vx machine stop MACHINE_ID --wait && vx machine remove MACHINE_ID   # its disk stays
+vx point remove POINT_ID                                            # takes its frozen disk with it
+vx disk remove DISK_ID                                              # refused while the machine exists
+vx network remove NETWORK_ID
+```
+
+- [ ] `vx --json machine list`, `point`, `disk` and `network` are empty, or show only what was there before section 4. No frozen disk is left.
+
+**Close access**
+
+- [ ] Revoke the key: `vx key revoke KEY_ID`. This needs the cluster, so do it before the host goes.
+- [ ] Close the tunnel and unset `VIRTAX_API_KEY`.
+
+**End the bill.** Virtax removes no host, and an empty cluster costs the same as a full one.
+
+- [ ] Whoever owns the host **deletes** it. At many providers a stopped server is still billed.
+- [ ] Delete what was rented with it: volumes, snapshots, reserved addresses, DNS records.
+- [ ] Look at the provider's console: no server, volume or address of this test is left.
+- [ ] Get the final amount, or a written confirmation from the sponsor that billing ended and when. Write down who confirmed it.
+- [ ] Look again at the next billing cycle.
+
+**Record**
+
+- [ ] The result as it is. INCOMPLETE is not a pass.
+- [ ] Keep `private/` to yourself and delete it when the result is settled.
