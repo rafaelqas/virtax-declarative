@@ -13,12 +13,14 @@ import (
 	"maps"
 	"net"
 	"net/netip"
+	"slices"
 	"strings"
 	"sync"
 	"time"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/protoadapt"
@@ -37,6 +39,18 @@ const step = 128 << 20 // apply.rs: STEP
 type Guest struct {
 	RunID string
 	KV    map[string]string
+	Cache map[string]string // files as this guest sees them until it drops its page cache
+	Since time.Time
+}
+
+func newGuest() *Guest {
+	var b [20]byte
+	rand.Read(b[:])
+	return &Guest{RunID: fmt.Sprintf("%x", b), KV: map[string]string{}, Cache: map[string]string{}, Since: time.Now()}
+}
+
+func (g *Guest) clone() *Guest {
+	return &Guest{RunID: g.RunID, KV: maps.Clone(g.KV), Cache: maps.Clone(g.Cache), Since: g.Since}
 }
 
 // Private is in every server message. No diagnostic, state or log may show it.
@@ -57,6 +71,8 @@ type Faults struct {
 	RestartFork      bool          // broken continuity: the fork boots afresh
 	LeakDisks        bool          // Disk.Remove answers success, the disk stays
 	StopSourceOnFork bool          // the source dies when the fork is made
+	RestartSource    bool          // broken capture: the source boots afresh
+	Key              string        // the only API key that is accepted, any if empty
 	ShareForkDisk    bool          // broken isolation: a copied disk shares its files
 	Hang             string        // calls whose method ends so are executed, never answered
 	Deny             codes.Code    // every call is refused with this code
@@ -138,6 +154,10 @@ func (s *Server) intercept(ctx context.Context, req any, info *grpc.UnaryServerI
 	if s.Faults.Deny != codes.OK {
 		defer s.Unlock()
 		return nil, fail(s.Faults.Deny, "refused", nil)
+	}
+	if md, _ := metadata.FromIncomingContext(ctx); s.Faults.Key != "" && !slices.Equal(md.Get("authorization"), []string{"Bearer " + s.Faults.Key}) {
+		defer s.Unlock()
+		return nil, fail(codes.PermissionDenied, "unproven", nil)
 	}
 	if strings.HasSuffix(info.FullMethod, "/Get") && s.Faults.BareNotFound {
 		defer s.Unlock()
@@ -461,8 +481,6 @@ func Stepped(memory, most uint64) uint64 {
 	return memory + (most-memory)/step*step
 }
 
-func newRunID() string { var b [20]byte; rand.Read(b[:]); return fmt.Sprintf("%x", b) }
-
 func (s machines) Create(_ context.Context, r *m.CreateRequest) (*c.Placed, error) {
 	if s.Faults.NoRoom {
 		return nil, fail(codes.ResourceExhausted, "no worker has room for the machine", &v.NoRoom{})
@@ -472,7 +490,7 @@ func (s machines) Create(_ context.Context, r *m.CreateRequest) (*c.Placed, erro
 		return nil, err
 	}
 	var disk string
-	guest := &Guest{RunID: newRunID(), KV: map[string]string{}}
+	guest := newGuest()
 	if from := r.Start.GetOci(); from != nil {
 		disk = from.Disk
 		z := from.Size
@@ -500,7 +518,7 @@ func (s machines) Create(_ context.Context, r *m.CreateRequest) (*c.Placed, erro
 		case s.Faults.ShareForkMemory:
 			guest = s.Guests[pt.Of]
 		default:
-			guest = &Guest{RunID: kept.RunID, KV: maps.Clone(kept.KV)}
+			guest = kept.clone()
 		}
 		if s.Faults.StopSourceOnFork {
 			s.Machines[pt.Of].Phase, s.Machines[pt.Of].Wanted = v.Phase_PHASE_STOPPED, v.Phase_PHASE_STOPPED
@@ -614,8 +632,10 @@ func (s machines) Capture(_ context.Context, r *m.CaptureRequest) (*v.Point, err
 	}
 	s.Disks[frozen.Id], s.Points[o.Id] = frozen, o
 	s.Files[frozen.Id] = maps.Clone(s.Files[src.Id])
-	g := s.Guests[vm.Id]
-	s.captured[o.Id] = &Guest{RunID: g.RunID, KV: maps.Clone(g.KV)}
+	s.captured[o.Id] = s.Guests[vm.Id].clone()
+	if s.Faults.RestartSource {
+		s.Guests[vm.Id] = newGuest()
+	}
 	return o, nil
 }
 
