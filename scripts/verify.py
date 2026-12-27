@@ -53,6 +53,9 @@ CLAIMS = {
     "no-credential-written": "The API key is in no file this run wrote",
 }
 GIB = 1 << 30
+# postgres:17.12, about 170 MB. The interrupted create needs an image that no worker has yet,
+# or the disk may be done before Ctrl-C arrives. It is never started.
+SLOW_IMAGE = "docker.io/library/postgres@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57"
 VX_TIMEOUT = 120
 POLL = 10  # seconds between looks at a server that is still cleaning up
 CLEANUP_TRIES = 30
@@ -380,7 +383,7 @@ class Run:
         extra.write_text(head + '  image        = "virtax-check.invalid/none:none"\n}\n', encoding="utf-8")
         self.create_badly("failed-create-tracked", interrupt=False)
         self.step = "interrupted create"
-        extra.write_text(head + "  image        = var.image\n}\n", encoding="utf-8")
+        extra.write_text(head + f'  image        = "{SLOW_IMAGE}"\n}}\n', encoding="utf-8")
         self.create_badly("interrupted-create-tracked", interrupt=True)
         extra.unlink()
         self.require(self.plan(0) == {}, "the plan is not empty after the failed creates")

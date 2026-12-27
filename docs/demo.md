@@ -38,7 +38,7 @@ The key needs to list, create, change and remove networks, disks, machines and P
 | fork | The fork has the same Redis `run_id`, the value in memory and the file on disk, and its own machine, disk and address. |
 | isolation | Values written on both sides afterwards stay on their side, in memory and on disk with the page cache emptied. The source is still the same process. |
 | state survives failures | A wrong key and an unreachable API change neither state nor server. |
-| failed, interrupted create | A disk from an image that does not exist, and a create stopped with Ctrl-C, stay in state and can be removed. |
+| failed, interrupted create | A disk from an image that does not exist, and a create stopped with Ctrl-C, stay in state and can be removed. The second needs an image that the worker has not fetched before. If it is done too soon, the run ends INCOMPLETE. |
 | drift | A rename through `vx` is planned as one update, and the server shows the repair. |
 | import | A fork and a disk whose configuration still names their origin are refused, not replaced. Then all seven objects are imported with an empty plan. |
 | growth | The server reports 2 GiB under the same ID. A shrink is refused. |

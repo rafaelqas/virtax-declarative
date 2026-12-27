@@ -8,7 +8,7 @@ For whoever provides or operates the cluster for the first live check of Virtax 
 - [ ] **Virtax v0.1.21**, the version the provider and the check are built for. Pin it: `version = "0.1.21"` in the installer file, not `latest`.
 - [ ] One host is enough (`installer/single-node.example.toml`): Ubuntu 24.04 or later, Debian 13, Fedora 43 or RHEL 10 family, x86-64 or arm64, `/dev/kvm`, a generic kernel 6.17 or later with headers and DKMS, passwordless sudo over SSH. On a rented VM, ask for nested virtualization.
 - [ ] **API over TLS** at a DNS name (`[cluster.api] hostname`), ports 80 and 443 reachable. Without a name, SSH access to a control node for a tunnel.
-- [ ] Outbound HTTPS from the host to Docker Hub for one public image, by digest: `docker.io/library/redis@sha256:7f7d30b7…` (redis 7.4.12-alpine, amd64 and arm64).
+- [ ] Outbound HTTPS from the host to Docker Hub for two public images, by digest, for amd64 and arm64: `docker.io/library/redis@sha256:7f7d30b7…` (7.4.12-alpine) and `docker.io/library/postgres@sha256:00bac32e…` (17.12, about 170 MB, never started). The external objects in section 4 use a small third one, busybox.
 - [ ] No public ingress to the machines. The Redis in the demo has no password.
 
 ## 2. Resource limits
