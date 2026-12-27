@@ -5,15 +5,17 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
+	"maps"
+	"strings"
+	"time"
+
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
-	"maps"
-	"strings"
-	"time"
+
 	c "virtax-declarative/internal/proto/cluster"
 	d "virtax-declarative/internal/proto/control/disk"
 	m "virtax-declarative/internal/proto/control/machine"
@@ -69,6 +71,7 @@ func (r *managed) missing(err error, id string) bool {
 		return false
 	}
 }
+
 func (r *managed) owns(b *Common, o object) bool {
 	if o == nil || o.GetId() == "" || b.Key.ValueString() == "" {
 		return false
@@ -76,6 +79,7 @@ func (r *managed) owns(b *Common, o object) bool {
 	labels := o.GetLabels()
 	return (b.ID.ValueString() == "" || o.GetId() == b.ID.ValueString()) && labels[stackLabel] == r.Stack && labels[keyLabel] == b.Key.ValueString() && labels[creationLabel] == b.Creation.ValueString()
 }
+
 func (r *managed) checked(ctx context.Context, b *Common) (object, error) {
 	o, err := r.get(ctx, b.ID.ValueString())
 	if err != nil {
@@ -86,6 +90,7 @@ func (r *managed) checked(ctx context.Context, b *Common) (object, error) {
 	}
 	return o, nil
 }
+
 func (r *managed) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	if strings.TrimSpace(req.ID) == "" {
 		resp.Diagnostics.AddError("Missing ID", "Use the Virtax resource ID.")
@@ -93,6 +98,7 @@ func (r *managed) ImportState(ctx context.Context, req resource.ImportStateReque
 	}
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
 }
+
 func (r *managed) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
 	data := r.blank()
 	resp.Diagnostics.Append(req.State.Get(ctx, data)...)
@@ -133,6 +139,7 @@ func ambiguous(err error) bool {
 	}
 	return errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)
 }
+
 func (r *managed) createOnce(ctx context.Context, data model) (object, error) {
 	// Serialize preflight and submission in this provider process only.
 	r.CreateLock.Lock()
@@ -258,6 +265,7 @@ func (r *managed) applyUpdate(ctx context.Context, data model, old model) (objec
 	}
 	return r.checked(ctx, b)
 }
+
 func (r *managed) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	data, old := r.blank(), r.blank()
 	resp.Diagnostics.Append(req.Plan.Get(ctx, data)...)
@@ -277,6 +285,7 @@ func (r *managed) Update(ctx context.Context, req resource.UpdateRequest, resp *
 	}
 	resp.Diagnostics.Append(resp.State.Set(ctx, data)...)
 }
+
 func (r *managed) destroy(ctx context.Context, b *Common) error {
 	o, err := r.checked(ctx, b)
 	if r.missing(err, b.ID.ValueString()) {
@@ -303,6 +312,7 @@ func (r *managed) destroy(ctx context.Context, b *Common) error {
 	}
 	return err
 }
+
 func (r *managed) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
 	data := r.blank()
 	resp.Diagnostics.Append(req.State.Get(ctx, data)...)

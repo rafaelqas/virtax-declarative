@@ -13,6 +13,7 @@ import (
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+
 	c "virtax-declarative/internal/proto/cluster"
 	d "virtax-declarative/internal/proto/control/disk"
 	m "virtax-declarative/internal/proto/control/machine"
@@ -123,6 +124,9 @@ func TestCLI(t *testing.T) {
 	for _, pair := range [][2]string{{"virtax_network.private", networkID}, {"virtax_machine.source", sourceID}, {"virtax_point.warm", pointID}, {"virtax_disk.scratch", scratchID}} {
 		if pair[0] == "virtax_disk.scratch" {
 			write(strings.Replace(string(config), "  empty        = true", "", 1))
+			if !strings.Contains(run(1, "plan"), "Disk origin removed") {
+				t.Fatal("unsafe source removal")
+			}
 		}
 		run(0, "state", "rm", pair[0])
 		run(0, "import", pair[0], pair[1])
@@ -144,11 +148,21 @@ func TestCLI(t *testing.T) {
 	if resized != 2 {
 		t.Fatal("resize did not reach machine")
 	}
-	if strings.Count(strings.Join(f.writes, ","), "/Capture") != 1 {
+	f.Lock()
+	captures := strings.Count(strings.Join(f.writes, ","), "/Capture")
+	f.Unlock()
+	if captures != 1 {
 		t.Fatal("silent recapture")
 	}
 	run(0, "apply", "-auto-approve", "-var=revision=next")
 	run(0, "plan", "-detailed-exitcode", "-var=revision=next")
+	f.Lock()
+	_, oldPoint := f.points[pointID]
+	captures = strings.Count(strings.Join(f.writes, ","), "/Capture")
+	f.Unlock()
+	if oldPoint || captures != 2 {
+		t.Fatal("expected one explicit replacement")
+	}
 	run(0, "destroy", "-auto-approve", "-var=revision=next")
 	f.Lock()
 	defer f.Unlock()
@@ -156,6 +170,7 @@ func TestCLI(t *testing.T) {
 		t.Fatalf("unexpected residual objects: %v", f.writes)
 	}
 }
+
 func must(t *testing.T, err error) {
 	t.Helper()
 	if err != nil {

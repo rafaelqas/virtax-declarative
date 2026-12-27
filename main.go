@@ -2,8 +2,10 @@ package main
 
 import (
 	"context"
-	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"log"
+
+	"github.com/hashicorp/terraform-plugin-framework/providerserver"
+
 	"virtax-declarative/internal/provider"
 )
 

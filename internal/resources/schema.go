@@ -2,6 +2,10 @@ package resources
 
 import (
 	"context"
+	"math"
+	"net/netip"
+	"strings"
+
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -13,9 +17,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"math"
-	"net/netip"
-	"strings"
+
 	"virtax-declarative/internal/client"
 )
 
@@ -34,6 +36,7 @@ type networkModel struct {
 	Common
 	Range types.String `tfsdk:"range"`
 }
+
 type diskModel struct {
 	Common
 	Image types.String `tfsdk:"image"`
@@ -42,6 +45,7 @@ type diskModel struct {
 	Size  types.Int64  `tfsdk:"size_bytes"`
 	Ready types.Bool   `tfsdk:"ready"`
 }
+
 type machineModel struct {
 	Common
 	Disk      types.String `tfsdk:"disk_id"`
@@ -54,6 +58,7 @@ type machineModel struct {
 	Phase     types.String `tfsdk:"phase"`
 	Address   types.String `tfsdk:"address"`
 }
+
 type pointModel struct {
 	Common
 	Machine  types.String `tfsdk:"machine_id"`
@@ -71,18 +76,23 @@ type managed struct {
 func Network() resource.Resource {
 	return &managed{kind: "network", blank: func() model { return &networkModel{} }}
 }
+
 func Disk() resource.Resource {
 	return &managed{kind: "disk", blank: func() model { return &diskModel{} }}
 }
+
 func Machine() resource.Resource {
 	return &managed{kind: "machine", blank: func() model { return &machineModel{} }}
 }
+
 func Point() resource.Resource {
 	return &managed{kind: "point", blank: func() model { return &pointModel{} }}
 }
+
 func (r *managed) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
 	resp.TypeName = req.ProviderTypeName + "_" + r.kind
 }
+
 func (r *managed) Configure(_ context.Context, req resource.ConfigureRequest, resp *resource.ConfigureResponse) {
 	if req.ProviderData == nil {
 		return
@@ -94,9 +104,11 @@ func (r *managed) Configure(_ context.Context, req resource.ConfigureRequest, re
 	}
 	r.Client = c
 }
+
 func immutable(required bool) schema.StringAttribute {
 	return schema.StringAttribute{Required: required, Optional: !required, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}}
 }
+
 func (r *managed) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	stable := schema.StringAttribute{Computed: true, PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()}}
 	a := map[string]schema.Attribute{
@@ -148,6 +160,7 @@ func (r *managed) ValidateConfig(ctx context.Context, req resource.ValidateConfi
 	}
 	validate(m, &resp.Diagnostics)
 }
+
 func validate(m model, d *diag.Diagnostics) {
 	check := func(s types.String) {
 		if !s.IsUnknown() && !s.IsNull() && strings.TrimSpace(s.ValueString()) == "" {
@@ -201,9 +214,11 @@ func validate(m model, d *diag.Diagnostics) {
 		check(v.Machine)
 	}
 }
+
 func exceeds(n, max types.Int64) bool {
 	return max.ValueInt64() > 0 && n.ValueInt64() > max.ValueInt64()
 }
+
 func (v *diskModel) sources() int {
 	n := 0
 	if !v.Image.IsNull() {
@@ -217,6 +232,7 @@ func (v *diskModel) sources() int {
 	}
 	return n
 }
+
 func (r *managed) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	if req.Plan.Raw.IsNull() {
 		return

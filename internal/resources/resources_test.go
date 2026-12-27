@@ -16,6 +16,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
+
 	"virtax-declarative/internal/client"
 	d "virtax-declarative/internal/proto/control/disk"
 	n "virtax-declarative/internal/proto/control/network"
@@ -47,6 +48,7 @@ func (s *netStub) Create(ctx context.Context, r *n.CreateRequest, _ ...grpc.Call
 	}
 	return nil, status.Error(codes.Unavailable, "sensitive detail")
 }
+
 func (s *netStub) List(_ context.Context, r *n.ListRequest, _ ...grpc.CallOption) (*n.ListAnswer, error) {
 	a := &n.ListAnswer{}
 	if s.obj != nil {
@@ -57,21 +59,26 @@ func (s *netStub) List(_ context.Context, r *n.ListRequest, _ ...grpc.CallOption
 	}
 	return a, nil
 }
+
 func (s *netStub) Get(context.Context, *n.GetRequest, ...grpc.CallOption) (*v.Network, error) {
 	return s.obj, s.err
 }
+
 func (s *netStub) Remove(context.Context, *n.RemoveRequest, ...grpc.CallOption) (*n.RemoveAnswer, error) {
 	s.removed = true
 	return &n.RemoveAnswer{}, nil
 }
+
 func fixture(s *netStub) *managed {
 	r := Network().(*managed)
 	r.Client = &client.Client{Stack: "owner", Network: s, Timeout: 100 * time.Millisecond}
 	return r
 }
+
 func networkData() *networkModel {
 	return &networkModel{Common: Common{Name: types.StringValue("test"), Key: types.StringValue("private"), Labels: stringMap(nil)}}
 }
+
 func TestAmbiguousCreate(t *testing.T) {
 	for _, mode := range []string{"lost", "timeout", "duplicate", "wrong", "missing", "rejected", "preexisting"} {
 		t.Run(mode, func(t *testing.T) {
@@ -96,6 +103,7 @@ func TestAmbiguousCreate(t *testing.T) {
 		})
 	}
 }
+
 func TestReadAndOwnership(t *testing.T) {
 	ctx := t.Context()
 	data := networkData()
@@ -136,6 +144,7 @@ func TestReadAndOwnership(t *testing.T) {
 		}
 	}
 }
+
 func TestValidation(t *testing.T) {
 	for _, bad := range []model{
 		&networkModel{Range: types.StringValue("10.0.0.1/24")},
@@ -153,6 +162,7 @@ func TestValidation(t *testing.T) {
 		}
 	}
 }
+
 func TestPointAndMachine(t *testing.T) {
 	data := &pointModel{}
 	err := observe(data, &v.Point{Of: "source", Ready: true, Disks: []*v.PointDisk{{Disk: "frozen", Name: "boot"}}})
@@ -179,6 +189,7 @@ type waitingDisk struct {
 func (w waitingDisk) Get(context.Context, *d.GetRequest, ...grpc.CallOption) (*v.Disk, error) {
 	return w.obj, nil
 }
+
 func TestDiskImportAndWait(t *testing.T) {
 	r := Disk().(*managed)
 	disk := &v.Disk{Id: "d", Size: 500, Labels: map[string]string{stackLabel: "owner", keyLabel: "test"}, Says: &v.ImageSays{Image: "copied-ancestor"}}

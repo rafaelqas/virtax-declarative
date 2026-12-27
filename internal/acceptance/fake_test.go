@@ -4,13 +4,15 @@ package acceptance
 import (
 	"context"
 	"fmt"
+	"maps"
+	"strings"
+	"sync"
+
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
-	"maps"
-	"strings"
-	"sync"
+
 	c "virtax-declarative/internal/proto/cluster"
 	d "virtax-declarative/internal/proto/control/disk"
 	m "virtax-declarative/internal/proto/control/machine"
@@ -25,6 +27,7 @@ type fake struct {
 	disks    map[string]*v.Disk
 	machines map[string]*c.Placed
 	points   map[string]*v.Point
+	origins  map[string]string
 	writes   []string
 	fail     codes.Code
 	seq      int
@@ -45,6 +48,7 @@ func (f *fake) intercept(ctx context.Context, req any, info *grpc.UnaryServerInf
 	}
 	return nil, err
 }
+
 func (f *fake) id(kind string) string { f.seq++; return fmt.Sprintf("%s_%d", kind, f.seq) }
 func (f *fake) count() int            { f.Lock(); defer f.Unlock(); return len(f.writes) }
 func found[T any](o *T) (*T, error) {
@@ -53,6 +57,7 @@ func found[T any](o *T) (*T, error) {
 	}
 	return o, nil
 }
+
 func matching[T interface{ GetLabels() map[string]string }](all map[string]T, match *v.Matching) []T {
 	var result []T
 	for _, o := range all {
@@ -82,18 +87,22 @@ func (s networks) Create(_ context.Context, r *n.CreateRequest) (*v.Network, err
 	s.networks[o.Id] = o
 	return o, nil
 }
+
 func (s networks) Get(_ context.Context, r *n.GetRequest) (*v.Network, error) {
 	return found(s.networks[r.Network])
 }
+
 func (s networks) List(_ context.Context, r *n.ListRequest) (*n.ListAnswer, error) {
 	return &n.ListAnswer{Networks: matching(s.networks, r.Matching)}, nil
 }
+
 func (s networks) Update(_ context.Context, r *n.UpdateRequest) (*v.Network, error) {
 	o := s.networks[r.Network]
 	o.Name = r.Described.GetName()
 	o.Labels = r.Described.Labels.Labels
 	return o, nil
 }
+
 func (s networks) Remove(_ context.Context, r *n.RemoveRequest) (*n.RemoveAnswer, error) {
 	if len(s.machines) > 0 {
 		return nil, status.Error(codes.FailedPrecondition, "in use")
@@ -112,27 +121,33 @@ func (s disks) makeDisk(desc *v.Described, size uint64) *v.Disk {
 	s.disks[o.Id] = o
 	return o
 }
+
 func (s disks) Create(_ context.Context, r *d.CreateRequest) (*v.Disk, error) {
 	return s.makeDisk(r.Described, r.Size), nil
 }
+
 func (s disks) FromImage(_ context.Context, r *d.FromImageRequest) (*v.Disk, error) {
 	if r.Image == "" {
 		return nil, status.Error(codes.InvalidArgument, "image")
 	}
 	return s.makeDisk(r.Described, 10<<30), nil
 }
+
 func (s disks) Copy(_ context.Context, r *d.CopyRequest) (*v.Disk, error) {
 	if !s.disks[r.Disk].GetFrozen() {
 		return nil, status.Error(codes.InvalidArgument, "expected Point boot")
 	}
 	return s.makeDisk(r.Described, s.disks[r.Disk].Size), nil
 }
+
 func (s disks) Get(_ context.Context, r *d.GetRequest) (*v.Disk, error) {
 	return found(s.disks[r.Disk])
 }
+
 func (s disks) List(_ context.Context, r *d.ListRequest) (*d.ListAnswer, error) {
 	return &d.ListAnswer{Disks: matching(s.disks, r.Matching)}, nil
 }
+
 func (s disks) Grow(_ context.Context, r *d.GrowRequest) (*v.Disk, error) {
 	o := s.disks[r.Disk]
 	if o.Size >= r.Size {
@@ -141,6 +156,7 @@ func (s disks) Grow(_ context.Context, r *d.GrowRequest) (*v.Disk, error) {
 	o.Size = r.Size
 	return o, nil
 }
+
 func (s disks) Remove(_ context.Context, r *d.RemoveRequest) (*d.RemoveAnswer, error) {
 	for _, vm := range s.machines {
 		if vm.Shape.Devices[0].GetBlock().Disk == r.Disk {
@@ -173,7 +189,11 @@ func (s machines) Create(_ context.Context, r *m.CreateRequest) (*c.Placed, erro
 	} else {
 		from := r.Start.GetPoint()
 		disk = from.Disk
-		o.From = &from.Point
+		// The machine is running, so Placed.from is already clear.
+		if s.origins == nil {
+			s.origins = map[string]string{}
+		}
+		s.origins[o.Id] = from.Point
 		o.Shape = proto.Clone(s.points[from.Point].Shape).(*v.Shape)
 	}
 	if s.disks[disk] == nil || s.disks[disk].Frozen {
@@ -188,12 +208,15 @@ func (s machines) Create(_ context.Context, r *m.CreateRequest) (*c.Placed, erro
 	s.machines[o.Id] = o
 	return o, nil
 }
+
 func (s machines) Get(_ context.Context, r *m.GetRequest) (*c.Placed, error) {
 	return found(s.machines[r.Machine])
 }
+
 func (s machines) List(_ context.Context, r *m.ListRequest) (*m.ListAnswer, error) {
 	return &m.ListAnswer{Machines: matching(s.machines, r.Matching)}, nil
 }
+
 func (s machines) Resize(_ context.Context, r *m.ResizeRequest) (*c.Placed, error) {
 	o := s.machines[r.Machine]
 	if r.Cpus != nil {
@@ -204,6 +227,7 @@ func (s machines) Resize(_ context.Context, r *m.ResizeRequest) (*c.Placed, erro
 	}
 	return o, nil
 }
+
 func (s machines) Stop(_ context.Context, r *m.StopRequest) (*c.Wanted, error) {
 	if r.GetForce() {
 		return nil, status.Error(codes.InvalidArgument, "forced")
@@ -213,6 +237,7 @@ func (s machines) Stop(_ context.Context, r *m.StopRequest) (*c.Wanted, error) {
 	o.Wanted = o.Phase
 	return &c.Wanted{Machine: o.Id}, nil
 }
+
 func (s machines) Remove(_ context.Context, r *m.RemoveRequest) (*m.RemoveAnswer, error) {
 	o := s.machines[r.Machine]
 	if o.Phase != v.Phase_PHASE_STOPPED {
@@ -221,6 +246,7 @@ func (s machines) Remove(_ context.Context, r *m.RemoveRequest) (*m.RemoveAnswer
 	delete(s.machines, o.Id)
 	return &m.RemoveAnswer{Removed: o.Id, Left: []string{o.Shape.Devices[0].GetBlock().Disk}}, nil
 }
+
 func (s machines) Capture(_ context.Context, r *m.CaptureRequest) (*v.Point, error) {
 	vm := s.machines[r.Machine]
 	frozen := &v.Disk{Id: s.id("frozen"), Size: 10 << 30, Frozen: true, Ready: true}
@@ -238,12 +264,14 @@ type points struct {
 func (s points) Get(_ context.Context, r *p.GetRequest) (*v.Point, error) {
 	return found(s.points[r.Point])
 }
+
 func (s points) List(_ context.Context, r *p.ListRequest) (*p.ListAnswer, error) {
 	return &p.ListAnswer{Points: matching(s.points, r.Matching)}, nil
 }
+
 func (s points) Remove(_ context.Context, r *p.RemoveRequest) (*p.RemoveAnswer, error) {
 	for _, vm := range s.machines {
-		if vm.GetFrom() == r.Point {
+		if s.origins[vm.Id] == r.Point {
 			return nil, status.Error(codes.FailedPrecondition, "unexpected order")
 		}
 	}

@@ -26,6 +26,7 @@ func TestEndpoints(t *testing.T) {
 		}
 	}
 }
+
 func TestBearer(t *testing.T) {
 	t.Setenv("VIRTAX_API", "https://api.example.org")
 	t.Setenv("VIRTAX_API_KEY", "")

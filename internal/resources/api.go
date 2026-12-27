@@ -3,14 +3,16 @@ package resources
 import (
 	"context"
 	"errors"
+	"maps"
+	"math"
+	"time"
+
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
-	"maps"
-	"math"
-	"time"
+
 	c "virtax-declarative/internal/proto/cluster"
 	d "virtax-declarative/internal/proto/control/disk"
 	m "virtax-declarative/internal/proto/control/machine"
@@ -45,6 +47,7 @@ func objects[T object](xs []T) []object {
 	}
 	return out
 }
+
 func (r *managed) find(ctx context.Context, key string) ([]object, error) {
 	match := &v.Matching{Labels: map[string]string{stackLabel: r.Stack, keyLabel: key}}
 	switch r.kind {
@@ -75,6 +78,7 @@ func (r *managed) description(b *Common) *v.Described {
 	}
 	return &v.Described{Name: b.Name.ValueStringPointer(), Labels: &v.Labels{Labels: labels}}
 }
+
 func number(n types.Int64, fallback int64) int64 {
 	if n.IsUnknown() || n.IsNull() {
 		return fallback
@@ -201,7 +205,7 @@ func observe(data model, o object) error {
 	case *machineModel:
 		vm := o.(*c.Placed)
 		shape := vm.GetShape()
-		if shape == nil || shape.GetKind() != v.Kind_KIND_OCI && vm.From == nil {
+		if shape == nil || shape.GetKind() != v.Kind_KIND_OCI && x.Point.IsNull() {
 			return errors.New("expected an OCI or Point machine with a shape")
 		}
 		x.CPUs = types.Int64Value(int64(shape.Cpus))
@@ -209,7 +213,8 @@ func observe(data model, o object) error {
 		x.MaxCPUs = types.Int64Value(int64(shape.Most.GetCpus()))
 		x.MaxMemory = types.Int64Value(int64(shape.Most.GetMemory()))
 		x.Phase = types.StringValue(vm.Phase.String())
-		x.Point = types.StringPointerValue(vm.From)
+		// Placed.from is the NEXT resume target. It disappears after first
+		// boot and may refer to hibernation. Keep point_id as creation input.
 		x.Network = types.StringNull()
 		x.Disk = types.StringNull()
 		x.Address = types.StringNull()

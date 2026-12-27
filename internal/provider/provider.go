@@ -2,13 +2,15 @@ package provider
 
 import (
 	"context"
+	"strings"
+	"time"
+
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"strings"
-	"time"
+
 	"virtax-declarative/internal/client"
 	"virtax-declarative/internal/resources"
 )
@@ -20,12 +22,14 @@ func (*virtax) Metadata(_ context.Context, _ provider.MetadataRequest, resp *pro
 	resp.TypeName = "virtax"
 	resp.Version = "0.1.0"
 }
+
 func (*virtax) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{Attributes: map[string]schema.Attribute{
 		"stack_id": schema.StringAttribute{Required: true, Description: "Stable, unique owner for this state."},
 		"timeout":  schema.StringAttribute{Optional: true, Description: "Maximum duration of a resource operation, e.g. 5m."},
 	}}
 }
+
 func (*virtax) Configure(ctx context.Context, req provider.ConfigureRequest, resp *provider.ConfigureResponse) {
 	var config struct {
 		Stack   types.String `tfsdk:"stack_id"`
@@ -55,7 +59,9 @@ func (*virtax) Configure(ctx context.Context, req provider.ConfigureRequest, res
 	}
 	resp.ResourceData = c
 }
+
 func (*virtax) Resources(context.Context) []func() resource.Resource {
 	return []func() resource.Resource{resources.Network, resources.Disk, resources.Machine, resources.Point}
 }
+
 func (*virtax) DataSources(context.Context) []func() datasource.DataSource { return nil }
