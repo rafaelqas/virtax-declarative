@@ -1,0 +1,81 @@
+Private working directory: %TEMP%\virtax-livesim-tn8tiotd\live-20261227t033433z-2a9b4ab2
+provider binary {'sha256': 'efaa6de53be9dded9b02821b608215ecb3c2597b3a7b28a850e483789abb47e1'}
+tofu version {'code': 0}
+tofu version {'version': 'OpenTofu v1.13.13'}
+tofu init {'code': 0}
+tofu validate {'code': 0}
+tofu providers schema -json {'code': 0}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 2}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {'virtax_disk.base': ['create'], 'virtax_disk.clone': ['create'], 'virtax_disk.scratch': ['create'], 'virtax_machine.fork': ['create'], 'virtax_machine.source': ['create'], 'virtax_network.private': ['create'], 'virtax_point.warm': ['create']}}
+vx version --json {'code': 0}
+vx version {'release': 'v0.1.21', 'commit': 'double'}
+vx disk get external {'code': 0}
+vx --json network list {'code': 0}
+vx --json disk list {'code': 0}
+vx --json machine list {'code': 0}
+vx --json point list {'code': 0}
+tofu apply -auto-approve -target=virtax_machine.source {'code': 0}
+tofu output -raw source_id {'code': 0}
+vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server {'code': 0}
+vx machine exec mch_3 --timeout 10s -- redis-cli --raw SET continuity live-20261227t033433z-2a9b4ab2 {'code': 0}
+tofu apply -auto-approve {'code': 0}
+tofu output -raw fork_id {'code': 0}
+vx machine exec mch_8 --timeout 10s -- redis-cli --raw INFO server {'code': 0}
+vx machine exec mch_8 --timeout 10s -- redis-cli --raw GET continuity {'code': 0}
+tofu output -raw point_id {'code': 0}
+same Redis run_id and marker {'source': 'mch_3', 'fork': 'mch_8', 'point': 'pnt_6', 'run_id_sha256': 'b3094c41b278f7d4959254273256136cd34a7a6e3b528726181bfe063bcf141a'}
+vx machine exec mch_3 --timeout 10s -- redis-cli --raw SET divergence from-source {'code': 0}
+vx machine exec mch_8 --timeout 10s -- redis-cli --raw SET divergence from-fork {'code': 0}
+vx machine exec mch_3 --timeout 10s -- redis-cli --raw GET divergence {'code': 0}
+vx machine exec mch_8 --timeout 10s -- redis-cli --raw GET divergence {'code': 0}
+vx machine exec mch_3 --timeout 10s -- redis-cli --raw INFO server {'code': 0}
+source and fork diverge {}
+vx --json network list {'code': 0}
+vx --json disk list {'code': 0}
+vx --json machine list {'code': 0}
+vx --json point list {'code': 0}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 0}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {}}
+vx --json network list {'code': 0}
+vx --json disk list {'code': 0}
+vx --json machine list {'code': 0}
+vx --json point list {'code': 0}
+plan: server unchanged {}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 0}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {}}
+tofu output -raw network_id {'code': 0}
+vx network update net_1 --name external-change {'code': 0}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 2}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {'virtax_network.private': ['update']}}
+tofu apply check.tfplan {'code': 0}
+import target {'network': 'net_1'}
+tofu state rm virtax_network.private {'code': 0}
+tofu import virtax_network.private net_1 {'code': 0}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 0}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {}}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 2}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {'virtax_disk.scratch': ['update']}}
+tofu apply check.tfplan {'code': 0}
+tofu plan -detailed-exitcode -out=check.tfplan {'code': 0}
+tofu show -json check.tfplan {'code': 0}
+plan actions {'changes': {}}
+tofu plan -var=extra_bytes=1073741824 {'code': 1}
+tofu destroy -auto-approve {'code': 0}
+tofu state list {'code': 0}
+vx disk get external {'code': 0}
+vx --json network list {'code': 0}
+vx --json disk list {'code': 0}
+vx --json machine list {'code': 0}
+vx --json point list {'code': 0}
+vx --json network list {'code': 0}
+vx --json disk list {'code': 0}
+vx --json machine list {'code': 0}
+vx --json point list {'code': 0}
+cleanup: server differs {'before': {'network': [], 'disk': ['external'], 'machine': [], 'point': []}, 'now': {'network': [], 'disk': ['dsk_2', 'dsk_4', 'dsk_7', 'external'], 'machine': [], 'point': []}}
+{"scenario": "leaked-disks", "proposed checks": true, "verify.py": "FAIL: cleanup: server inventory differs. Inspect the private working directory before retrying.", "left on server": {"disks": ["dsk_2", "dsk_4", "dsk_7", "external"]}, "sentinel": {"name": "theirs", "size": 5368709120}}

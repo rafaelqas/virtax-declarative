@@ -1,0 +1,502 @@
+[
+ {
+  "id": "GHSA-5cv4-jp36-h3mw",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.55.0"
+  ],
+  "summary": "Go Net HTML parser is vulnerable to denial of service",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-25680",
+   "GO-2026-5028"
+  ]
+ },
+ {
+  "id": "GO-2026-4918",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.53.0"
+  ],
+  "summary": "Infinite loop in HTTP/2 transport when given bad SETTINGS_MAX_FRAME_SIZE in net/http/internal/http2 in golang.org/x/net",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "BIT-golang-2026-33814",
+   "CVE-2026-33814"
+  ]
+ },
+ {
+  "id": "GO-2026-5025",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.55.0"
+  ],
+  "summary": "Invoking incorrect handling of namespaced elements in foreign content in golang.org/x/net/html",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-42506"
+  ]
+ },
+ {
+  "id": "GO-2026-5026",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.57.0"
+  ],
+  "summary": "Invoking failure to reject ASCII-only Punycode-encoded labels in golang.org/x/net/idna",
+  "symbols_in_binary": [
+   "golang.org/x/net/idna.Profile.ToUnicode",
+   "golang.org/x/net/idna.Profile.process"
+  ],
+  "n": 2,
+  "aliases": [
+   "CVE-2026-39821"
+  ]
+ },
+ {
+  "id": "GO-2026-5027",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.55.0"
+  ],
+  "summary": "Invoking incorrect handling of HTML elements in foreign content in golang.org/x/net/html",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-42502"
+  ]
+ },
+ {
+  "id": "GO-2026-5028",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.55.0"
+  ],
+  "summary": "Invoking denial of service when parsing arbitrary HTML in golang.org/x/net/html",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-25680",
+   "GHSA-5cv4-jp36-h3mw"
+  ]
+ },
+ {
+  "id": "GO-2026-5029",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.55.0"
+  ],
+  "summary": "Invoking incorrect handling of character references in DOCTYPE nodes in golang.org/x/net/html",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-25681"
+  ]
+ },
+ {
+  "id": "GO-2026-5030",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.55.0"
+  ],
+  "summary": "Invoking duplicate attributes can cause XSS in golang.org/x/net/html",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-27136"
+  ]
+ },
+ {
+  "id": "GO-2026-5942",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.56.0"
+  ],
+  "summary": "Parsing an invalid SVCB or HTTPS RR can panic in golang.org/x/net/dns/dnsmessage",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "BIT-golang-2026-46600",
+   "CVE-2026-46600"
+  ]
+ },
+ {
+  "id": "GO-2026-6603",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.60.0"
+  ],
+  "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http",
+  "symbols_in_binary": [
+   "golang.org/x/net/http2.ConnectionError.Error",
+   "golang.org/x/net/http2.ErrCode.String",
+   "golang.org/x/net/http2.FrameHeader.String",
+   "golang.org/x/net/http2.FrameType.String",
+   "golang.org/x/net/http2.Framer.ReadFrame",
+   "golang.org/x/net/http2.Framer.ReadFrameForHeader",
+   "golang.org/x/net/http2.Framer.ReadFrameHeader",
+   "golang.org/x/net/http2.Framer.WriteContinuation"
+  ],
+  "n": 31,
+  "aliases": [
+   "BIT-golang-2026-78659",
+   "CVE-2026-78659"
+  ]
+ },
+ {
+  "id": "GO-2026-6610",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.60.0"
+  ],
+  "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "BIT-golang-2026-78660",
+   "CVE-2026-78660"
+  ]
+ },
+ {
+  "id": "GO-2026-6611",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.60.0"
+  ],
+  "summary": "Excessive CPU consumption from repeated initial window changes in net/http",
+  "symbols_in_binary": [
+   "golang.org/x/net/http2.ConnectionError.Error",
+   "golang.org/x/net/http2.ErrCode.String",
+   "golang.org/x/net/http2.FrameHeader.String",
+   "golang.org/x/net/http2.FrameType.String",
+   "golang.org/x/net/http2.Framer.ReadFrame",
+   "golang.org/x/net/http2.Framer.ReadFrameForHeader",
+   "golang.org/x/net/http2.Framer.ReadFrameHeader",
+   "golang.org/x/net/http2.Framer.WriteContinuation"
+  ],
+  "n": 30,
+  "aliases": [
+   "BIT-golang-2026-78669",
+   "CVE-2026-78669"
+  ]
+ },
+ {
+  "id": "GO-2026-6612",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.60.0"
+  ],
+  "summary": "Double flow control refund on HTTP/2 server streams in net/http",
+  "symbols_in_binary": [
+   "golang.org/x/net/http2.ConnectionError.Error",
+   "golang.org/x/net/http2.ErrCode.String",
+   "golang.org/x/net/http2.FrameHeader.String",
+   "golang.org/x/net/http2.FrameType.String",
+   "golang.org/x/net/http2.Framer.ReadFrame",
+   "golang.org/x/net/http2.Framer.ReadFrameForHeader",
+   "golang.org/x/net/http2.Framer.ReadFrameHeader",
+   "golang.org/x/net/http2.Framer.WriteContinuation"
+  ],
+  "n": 30,
+  "aliases": [
+   "BIT-golang-2026-78663",
+   "CVE-2026-78663"
+  ]
+ },
+ {
+  "id": "GO-2026-6617",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.60.0"
+  ],
+  "summary": "HTTP/2 server crash due to HPACK encoder race in net/http",
+  "symbols_in_binary": [
+   "golang.org/x/net/http2.ConnectionError.Error",
+   "golang.org/x/net/http2.ErrCode.String",
+   "golang.org/x/net/http2.FrameHeader.String",
+   "golang.org/x/net/http2.FrameType.String",
+   "golang.org/x/net/http2.Framer.ReadFrame",
+   "golang.org/x/net/http2.Framer.ReadFrameForHeader",
+   "golang.org/x/net/http2.Framer.ReadFrameHeader",
+   "golang.org/x/net/http2.Framer.WriteContinuation"
+  ],
+  "n": 30,
+  "aliases": [
+   "BIT-golang-2026-97032",
+   "CVE-2026-97032"
+  ]
+ },
+ {
+  "id": "GO-2026-6860",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.62.0"
+  ],
+  "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-78661",
+   "GHSA-75pg-wvh3-34jr"
+  ]
+ },
+ {
+  "id": "GO-2026-6866",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.62.0"
+  ],
+  "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-97045"
+  ]
+ },
+ {
+  "id": "GO-2026-7051",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.64.0"
+  ],
+  "summary": "Excessive CPU consumption in IDNA processing in net/http",
+  "symbols_in_binary": [
+   "golang.org/x/net/idna.Profile.ToUnicode",
+   "golang.org/x/net/idna.encode"
+  ],
+  "n": 2,
+  "aliases": [
+   "BIT-golang-2026-97044",
+   "CVE-2026-97044"
+  ]
+ },
+ {
+  "id": "GO-2026-7052",
+  "module": "golang.org/x/net",
+  "version": "v0.51.0",
+  "fixed": [
+   "0.64.0"
+  ],
+  "summary": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "BIT-golang-2026-97047",
+   "CVE-2026-97047"
+  ]
+ },
+ {
+  "id": "GO-2026-5024",
+  "module": "golang.org/x/sys",
+  "version": "v0.42.0",
+  "fixed": [
+   "0.44.0"
+  ],
+  "summary": "Invoking integer overflow in NewNTUnicodeString in golang.org/x/sys/windows",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-39824",
+   "GHSA-4vpj-hr3r-4gpg"
+  ]
+ },
+ {
+  "id": "GO-2026-5970",
+  "module": "golang.org/x/text",
+  "version": "v0.34.0",
+  "fixed": [
+   "0.39.0"
+  ],
+  "summary": "Infinite loop on invalid input in golang.org/x/text",
+  "symbols_in_binary": [
+   "golang.org/x/text/unicode/norm.Form.Bytes",
+   "golang.org/x/text/unicode/norm.Form.IsNormalString",
+   "golang.org/x/text/unicode/norm.Form.String",
+   "golang.org/x/text/unicode/norm.nextComposed"
+  ],
+  "n": 4,
+  "aliases": [
+   "CVE-2026-56852"
+  ]
+ },
+ {
+  "id": "GO-2026-6629",
+  "module": "golang.org/x/text",
+  "version": "v0.34.0",
+  "fixed": [
+   "0.41.0"
+  ],
+  "summary": "Panic parsing crafted input in x/text/secure/precis in golang.org/x/text",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-56851",
+   "GHSA-gx9w-9qq8-m485"
+  ]
+ },
+ {
+  "id": "GHSA-2v4p-qf9q-27wj",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.82.2",
+   "1.83.2",
+   "1.84.0-dev.0.20260825144003-d5a41119e0e3",
+   "1.85.0-dev.0.20260825072537-93e31b48545e"
+  ],
+  "summary": "gRPC-Go xDS servers: Denial of Service (DoS) via crash due to missing `:authority` and `Host` headers",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-84445",
+   "GO-2026-6443"
+  ]
+ },
+ {
+  "id": "GHSA-hrxh-6v49-42gf",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.82.1"
+  ],
+  "summary": "gRPC-Go: xDS RBAC and HTTP/2 Vulnerabilities",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "GO-2026-6061"
+  ]
+ },
+ {
+  "id": "GHSA-qc2q-p7wx-3px3",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.83.1"
+  ],
+  "summary": "gRPC-Go: xDS RBAC HTTP Filter bypass via mixed-case Header Matching and gRFC A41 validation evasion",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-84303",
+   "GO-2026-6441"
+  ]
+ },
+ {
+  "id": "GHSA-vp52-pcj8-j9qc",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.83.1"
+  ],
+  "summary": "gRPC-Go: Heap Memory Exhaustion (OOM) via HTTP/2 DATA Frame Fragmentation",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-84304",
+   "GO-2026-6348"
+  ]
+ },
+ {
+  "id": "GO-2026-6061",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.82.1"
+  ],
+  "summary": "Vulnerabilities in the xDS RBAC authorization engine and the HTTP/2 transport server implementation in google.golang.org/grpc",
+  "symbols_in_binary": [
+   "google.golang.org/grpc/internal/transport.ClientStream.Close",
+   "google.golang.org/grpc/internal/transport.ClientStream.Header",
+   "google.golang.org/grpc/internal/transport.ClientStream.Read",
+   "google.golang.org/grpc/internal/transport.ClientStream.RecvCompress",
+   "google.golang.org/grpc/internal/transport.ClientStream.TrailersOnly",
+   "google.golang.org/grpc/internal/transport.ClientStream.Write",
+   "google.golang.org/grpc/internal/transport.NewHTTP2Client",
+   "google.golang.org/grpc/internal/transport.NewServerTransport"
+  ],
+  "n": 24,
+  "aliases": [
+   "GHSA-hrxh-6v49-42gf"
+  ]
+ },
+ {
+  "id": "GO-2026-6348",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.83.1"
+  ],
+  "summary": "Heap Memory Exhaustion (OOM) via HTTP/2 DATA Frame Fragmentation in google.golang.org/grpc",
+  "symbols_in_binary": [
+   "google.golang.org/grpc/internal/transport.ClientStream.Close",
+   "google.golang.org/grpc/internal/transport.ClientStream.Header",
+   "google.golang.org/grpc/internal/transport.ClientStream.Read",
+   "google.golang.org/grpc/internal/transport.ClientStream.RecvCompress",
+   "google.golang.org/grpc/internal/transport.ClientStream.TrailersOnly",
+   "google.golang.org/grpc/internal/transport.NewHTTP2Client",
+   "google.golang.org/grpc/internal/transport.NewServerTransport",
+   "google.golang.org/grpc/internal/transport.ServerStream.Read"
+  ],
+  "n": 28,
+  "aliases": [
+   "CVE-2026-84304",
+   "GHSA-vp52-pcj8-j9qc"
+  ]
+ },
+ {
+  "id": "GO-2026-6441",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.83.1"
+  ],
+  "summary": "Bypass of xDS RBAC HTTP filter header matching in google.golang.org/grpc",
+  "symbols_in_binary": [],
+  "n": 0,
+  "aliases": [
+   "CVE-2026-84303",
+   "GHSA-qc2q-p7wx-3px3"
+  ]
+ },
+ {
+  "id": "GO-2026-6443",
+  "module": "google.golang.org/grpc",
+  "version": "v1.81.1",
+  "fixed": [
+   "1.82.2",
+   "1.83.2",
+   "1.84.0-dev.0.20260825144003-d5a41119e0e3",
+   "1.85.0-dev.0.20260825072537-93e31b48545e"
+  ],
+  "summary": "Server panic via missing authority or Host headers in google.golang.org/grpc",
+  "symbols_in_binary": [
+   "google.golang.org/grpc/internal/transport.http2Server.HandleStreams",
+   "google.golang.org/grpc/internal/transport.http2Server.operateHeaders"
+  ],
+  "n": 2,
+  "aliases": [
+   "CVE-2026-84445",
+   "GHSA-2v4p-qf9q-27wj"
+  ]
+ }
+]
