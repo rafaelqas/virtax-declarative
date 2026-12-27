@@ -46,7 +46,7 @@ O [checklist operacional](../docs/operator-checklist.md) cobre cada item, e o [p
 - (*) Dois cenários, `growth-not-kept` e `leaked-disks`, caíram na primeira tentativa porque o Windows ficou sem memória com três cargas em paralelo. O roteiro acusou a falha. Repetidos sem carga, passaram. Os dois registros estão em `evidence/windows/simulate/first-attempt/`.
 - Os ensaios e a suíte no Linux usaram os binários finais de `dist/`. A suíte no Windows usou o mesmo código, compilado com medição de cobertura: 86,2% em `resources`, 66,7% em `client`.
 - `go mod verify`, `go vet` e a regeneração dos bindings passam sem diferenças. `THIRD_PARTY.txt` foi regenerado e cobre os 24 módulos ligados, iguais em Windows, Linux e macOS.
-- Os arquivos de distribuição saíram idênticos em duas compilações. Os de macOS e Linux arm64 foram só compilados, nunca executados.
+- Os arquivos de distribuição saíram idênticos na pasta de trabalho e em um clone limpo. Os de macOS e Linux arm64 foram só compilados, nunca executados.
 
 ### Testes originais e reproduções da auditoria, sem alterações
 
