@@ -1,18 +1,87 @@
-# Live check and three-minute demo
+# Live check and demo
 
-Run only on an authorized isolated Virtax v0.1.21 cluster with an approved resource budget. Verify Linux, KVM, kernel 6.17 or later, matching headers and DKMS where required, storage space, image pull access and working guest exec with the operator. See the [official installation guide](https://docs.virtax.dev/setup/install). This script never installs host software. Use an isolated cluster because this demo runs Redis with no configured password and no public ingress. A private network alone does not establish tenant isolation.
+`scripts/verify.py --authorized-live` makes a source and a fork on a real cluster, checks every claim against the server through the official `vx`, and removes what it made. It has never been run against a real cluster.
 
-## Rehearsal
+Go through the [operator checklist](operator-checklist.md) first. The cluster has to be dedicated: the check compares the whole inventory before and after, so anything another user does makes it fail.
 
-1. Install the matching `vx` client. Provide `VIRTAX_API` and `VIRTAX_API_KEY` through a secure session. Leave trace logging off. Use the Redis image from the example, preferably replacing the tag with a verified digest for the target architecture before recording.
-2. Run `python scripts/verify.py --authorized-live` from the repository root. To check an existing unrelated disk, append `--external-disk` and its ID. Only Disk.Get is requested for this control object.
-3. Keep the printed working directory private. Its `checks.jsonl` records UTC times, CLI statuses, selected IDs, plan actions, the provider hash and the hash of the matching Redis run identifier. The script deliberately omits raw CLI output. Check the final completion entry. Never publish state or saved plans.
+## Rehearse
 
-The script creates a fresh local state and stack ID. A targeted first apply creates the source and its prerequisites so Redis can be seeded before capture. Guest exec uses `redis-cli --raw INFO server` and `SET continuity` with the public test marker. The full apply captures the Point and resumes the fork. Two different machine IDs must report the same Redis run_id and the same marker. No reboot or application restore is requested.
+```sh
+python3 scripts/verify.py                 # init, validate and plan. No server
+python3 scripts/simulate.py --all         # the whole procedure against the local double
+```
 
-Next the script checks a zero-diff plan, renames the network through vx, checks that only the network changes, repairs it, removes just its state entry and imports it again. It doubles the scratch disk, verifies convergence, rejects the reverse change and destroys the managed stack. An optional external disk must still exist.
+## Run
 
-**On failure** the script stops and leaves the work directory intact. Real resources may still be running. Return to that directory, use its absolute `local.rc` as `TF_CLI_CONFIG_FILE`, restore `TF_VAR_stack_id` from the report and set `TF_VAR_extra_bytes=2147483648` if growth took place. Restore the same API environment. Compare `tofu state list` and Virtax labels. Follow [recovery](resources.md#ownership-import-and-uncertain-writes) for missing entries. Review `tofu plan -destroy` before cleanup with `tofu destroy`. A new script invocation uses a different stack.
+From the repository root on Linux or macOS, with `vx` v0.1.21 on PATH and trace logging off:
+
+```sh
+export VIRTAX_API=https://api.example.com
+read -rs VIRTAX_API_KEY && export VIRTAX_API_KEY
+python3 scripts/verify.py --authorized-live --cli tofu --provider-binary /path/to/terraform-provider-virtax_v0.1.1
+```
+
+Through an SSH tunnel use `VIRTAX_API=127.0.0.1` and add `--tunnel`. `vx` follows the leader's own address when it can reach it, and that connection is cleartext. Run it from a computer that reaches port 7400 only through the tunnel.
+
+The key needs to list, create, change and remove networks, disks, machines and Points, and to run commands in machines.
+
+| Exit | Meaning |
+|---|---|
+| 0 PASSED | Every claim was proved. |
+| 1 FAILED | A check did not hold. Nothing was removed after that point. |
+| 2 | Wrong options or environment. Nothing was contacted. |
+| 3 INCOMPLETE | It finished, but a claim could not be proved. `unproved` names it. Do not present it as a pass. |
+
+| Step | What it proves |
+|---|---|
+| look around | The inventory holds still, and there is an external network, disk, machine and Point to watch over. |
+| fork | The fork has the same Redis `run_id`, the value in memory and the file on disk, and its own machine, disk and address. |
+| isolation | Values written on both sides afterwards stay on their side, in memory and on disk with the page cache emptied. The source is still the same process. |
+| state survives failures | A wrong key and an unreachable API change neither state nor server. |
+| failed, interrupted create | A disk from an image that does not exist, and a create stopped with Ctrl-C, stay in state and can be removed. |
+| drift | A rename through `vx` is planned as one update, and the server shows the repair. |
+| import | A fork and a disk whose configuration still names their origin are refused, not replaced. Then all seven objects are imported with an empty plan. |
+| growth | The server reports 2 GiB under the same ID. A shrink is refused. |
+| cleanup | The server holds exactly what it held before, frozen disks without labels included. |
+
+Around every plan the inventory is compared too.
+
+`report/` in the printed directory can be shared after you read it: it has times, statuses, object IDs and a hash of the `run_id`, and no CLI output. `private/` has state, plans, inventories and raw output. Never share it.
+
+## After a failure
+
+The check stops and removes nothing. Machines may still be running and using the budget.
+
+1. Read `report/summary.json`. `failed_at` and `error` say what happened. `leftovers` lists what is on the server and was not before.
+2. Go to the printed directory and restore the environment. The stack is the directory's name.
+
+   ```sh
+   cd evidence/live-...
+   export TF_CLI_CONFIG_FILE="$PWD/local.rc" TF_VAR_stack_id="$(basename "$PWD")"
+   export VIRTAX_API=... VIRTAX_API_KEY=...
+   ```
+
+3. If growth had started, also `export TF_VAR_extra_bytes=2147483648`.
+4. Compare `tofu state list` with `leftovers`. An object of this run that is missing from the state can be imported, see [Import](resources.md#import). Fork, clone and scratch need their origin arguments removed from this directory's `main.tf` first.
+5. Review `tofu plan -destroy`, then run `tofu destroy`. It only removes what the state holds.
+6. Ask the server again. This reads only, and exits 0 when nothing is left and nothing else changed:
+
+   ```sh
+   python3 ../../scripts/verify.py --compare "$PWD"
+   ```
+
+7. Remove by hand what is still there, one ID at a time, after `vx machine get ID`, `vx point get ID` or `vx disk get ID` has shown the label `stack_id` with this stack. A machine has to be stopped before Virtax removes it:
+
+   ```sh
+   vx machine stop ID && vx machine remove ID
+   vx point remove ID        # takes its frozen disks with it
+   vx disk remove ID
+   vx network remove ID
+   ```
+
+**Never remove an object marked UNKNOWN because it appeared during the run.** Frozen disks have no labels. Match them to a Point first. Ask the owner about anything else.
+
+Keep the directory until step 6 exits 0. Then revoke the key.
 
 ## Screen recording, 2 minutes 50 seconds
 
@@ -21,8 +90,8 @@ Next the script checks a zero-diff plan, renames the network through vx, checks 
 | 0–20 s | Show the HCL graph. “One state describes a private network, three disks, two machines and a Point.” |
 | 20–45 s | Show the source apply and the Redis marker. “We are going to copy a running process. Here is a value written after boot.” |
 | 45–80 s | Zoom in on `disks["boot"]` and the second machine. “Virtax freezes the boot disk with the Point. The fork uses its own writable copy.” |
-| 80–110 s | Compare the two live machine IDs, matching Redis run_id and marker. Show a second plan with zero changes. |
-| 110–140 s | Show the external rename, one in-place change, repair, import and empty plan. |
-| 140–170 s | Show the rejected shrink, graceful stop and cleanup. End on the empty state and the surviving external disk if supplied. |
+| 80–110 s | Two machine IDs, one Redis `run_id`, one marker. Then write a different value on each side and read both. Show an empty second plan. |
+| 110–140 s | Show the rename outside, one in-place change and the repair. Import the fork and show the refusal to replace it. |
+| 140–170 s | Show the rejected shrink and the cleanup. End on the server's inventory, equal to the one before. |
 
-Use only observed live results in the submission. Label any local rehearsal as simulated. Cut waiting time, keep operation order visible and hide authentication screens.
+Use only observed live results. Label a rehearsal as simulated. Cut waiting time, keep the order visible and hide authentication.

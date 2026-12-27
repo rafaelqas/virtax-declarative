@@ -6,7 +6,7 @@ Usage: python scripts/simulate.py SCENARIO [--host 127.0.0.1|::1] [--cli tofu|te
 Every scenario but the first two breaks one promise. verify.py has to notice each of them, for
 the right reason. The exit status here says whether it did.
 The provider only dials port 7400 on loopback, so --all runs one lane per address.
-Only the TLS gate, waiting times and the output directory differ from a live run.
+Only waiting times and the output directory differ from a live run through a tunnel.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -62,7 +62,6 @@ def simulate(name, host, cli, binary, folder):
     os.environ.update(PATH=str(folder) + os.pathsep + os.environ["PATH"], DOUBLE_SIDE=side, VIRTAX_API=host, VIRTAX_API_KEY=KEY)
     sys.path.insert(0, str(ROOT / "scripts"))
     import verify
-    verify.api_allowed = lambda api: api == host
     verify.OUTPUT = Path(tempfile.mkdtemp(prefix="virtax-simulated-"))
     verify.POLL, verify.CLEANUP_TRIES, verify.VX_TIMEOUT = 0.5, 4, 10
     prove = verify.Run.prove
@@ -74,7 +73,7 @@ def simulate(name, host, cli, binary, folder):
             call(*triggers[claim])
     verify.Run.prove = proved
     try:
-        code = verify.main(["--authorized-live", "--cli", cli, *options, *(["--provider-binary", binary] if binary else [])])
+        code = verify.main(["--authorized-live", "--tunnel", "--cli", cli, *options, *(["--provider-binary", binary] if binary else [])])
     finally:
         server.kill()
     summary = json.loads(next(verify.OUTPUT.glob("*/report/summary.json")).read_text(encoding="utf-8"))

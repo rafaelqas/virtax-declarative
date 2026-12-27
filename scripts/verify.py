@@ -67,8 +67,9 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def api_allowed(api):
-    return api.startswith("https://")
+def api_allowed(api, tunnel):
+    """TLS to a DNS name, or loopback when the caller says that a tunnel listens there."""
+    return api in ("127.0.0.1", "::1") if tunnel else api.startswith("https://")
 
 
 def digest(value):
@@ -584,11 +585,12 @@ def main(argv=None):
     parser.add_argument("--platform", help="provider platform, such as linux_amd64 (default: this host)")
     parser.add_argument("--without-sentinel", action="append", default=[], choices=KINDS, metavar="KIND",
                         help="go on without an external object of this kind. The run then ends INCOMPLETE")
+    parser.add_argument("--tunnel", action="store_true", help="VIRTAX_API is 127.0.0.1 or ::1, where your own SSH tunnel to a control node listens")
     parser.add_argument("--compare", metavar="DIR", help="read only: list what a run left behind, given its working directory")
     args = parser.parse_args(argv)
     if args.authorized_live or args.compare:
-        if not (api_allowed(os.getenv("VIRTAX_API", "")) and os.getenv("VIRTAX_API_KEY")):
-            parser.error("this needs VIRTAX_API over TLS and VIRTAX_API_KEY")
+        if not (api_allowed(os.getenv("VIRTAX_API", ""), args.tunnel) and os.getenv("VIRTAX_API_KEY")):
+            parser.error("this needs VIRTAX_API_KEY and VIRTAX_API=https://NAME, or 127.0.0.1 with --tunnel")
         if not shutil.which("vx"):
             parser.error("install vx v0.1.21 first. It exists for Linux and macOS")
     os.umask(0o077)

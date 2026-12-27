@@ -5,8 +5,8 @@
 #
 # Needs root for network namespaces: every lane gets a loopback of its own, so
 # port 7400 is free in each and nothing can reach the outside. All files live
-# in a tmpfs that goes away with this process. See remediation/reproduce.md for
-# what PREPARED.tar holds.
+# in a tmpfs that goes away with this process. scripts/linux_prepare.sh makes
+# PREPARED.tar.
 set -eu
 if [ "${LANE:-}" = "" ]; then
 	exec env LANE=root unshare -m "$0" "$@"
@@ -35,6 +35,9 @@ lane() { # name command...
 }
 
 : >"$logs/exits.txt"
+for unit in client resources; do
+	lane "unit-$unit" "./$unit.test" -test.count=1 -test.v
+done
 tests=${*:-$(cd internal/acceptance && ../../acceptance.test -test.list . | grep ^Test) simulate}
 jobs=0
 for cli in tofu terraform; do
@@ -53,3 +56,4 @@ for cli in tofu terraform; do
 	done
 done
 wait
+! grep -v ' exit 0 ' "$logs/exits.txt"
