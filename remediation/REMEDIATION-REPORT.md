@@ -1,6 +1,6 @@
 # Relatório de remediação: Virtax Declarative 0.1.1
 
-27 de dezembro de 2026 · base auditada `e610fb6` · branch `remediation/audit-e610fb6` · código testado no commit `c3f1f4c`
+27 de dezembro de 2026 · base auditada `e610fb6` · integrado à `main` local, candidata `v0.1.1-rc.1` · código testado no commit `c3f1f4c`
 
 ## Parecer: READY WITH CONDITIONS
 
@@ -40,7 +40,7 @@ O [checklist operacional](../docs/operator-checklist.md) cobre cada item, e o [p
 | Testes unitários | passam | passam |
 | Ensaio do roteiro real, 15 cenários, OpenTofu | 15 de 15 (*) | 15 de 15 |
 | Ensaio do roteiro real, 15 cenários, Terraform | 15 de 15 | 15 de 15 |
-| Recuperação manual de `docs/demo.md` após um roteiro que falhou | não repetida | 7 objetos e o disco congelado removidos, `--compare` com exit 0 |
+| Recuperação manual de `docs/demo.md`, 6 pontos de falha, nas duas CLIs | não repetida | 12 de 12, `--compare` com exit 0 |
 | `govulncheck` | nenhum aviso | nenhum aviso |
 
 - (*) Dois cenários, `growth-not-kept` e `leaked-disks`, caíram na primeira tentativa porque o Windows ficou sem memória com três cargas em paralelo. O roteiro acusou a falha. Repetidos sem carga, passaram. Os dois registros estão em `evidence/windows/simulate/first-attempt/`.
@@ -57,6 +57,14 @@ O [checklist operacional](../docs/operator-checklist.md) cobre cada item, e o [p
 | Reproduções da auditoria, nas duas CLIs | 11 de 15 (antes, 3 de 15) | F-02 exige aplicar o valor incompatível. F-03 exige que o plano com `point_id` passe. F-05 exige a mesma chave em dois objetos. F-09 exige exit 2 |
 
 Nessas quatro, a parada agora ocorre antes de qualquer mutação indevida, com a explicação na mensagem.
+
+## Integração e revisão final
+
+- A branch entrou na `main` local com um commit de merge, sem reescrever o histórico. O código, os scripts e os exemplos são idênticos aos do commit testado, `c3f1f4c`. Só mudaram documentos, `.gitignore`, relatórios e evidências.
+- **A primeira versão das instruções de recuperação tinha dois erros.** O `destroy` com a configuração no lugar é recusado em 3 dos 6 pontos de falha testados, e `vx machine stop` precisa de `--wait` antes de `remove`. As instruções agora retiram os blocos `resource` antes do `destroy`. O registro está em [evidence/recovery](evidence/recovery/recovery.log).
+- Depois de importar, o `destroy` pode falhar uma vez com "disco em uso", porque o estado de um objeto importado não guarda dependências. Repetir resolve.
+- Os binários 0.1.0 saíram de `bin/` para `archive/`, com outro nome e sem extensão executável. Só `dist/` tem binários para uso.
+- A remoção das sentinelas segue as regras do código oficial v0.1.21 e não foi executada, pois o simulador não cobre esses comandos.
 
 ## Achados
 
@@ -214,7 +222,7 @@ Restante: Dispensar um tipo exige --without-sentinel e leva a INCOMPLETE.
 
 ### V-07 · LOW · Falhas não ficam registradas na evidência
 
-**Corrigido.** Toda saída, inclusive timeout e Ctrl-C, grava summary.json com etapa, erro, afirmações comprovadas e sobras. A saída bruta fica em private/ e só report/ é compartilhável. A recuperação manual está em docs/demo.md, com um modo --compare somente leitura.
+**Corrigido.** Toda saída, inclusive timeout e Ctrl-C, grava summary.json com etapa, erro, afirmações comprovadas e sobras. A saída bruta fica em private/ e só report/ é compartilhável. A recuperação manual está em docs/demo.md, com um modo --compare somente leitura. A recuperação foi corrigida após a integração e testada em seis pontos de falha, nas duas CLIs.
 
 Testes: scripts/simulate.py · hung-client; scripts/simulate.py · e todos os cenários com falha.
 

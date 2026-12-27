@@ -323,14 +323,16 @@
    "area": "validação real",
    "title": "Falhas não ficam registradas na evidência",
    "status": "corrigido",
-   "solution": "Toda saída, inclusive timeout e Ctrl-C, grava summary.json com etapa, erro, afirmações comprovadas e sobras. A saída bruta fica em private/ e só report/ é compartilhável. A recuperação manual está em docs/demo.md, com um modo --compare somente leitura.",
+   "solution": "Toda saída, inclusive timeout e Ctrl-C, grava summary.json com etapa, erro, afirmações comprovadas e sobras. A saída bruta fica em private/ e só report/ é compartilhável. A recuperação manual está em docs/demo.md, com um modo --compare somente leitura. A recuperação foi corrigida após a integração e testada em seis pontos de falha, nas duas CLIs.",
    "commits": [
     "6f72569",
-    "c84d54a"
+    "c84d54a",
+    "296b10b"
    ],
    "tests": [
     "scripts/simulate.py · hung-client",
-    "scripts/simulate.py · e todos os cenários com falha"
+    "scripts/simulate.py · e todos os cenários com falha",
+    "remediation/evidence/recovery"
    ],
    "residual": "report/ contém IDs de objetos e deve ser lido antes de compartilhar.",
    "validated_live": false
