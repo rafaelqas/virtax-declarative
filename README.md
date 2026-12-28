@@ -2,6 +2,8 @@
 
 **Fork a running machine from a Terraform file.** An OpenTofu and Terraform provider for [Virtax](https://github.com/boxd-sh/virtax) networks, disks, machines and Points, built to stay correct when a create goes wrong.
 
+**[Watch the demo](https://github.com/rafaelqas/virtax-declarative/releases/download/v0.1.1-rc.1/virtax-declarative-demo.mp4)**: 2 min 56 s, with an uncut run on a real cluster, captions and no sound.
+
 ![One Redis process is frozen in a Point and goes on in two machines](media/fork.png)
 
 A Point holds a machine's memory, processes and disk, taken while the machine runs. This provider makes Points and forks ordinary resources: you plan them, review them, repair drift and destroy them.
