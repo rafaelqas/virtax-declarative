@@ -1,6 +1,6 @@
 # Live check and demo
 
-`scripts/verify.py --authorized-live` makes a source and a fork on a real cluster, checks every claim against the server through the official `vx`, and removes what it made. It passed on a real single-node Virtax v0.1.21 cluster on 27 December 2026, with OpenTofu and with Terraform: see the [live validation report](../validation/LIVE-VALIDATION.md).
+`scripts/verify.py --authorized-live` makes a source and a fork on a real cluster, checks every claim against the server through the official `vx`, and removes what it made. It passed on a real single-node Virtax v0.1.21 cluster on 27 December 2026, with OpenTofu and with Terraform: see the [live validation report](live-validation.md).
 
 Go through the [operator checklist](operator-checklist.md) first. The cluster has to be dedicated: the check compares the whole inventory before and after, so anything another user does makes it fail.
 

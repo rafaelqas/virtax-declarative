@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>Virtax Declarative, the video</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#DDE9EE;color:#0B2230;font-family:Bahnschrift}
+.scene{position:absolute;inset:0 0 230px;opacity:0}
+#tag{position:absolute;left:80px;right:80px;top:26px;font-size:28px;color:#46606E;display:flex;justify-content:space-between}
+#term{position:absolute;left:80px;top:76px;width:1760px;height:770px;background:#0B2230;border-radius:6px;padding:20px 30px;font:24px/33px "Cascadia Mono";color:#E6F0F3;white-space:pre;overflow:hidden}
+#term b{font-weight:700}#term .c{color:#fff;font-weight:700}#term .p{color:#8FB3C2;font-weight:700}#term .i{color:#A9C3CE}
+#term .s{color:#FF9A5C;font-weight:600}#term .f{color:#5FD3E0;font-weight:600}#term .r{background:#F4D35E;color:#0B2230;font-weight:700}
+#cap{position:absolute;left:80px;width:1760px;top:862px;height:108px;display:flex;align-items:center;font-size:42px;line-height:50px;font-weight:600}
+svg{position:absolute;left:0;top:0}#line{top:970px}
+h1{font-size:150px;margin:0;line-height:1}h2{font-size:76px;margin:0;line-height:1.1}
+.row{position:absolute;left:80px;width:1760px;opacity:0}.row .q{font-size:40px;font-weight:700}.row .rec{display:inline-block;margin-top:10px;background:#0B2230;color:#E6F0F3;border-radius:6px;padding:10px 20px;font:26px/36px "Cascadia Mono";white-space:pre}
+</style>
+<div id="tag"><span></span><span></span></div>
+<div class="scene" id="title"></div><div class="scene" id="problem"></div><div class="scene" id="arch"></div><div class="scene" id="rec"><div id="term"></div></div>
+<div class="scene" id="faults"></div><div class="scene" id="results"></div><div class="scene" id="end"></div>
+<div id="cap"></div><svg id="line" width="1920" height="110"></svg>
+<script src="art.js"></script><script src="cast.js"></script><script src="script.js"></script><script>
+const $ = (q) => document.querySelector(q), clamp = (x) => Math.max(0, Math.min(1, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// ---- the recording: every byte of the cast, at the speed it had
+const screens = (() => {
+  let rows = [[]], cls = '', out = [];
+  for (const [t, , data] of CAST) {
+    for (const m of data.matchAll(/\x1b\[([0-9;]*)([A-Za-z])|(\r\n|\n)|(\r)|(\^@|\0)|([^\x1b\r\n])/g)) {
+      if (m[2] === 'J') rows = [[]]; else if (m[2] === 'm') cls = { '1;36': 'c', '1;32': 'p', 1: 'b', 35: 'i' }[m[1]] || '';
+      else if (m[3]) rows.push([]); else if (m[6]) { if (rows.at(-1).length === 120) rows.push([]); rows.at(-1).push([m[6], cls]); }
+    }
+    const last = rows.slice(-(rows.at(-1).length ? 22 : 23));
+    out.push([t, last.map((r) => { const s = r.map((x) => x[0]).join(''); let h = '', k = null; for (const [ch, c] of r) { if (c !== k) { h += (k ? '</span>' : '') + (c ? `<span class="${c}">` : ''); k = c; } h += esc(ch); } return paint(h + (k ? '</span>' : ''), s); }).join('\n')]);
+  }
+  return out;
+})();
+function paint(h) {
+  return h.replaceAll(SRC, `<span class="s">${SRC}</span>`).replaceAll(FORK, `<span class="f">${FORK}</span>`).replaceAll(RUN, `<span class="r">${RUN}</span>`)
+    .replace(/^"source"$/, '<span class="s">"source"</span>').replace(/^"fork"$/, '<span class="f">"fork"</span>').replace(/(No changes\.)/, '<span class="b" style="color:#fff">$1</span>').replace(/^(.*Error: .*)$/, '<span style="color:#fff;font-weight:700">$1</span>');
+}
+const castAt = (v) => { let shift = 0; for (const [at, hold] of HOLDS) { const start = REC + at + shift; if (v < start) break; if (v < start + hold) return [at, true]; shift += hold; } return [Math.min(v - REC - shift, CAST.at(-1)[0] + .001), false]; };
+const toVideo = (c) => REC + c + HOLDS.filter(([at]) => at < c).reduce((a, [, h]) => a + h, 0);
+const CAPS = [...CAPTIONS.map(([a, s]) => [a, s]), ...CASTCAPS.map(([c, s]) => [toVideo(c), s])].sort((a, b) => a[0] - b[0]);
+// ---- still parts
+$('#title').innerHTML = `<svg width="1920" height="850">${lifeline(-20, 440, 1960, 330, { sw: 46, at: .36 })}</svg><div style="position:absolute;left:110px;top:120px"><h1>Virtax Declarative</h1><div style="font-size:62px;margin-top:26px">Fork a running machine from a Terraform file</div></div>`;
+$('#problem').innerHTML = `<h2 style="position:absolute;left:80px;top:110px">Virtax can fork a running machine.<br>Until you write that down, it is a list of commands.</h2>` + PROBLEM.map(([a, b], i) => `<div class="row" style="top:${350 + i * 160}px"><div style="font-size:48px;font-weight:700">${a}</div><div style="font-size:38px;color:#46606E;margin-top:6px">${b}</div></div>`).join('');
+$('#faults').innerHTML = `<h2 style="position:absolute;left:80px;top:80px">Then we broke things on purpose</h2>` + FAULTS.map(([a, b], i) => `<div class="row" style="top:${196 + i * 163}px"><div class="q">${a}</div><div class="rec">${esc(b)}</div></div>`).join('');
+$('#results').innerHTML = `<h2 style="position:absolute;left:80px;top:100px">Measured on one real server</h2>` + RESULTS.map(([a, b], i) => `<div class="row" style="top:${236 + i * 112}px;display:flex;align-items:baseline"><span style="font-size:72px;font-weight:700;width:470px;color:${i < 3 ? C.src : C.ink}">${a}</span><span style="font-size:40px">${b}</span></div>`).join('');
+$('#end').innerHTML = `<svg width="1920" height="850">${lifeline(-20, 560, 1960, 230, { sw: 30, at: .36 })}</svg><div style="position:absolute;left:110px;top:100px"><h1 style="font-size:120px">Virtax Declarative</h1><div style="font-size:44px;line-height:66px;margin-top:50px">${END.join('<br>')}</div></div>`;
+const scenes = SCENES.map(([id, a], i) => ({ id, a, b: SCENES[i + 1]?.[1] ?? T }));
+const capture = toVideo(27.576), forked = toVideo(28.228), born = toVideo(17.792), gone = toVideo(74.096);
+const X = (v) => 80 + 1760 * v / T;
+window.duration = T; window.CAPS = CAPS;
+window.frame = (v) => {
+  for (const { id, a, b } of scenes) { const first = a === 0, last = b === T; $('#' + id).style.opacity = v < a || v > b ? 0 : Math.min(first ? 1 : ease((v - a) / .4), last ? 1 : ease((b - v) / .3)); }
+  const cap = CAPS.findLast(([a]) => a <= v); $('#cap').textContent = cap ? cap[1] : '';
+  const [tl, tr] = $('#tag').children, s = scenes.find((x) => v >= x.a && v < x.b) || scenes.at(-1); let l = TAGS[s.id] || '', r = '';
+  if (s.id === 'rec') { const [c, held] = castAt(v); $('#term').innerHTML = screens.findLast(([t]) => t <= c)?.[1] ?? ''; r = held ? 'Paused so that you can read' : 'Real time'; }
+  tl.textContent = l; tr.textContent = r;
+  if (s.id === 'arch') $('#arch').innerHTML = `<svg width="1920" height="850"><g transform="translate(80,96)">${architecture((v - s.a) / 2)}</g></svg>`;
+  for (const [id, times] of [['problem', PROBLEM_AT], ['faults', FAULTS_AT], ['results', RESULTS_AT]]) if (s.id === id) document.querySelectorAll(`#${id} .row`).forEach((e, i) => { e.style.opacity = ease((v - s.a - times[i]) / .35); });
+  // the life of the process, along the video
+  const seg = (a, b, y0, y1, col) => { if (v <= a) return ''; const e = X(Math.min(v, b)), x0 = X(a), bend = 46; const d = y0 === y1 ? `M${x0},${y0} H${e}` : e < x0 + bend ? `M${x0},${y0} L${e},${y0 + (y1 - y0) * (e - x0) / bend}` : `M${x0},${y0} C${x0 + 24},${y0} ${x0 + 22},${y1} ${x0 + bend},${y1} H${e}`; return `<path d="${d}" stroke="${col}" stroke-width="10" fill="none"/>`; };
+  $('#line').innerHTML = `<path d="M80,48 H1840" stroke="#B4C9D2" stroke-width="4"/>` + seg(0, Math.min(v, born), 48, 48, C.ink).replace('stroke-width="10"', 'stroke-width="4"') + seg(gone, T, 48, 48, C.ink).replace('stroke-width="10"', 'stroke-width="4"')
+    + seg(capture, gone, 48, 66, C.fork) + seg(capture, gone, 48, 30, C.src) + seg(born, capture, 48, 48, C.src)
+    + (v > capture ? `<circle cx="${X(capture)}" cy="48" r="13" fill="${C.pale}" stroke="${C.ink}" stroke-width="5"/>` : '') + `<circle cx="${X(v)}" cy="48" r="7" fill="${C.ink}"/>`;
+};
+if (location.hash) { let t0; const play = (t) => { t0 ??= t; frame(+location.hash.slice(1) + (t - t0) / 1000); requestAnimationFrame(play); }; requestAnimationFrame(play); }
+</script>

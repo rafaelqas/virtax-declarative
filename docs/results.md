@@ -1,10 +1,8 @@
-# Local verification report
+# History: the first build, 0.1.0
 
-**0.1.1:** see the [remediation report](../remediation/REMEDIATION-REPORT.md). The [live validation report](../validation/LIVE-VALIDATION.md) has what was proved on real Virtax infrastructure on 27 December 2026.
+**This page is out of date on purpose.** For 0.1.1 read the [live validation report](live-validation.md) and the [remediation report](../remediation/REMEDIATION-REPORT.md).
 
-What follows is the original report on the first build, kept as history. An independent audit then found defects that these checks had missed.
-
-## First build, 0.1.0
+What follows is the original report on the first build, kept as history. An audit then found defects that these checks had missed.
 
 26 December 2026 BRT · Windows amd64 · Go 1.27.5 · Virtax contracts v0.1.21 · provider code at 2e724a6.
 

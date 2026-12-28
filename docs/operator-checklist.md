@@ -1,6 +1,6 @@
 # Operator checklist
 
-For whoever provides or operates the cluster for a live check of Virtax Declarative 0.1.1. It was used on 27 December 2026, and what the real cluster taught us is [in the report](../validation/LIVE-VALIDATION.md). [Live check and demo](demo.md) has the commands.
+For whoever provides or operates the cluster for a live check of Virtax Declarative 0.1.1. It was used on 27 December 2026, and what the real cluster taught us is [in the report](live-validation.md). [Live check and demo](demo.md) has the commands.
 
 ## 1. What we ask of the cluster
 

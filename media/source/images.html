@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#DDE9EE;font-family:Bahnschrift}svg{display:block}</style><body><script src="art.js"></script><script>
+const S = (w, h, s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Bahnschrift"><rect width="${w}" height="${h}" fill="${C.ice}"/>${s}</svg>`;
+const g = (x, y, s, k = 1) => `<g transform="translate(${x},${y}) scale(${k})">${s}</g>`;
+const cover = (w, h) => S(w, h, text(72, h * .235, 'Virtax Declarative', 104, { w: 700 }) + text(76, h * .345, 'Fork a running machine from a Terraform file', 45)
+  + lifeline(-20, h * .44, w + 40, h * .36, { sw: 34, at: .36 })
+  + text(76, h * .56, 'one Redis process', 32, { w: 600, fill: C.src }) + text(w * .36, h * .755, 'Point', 36, { w: 700, a: 'middle' })
+  + text(w - 60, h * .475, 'the source runs on', 32, { w: 600, a: 'end', fill: C.src }) + text(w - 60, h * .685, 'the fork resumes it, run_id and all', 32, { w: 600, a: 'end', fill: C.fork })
+  + text(76, h * .93, 'OpenTofu and Terraform provider for Virtax. Tested on a real cluster.', 30, { fill: C.dim }));
+const node = (x, y, w, h, a, o = {}) => box(x, y, w, h, o) + a.map((s, i) => text(x + w / 2, y + h / 2 + 10 + (i - (a.length - 1) / 2) * 36, s, i ? 25 : 29, { a: 'middle', w: i ? 400 : 700, fill: o.fg })).join('');
+const pics = {
+  cover: [1280, 720, cover(1280, 720)], social: [1280, 640, cover(1280, 640)],
+  architecture: [1920, 820, S(1920, 820, g(80, 60, architecture()))],
+  fork: [1600, 700, S(1600, 700, lifeline(0, 120, 1600, 420, { sw: 28, at: .36 })
+    + text(60, 270, 'Source machine', 36, { w: 700, fill: C.src }) + text(60, 400, 'Redis has run_id ab4e…028f', 28) + text(60, 438, 'and holds a value in memory', 28)
+    + text(576, 240, 'virtax_point', 28, { a: 'middle', mono: 1 }) + text(576, 430, 'memory, processes', 28, { a: 'middle' }) + text(576, 466, 'and a frozen disk', 28, { a: 'middle' })
+    + text(1000, 160, 'Source goes on, undisturbed', 36, { w: 700, fill: C.src }) + text(1000, 262, 'SET side source stays here', 28)
+    + text(1000, 412, 'Fork resumes the same process', 36, { w: 700, fill: C.fork }) + lines(1000, 516, ['run_id ab4e…028f, the value is there', 'own machine ID, disk and address', 'SET side fork stays here'], 28, 38)
+    + text(60, 660, 'Values from the recording on a real cluster, 27 December 2026.', 26, { fill: C.dim }))],
+  'uncertain-create': [1600, 830, S(1600, 830, text(60, 74, 'A create whose answer is lost is never sent again', 40, { w: 700 })
+    + node(60, 130, 400, 120, ['Create sent', 'with three labels']) + arrow(460, 190, 620, 190) + text(540, 172, 'answer', 25, { a: 'middle', fill: C.dim }) + node(620, 130, 400, 120, ['Object in state', 'done'], { fill: C.fork, fg: '#fff' })
+    + arrow(260, 250, 260, 340) + text(280, 305, 'answer lost', 25, { fill: C.dim }) + node(60, 340, 400, 140, ['Look for the labels', 'up to 30 seconds'])
+    + arrow(460, 410, 620, 410) + text(540, 392, 'found', 25, { a: 'middle', fill: C.dim }) + node(620, 340, 400, 140, ['Same object in state', 'no second one made'], { fill: C.fork, fg: '#fff' })
+    + arrow(260, 480, 260, 580) + text(280, 540, 'not found, or the API is gone', 25, { fill: C.dim }) + node(60, 580, 400, 150, ['Outcome unknown', 'reported, nothing in state', 'no retry'], { fill: C.src, fg: '#fff' })
+    + arrow(460, 655, 620, 655) + text(540, 637, 'next apply', 25, { a: 'middle', fill: C.dim }) + node(620, 580, 400, 150, ['The key is taken', 'names the existing ID', 'creates nothing'])
+    + arrow(1020, 655, 1180, 655) + text(1100, 637, 'import', 25, { a: 'middle', fill: C.dim }) + node(1180, 580, 360, 150, ['Object in state', 'still the only one'], { fill: C.fork, fg: '#fff' })
+    + text(60, 792, 'Every path here was provoked on a real Virtax 0.1.21 cluster, with OpenTofu and with Terraform.', 26, { fill: C.dim }))],
+};
+const [w, h, s] = pics[location.hash.slice(1)]; document.body.innerHTML = s; window.size = [w, h];
+</script>

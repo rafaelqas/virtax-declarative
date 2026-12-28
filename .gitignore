@@ -17,3 +17,5 @@ archive/**
 !archive/*/README.md
 !archive/*/SHA256SUMS
 handoff/
+media/source/cast.js
+submission/
