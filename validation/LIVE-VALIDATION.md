@@ -61,7 +61,7 @@ Regressão local depois das correções: testes de unidade, aceitação com Open
 |---|---|
 | Servidor | `virtax-rc1`, de 23:34:43 a 00:17:56 UTC: 43 min das 4 h autorizadas |
 | Exclusão automática | Definida na própria criação, para 03:34:43 UTC |
-| Consumo | US$ 0,06 pelo uso por máquina. O lançamento final no extrato ainda estava pendente às 00:25 UTC |
+| Consumo | US$ 0,06, final. Lido às 00:47 UTC, com os 43 min já contabilizados |
 | Recarga automática | Desligada antes e depois. Nenhuma compra, nenhuma fatura |
 | Recursos restantes | Nenhuma máquina, disco ou snapshot, em todas as regiões |
 | Chaves do cluster | Revogadas antes da exclusão |
