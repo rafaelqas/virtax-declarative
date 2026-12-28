@@ -105,7 +105,7 @@ Virtax serves its control API in cleartext unless `[cluster.api]` gives it a nam
 
 Keep credentials out of HCL, names, labels, image references and command arguments. State and saved plans contain ordinary inputs and resource metadata. Protect them and leave trace logging disabled.
 
-Read the [resource and recovery guide](docs/resources.md) before applying. Use a dedicated authorized cluster, the matching `vx` CLI and the [live procedure](docs/demo.md) to verify Redis memory continuity, convergence, drift, import, growth and cleanup. Live mode consumes resources and destroys its test stack on success. The [operator checklist](docs/operator-checklist.md) lists what the cluster needs.
+Read the [resource and recovery guide](docs/resources.md) before applying. Use a dedicated authorized cluster, the matching `vx` CLI and the [live procedure](docs/demo.md) to verify Redis memory continuity, convergence, drift, import, growth and cleanup. Live mode consumes resources and destroys its test stack on success. The [operator checklist](docs/operator-checklist.md) lists what the cluster needs. The [live validation report](validation/LIVE-VALIDATION.md) has the results on a real cluster.
 
 There are no data sources. Refer to objects outside the stack by ID.
 

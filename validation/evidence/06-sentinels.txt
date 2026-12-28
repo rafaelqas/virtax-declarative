@@ -1,0 +1,26 @@
+2026-12-27T23:41:26Z network net_2b4807015b500853b3cd
+│ Waiting for the disk dsk_e5f06d3e87ca5ee359c0…
+The disk dsk_e5f06d3e87ca5ee359c0 is ready.
+2026-12-27T23:41:29Z disk dsk_e5f06d3e87ca5ee359c0 ready
+│ Waiting for the machine mch_0100127b539b6732f7a6 to be running…
+          ID: mch_0100127b539b6732f7a6
+        Name: theirs
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 512 MiB of at most 512 MiB
+     Devices: boot  block  dsk_e5f06d3e87ca5ee359c0
+     Command: sleep 1000000
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+2026-12-27T23:41:31Z machine mch_0100127b539b6732f7a6 running
+7b0e37680975d7b87386af0631eb2df10357fc994285749fb93cca6fcf97476b  /marker
+7b0e37680975d7b87386af0631eb2df10357fc994285749fb93cca6fcf97476b  /marker
+2026-12-27T23:41:32Z PASS 64 MiB written, read back from the disk with the same hash
+The point pnt_5f865842e68bf1053f8b is ready.
+2026-12-27T23:41:32Z point pnt_5f865842e68bf1053f8b ready
+│ Waiting for the point pnt_5f865842e68bf1053f8b…
+0.09user 0.09system 0:06.60elapsed 2%CPU (0avgtext+0avgdata 11224maxresident)k
+80inputs+80outputs (1major+17765minor)pagefaults 0swaps

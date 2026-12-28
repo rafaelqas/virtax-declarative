@@ -1,0 +1,296 @@
+Working directory: /home/boxd/v/repo/evidence/live-20261228t001502z-c78643d6
+{"at": "2026-12-28T00:15:02+00:00", "step": "prepare", "what": "provider binary", "sha256": "827d77dd2e17320a606391e29436f048aaf1d2e136b2146afb58f171963cadb7", "prebuilt": true}
+{"at": "2026-12-28T00:15:02+00:00", "step": "prepare", "what": "command", "command": "tofu version", "code": 0, "output": "001.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "prepare", "what": "cli", "version": "OpenTofu v1.13.13"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "prepare", "what": "command", "command": "tofu init", "code": 0, "output": "002.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "prepare", "what": "command", "command": "tofu validate", "code": 0, "output": "003.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "prepare", "what": "command", "command": "tofu providers schema -json", "code": 0, "output": "004.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "look around", "what": "command", "command": "vx version --json", "code": 0, "output": "005.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "look around", "what": "vx", "release": "0.1.21", "commit": "defc4b89c7bf02fb8206424f1e828d8444fabe9f"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "006.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "007.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "008.txt"}
+{"at": "2026-12-28T00:15:02+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "009.txt"}
+{"at": "2026-12-28T00:15:07+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "010.txt"}
+{"at": "2026-12-28T00:15:07+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "011.txt"}
+{"at": "2026-12-28T00:15:07+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "012.txt"}
+{"at": "2026-12-28T00:15:07+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "013.txt"}
+{"at": "2026-12-28T00:15:07+00:00", "step": "look around", "what": "baseline", "objects": 5, "sha256": "f0ed95c29cfe29528b6046696a25a66111b601d4df5374db24726844215e99a4"}
+{"at": "2026-12-28T00:15:07+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "014.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "015.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "016.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "017.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "tofu plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "018.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "tofu show -json private/check.tfplan", "code": 0, "output": "019.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "planned", "changes": {"virtax_disk.base": ["create"], "virtax_disk.clone": ["create"], "virtax_disk.scratch": ["create"], "virtax_machine.fork": ["create"], "virtax_machine.source": ["create"], "virtax_network.private": ["create"], "virtax_point.warm": ["create"]}}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "020.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "021.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "022.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "023.txt"}
+{"at": "2026-12-28T00:15:08+00:00", "step": "look around", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "tofu apply -auto-approve", "code": 0, "output": "024.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx --json network list", "code": 0, "output": "025.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx --json disk list", "code": 0, "output": "026.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx --json machine list", "code": 0, "output": "027.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx --json point list", "code": 0, "output": "028.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "tofu output -raw source_id", "code": 0, "output": "029.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "tofu output -raw fork_id", "code": 0, "output": "030.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "tofu output -raw point_id", "code": 0, "output": "031.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "tofu state pull", "code": 0, "output": "032.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "033.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "034.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- ip -4 -o addr show eth0", "code": 0, "output": "035.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "PASS: the guest of the source has the address in state", "address": "10.64.0.2"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_73238a0d7c228647fe88 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "036.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_73238a0d7c228647fe88 --timeout 10s -- ip -4 -o addr show eth0", "code": 0, "output": "037.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "PASS: the guest of the fork has the address in state", "address": "10.64.0.3"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- redis-cli --raw SET who source", "code": 0, "output": "038.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_73238a0d7c228647fe88 --timeout 10s -- redis-cli --raw -h 10.64.0.2 GET who", "code": 0, "output": "039.txt"}
+{"at": "2026-12-28T00:15:18+00:00", "step": "addresses", "what": "fork asks the source over the private network", "code": 0, "answer": "source"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "040.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "041.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "042.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "043.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "044.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "045.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "046.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "047.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "048.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu show -json private/check.tfplan", "code": 0, "output": "049.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "planned", "changes": {"virtax_machine.source": ["update"]}}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "050.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "051.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "052.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "053.txt"}
+{"at": "2026-12-28T00:15:19+00:00", "step": "growth of a running machine", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu apply private/check.tfplan", "code": 0, "output": "054.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "055.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "056.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "057.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "058.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- nproc", "code": 0, "output": "059.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- cat /proc/meminfo", "code": 0, "output": "060.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- nproc", "code": 0, "output": "061.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- cat /proc/meminfo", "code": 0, "output": "062.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "the guest sees", "cpus": "2", "memory_mib": 1475, "seconds_after_apply": 0.7}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "063.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "064.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "065.txt"}
+{"at": "2026-12-28T00:15:20+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "066.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "067.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "068.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu show -json private/check.tfplan", "code": 0, "output": "069.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "planned", "changes": {}}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "070.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "071.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "072.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "073.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "PASS: 2 processors and 1.5 GiB, new name and label, same ID and same process"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu state pull", "code": 0, "output": "074.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "075.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "076.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "077.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "078.txt"}
+{"at": "2026-12-28T00:15:21+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu plan", "code": 1, "output": "079.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "080.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "081.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "082.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "083.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "growth of a running machine", "what": "command", "command": "tofu state pull", "code": 0, "output": "084.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "growth of a running machine", "what": "memory between two steps: refused, state and server unchanged"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "growth of a running machine", "what": "PASS: a value between two steps is refused at plan"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_d34bbba71470f8dbd334 --timeout 10s -- redis-cli --raw SET generation second", "code": 0, "output": "085.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "086.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "087.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "088.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "089.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "tofu plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "090.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "tofu show -json private/check.tfplan", "code": 0, "output": "091.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "planned", "changes": {"virtax_disk.clone": ["delete", "create"], "virtax_machine.fork": ["delete", "create"], "virtax_point.warm": ["delete", "create"]}}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "092.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "093.txt"}
+{"at": "2026-12-28T00:15:22+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "094.txt"}
+{"at": "2026-12-28T00:15:23+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "095.txt"}
+{"at": "2026-12-28T00:15:23+00:00", "step": "new revision", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "tofu apply private/check.tfplan", "code": 0, "output": "096.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "tofu output -raw fork_id", "code": 0, "output": "097.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "tofu output -raw source_id", "code": 0, "output": "098.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_3f9836630009a3ba4a10 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "099.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_3f9836630009a3ba4a10 --timeout 10s -- redis-cli --raw GET generation", "code": 0, "output": "100.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "101.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "102.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "103.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "104.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_3f9836630009a3ba4a10 --timeout 10s -- nproc", "code": 0, "output": "105.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "106.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "107.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "108.txt"}
+{"at": "2026-12-28T00:15:25+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "109.txt"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "command", "command": "tofu plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "110.txt"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "command", "command": "tofu show -json private/check.tfplan", "code": 0, "output": "111.txt"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "planned", "changes": {}}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "112.txt"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "113.txt"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "114.txt"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "115.txt"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:26+00:00", "step": "new revision", "what": "PASS: a new Point, copy and fork with the present memory, the first generation gone, the source untouched"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "command", "command": "tofu destroy -auto-approve", "code": 0, "output": "116.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "command", "command": "tofu state pull", "code": 0, "output": "117.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "command", "command": "vx --json network list", "code": 0, "output": "118.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "command", "command": "vx --json disk list", "code": 0, "output": "119.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "command", "command": "vx --json machine list", "code": 0, "output": "120.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "command", "command": "vx --json point list", "code": 0, "output": "121.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "proved: The server holds exactly the objects it held before", "claim": "cleanup", "objects": 5, "sha256": "f0ed95c29cfe29528b6046696a25a66111b601d4df5374db24726844215e99a4"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "proved: The external objects are unchanged in every recorded field", "claim": "external-preserved", "kinds": ["disk", "machine", "network", "point"]}
+{"at": "2026-12-28T00:15:28+00:00", "step": "cleanup", "what": "proved: The API key is in no file this run wrote", "claim": "no-credential-written"}
+LIVE FEATURES PASSED tofu
+Working directory: /home/boxd/v/repo/evidence/live-20261228t001528z-04671fbb
+{"at": "2026-12-28T00:15:28+00:00", "step": "prepare", "what": "provider binary", "sha256": "827d77dd2e17320a606391e29436f048aaf1d2e136b2146afb58f171963cadb7", "prebuilt": true}
+{"at": "2026-12-28T00:15:28+00:00", "step": "prepare", "what": "command", "command": "terraform version", "code": 0, "output": "001.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "prepare", "what": "cli", "version": "Terraform v1.14.6"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "prepare", "what": "command", "command": "terraform init", "code": 0, "output": "002.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "prepare", "what": "command", "command": "terraform validate", "code": 0, "output": "003.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "prepare", "what": "command", "command": "terraform providers schema -json", "code": 0, "output": "004.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "look around", "what": "command", "command": "vx version --json", "code": 0, "output": "005.txt"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "look around", "what": "vx", "release": "0.1.21", "commit": "defc4b89c7bf02fb8206424f1e828d8444fabe9f"}
+{"at": "2026-12-28T00:15:28+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "006.txt"}
+{"at": "2026-12-28T00:15:29+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "007.txt"}
+{"at": "2026-12-28T00:15:29+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "008.txt"}
+{"at": "2026-12-28T00:15:29+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "009.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "010.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "011.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "012.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "013.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "baseline", "objects": 5, "sha256": "f0ed95c29cfe29528b6046696a25a66111b601d4df5374db24726844215e99a4"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "014.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "015.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "016.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "017.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "018.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "019.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "planned", "changes": {"virtax_disk.base": ["create"], "virtax_disk.clone": ["create"], "virtax_disk.scratch": ["create"], "virtax_machine.fork": ["create"], "virtax_machine.source": ["create"], "virtax_network.private": ["create"], "virtax_point.warm": ["create"]}}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json network list", "code": 0, "output": "020.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json disk list", "code": 0, "output": "021.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json machine list", "code": 0, "output": "022.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "command", "command": "vx --json point list", "code": 0, "output": "023.txt"}
+{"at": "2026-12-28T00:15:34+00:00", "step": "look around", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "terraform apply -auto-approve", "code": 0, "output": "024.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "vx --json network list", "code": 0, "output": "025.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "vx --json disk list", "code": 0, "output": "026.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "vx --json machine list", "code": 0, "output": "027.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "vx --json point list", "code": 0, "output": "028.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "terraform output -raw source_id", "code": 0, "output": "029.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "terraform output -raw fork_id", "code": 0, "output": "030.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "terraform output -raw point_id", "code": 0, "output": "031.txt"}
+{"at": "2026-12-28T00:15:44+00:00", "step": "addresses", "what": "command", "command": "terraform state pull", "code": 0, "output": "032.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "033.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "034.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- ip -4 -o addr show eth0", "code": 0, "output": "035.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "PASS: the guest of the source has the address in state", "address": "10.64.0.2"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_41f9fd7d33a7a2dd3208 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "036.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_41f9fd7d33a7a2dd3208 --timeout 10s -- ip -4 -o addr show eth0", "code": 0, "output": "037.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "PASS: the guest of the fork has the address in state", "address": "10.64.0.3"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- redis-cli --raw SET who source", "code": 0, "output": "038.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "command", "command": "vx machine exec mch_41f9fd7d33a7a2dd3208 --timeout 10s -- redis-cli --raw -h 10.64.0.2 GET who", "code": 0, "output": "039.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "addresses", "what": "fork asks the source over the private network", "code": 0, "answer": "source"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "040.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "041.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "042.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "043.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "044.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "045.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "046.txt"}
+{"at": "2026-12-28T00:15:45+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "047.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "048.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "049.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "planned", "changes": {"virtax_machine.source": ["update"]}}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "050.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "051.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "052.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "053.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform apply private/check.tfplan", "code": 0, "output": "054.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "055.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "056.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "057.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "058.txt"}
+{"at": "2026-12-28T00:15:46+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- nproc", "code": 0, "output": "059.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- cat /proc/meminfo", "code": 0, "output": "060.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- nproc", "code": 0, "output": "061.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- cat /proc/meminfo", "code": 0, "output": "062.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "the guest sees", "cpus": "2", "memory_mib": 1475, "seconds_after_apply": 0.9}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "063.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "064.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "065.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "066.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "067.txt"}
+{"at": "2026-12-28T00:15:47+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "068.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "069.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "planned", "changes": {}}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "070.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "071.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "072.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "073.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "PASS: 2 processors and 1.5 GiB, new name and label, same ID and same process"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform state pull", "code": 0, "output": "074.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "075.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "076.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "077.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "078.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform plan", "code": 1, "output": "079.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json network list", "code": 0, "output": "080.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json disk list", "code": 0, "output": "081.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json machine list", "code": 0, "output": "082.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "vx --json point list", "code": 0, "output": "083.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "command", "command": "terraform state pull", "code": 0, "output": "084.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "memory between two steps: refused, state and server unchanged"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "growth of a running machine", "what": "PASS: a value between two steps is refused at plan"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_87e6242b52a8391f5ab1 --timeout 10s -- redis-cli --raw SET generation second", "code": 0, "output": "085.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "086.txt"}
+{"at": "2026-12-28T00:15:48+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "087.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "088.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "089.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 2, "output": "090.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "091.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "planned", "changes": {"virtax_disk.clone": ["delete", "create"], "virtax_machine.fork": ["delete", "create"], "virtax_point.warm": ["delete", "create"]}}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "092.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "093.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "094.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "095.txt"}
+{"at": "2026-12-28T00:15:49+00:00", "step": "new revision", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "terraform apply private/check.tfplan", "code": 0, "output": "096.txt"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "terraform output -raw fork_id", "code": 0, "output": "097.txt"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "terraform output -raw source_id", "code": 0, "output": "098.txt"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_12b5ce34fccb3ea37861 --timeout 10s -- redis-cli --raw INFO server", "code": 0, "output": "099.txt"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_12b5ce34fccb3ea37861 --timeout 10s -- redis-cli --raw GET generation", "code": 0, "output": "100.txt"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "101.txt"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "102.txt"}
+{"at": "2026-12-28T00:15:51+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "103.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "104.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx machine exec mch_12b5ce34fccb3ea37861 --timeout 10s -- nproc", "code": 0, "output": "105.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "106.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "107.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "108.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "109.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "terraform plan -detailed-exitcode -out=private/check.tfplan", "code": 0, "output": "110.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "terraform show -json private/check.tfplan", "code": 0, "output": "111.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "planned", "changes": {}}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json network list", "code": 0, "output": "112.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json disk list", "code": 0, "output": "113.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json machine list", "code": 0, "output": "114.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "command", "command": "vx --json point list", "code": 0, "output": "115.txt"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "proved: Planning changed nothing on the server", "claim": "planning-changes-nothing"}
+{"at": "2026-12-28T00:15:52+00:00", "step": "new revision", "what": "PASS: a new Point, copy and fork with the present memory, the first generation gone, the source untouched"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "command", "command": "terraform destroy -auto-approve", "code": 0, "output": "116.txt"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "command", "command": "terraform state pull", "code": 0, "output": "117.txt"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "command", "command": "vx --json network list", "code": 0, "output": "118.txt"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "command", "command": "vx --json disk list", "code": 0, "output": "119.txt"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "command", "command": "vx --json machine list", "code": 0, "output": "120.txt"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "command", "command": "vx --json point list", "code": 0, "output": "121.txt"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "proved: The server holds exactly the objects it held before", "claim": "cleanup", "objects": 5, "sha256": "f0ed95c29cfe29528b6046696a25a66111b601d4df5374db24726844215e99a4"}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "proved: The external objects are unchanged in every recorded field", "claim": "external-preserved", "kinds": ["disk", "machine", "network", "point"]}
+{"at": "2026-12-28T00:15:54+00:00", "step": "cleanup", "what": "proved: The API key is in no file this run wrote", "claim": "no-credential-written"}
+LIVE FEATURES PASSED terraform

@@ -1,0 +1,33 @@
+{"at": "2026-12-28T00:17:01+00:00", "step": "compare", "what": "leftovers", "objects": []}
+the external objects against the inventory taken before the first run: exit 0
+2026-12-28T00:17:03Z PASS the marker still has its hash
+The machine mch_0100127b539b6732f7a6 is stopped.
+Removed the machine mch_0100127b539b6732f7a6.
+Its disks stay: dsk_e5f06d3e87ca5ee359c0.
+2026-12-28T00:17:13Z machine removed
+Removed the point pnt_5f865842e68bf1053f8b.
+2026-12-28T00:17:13Z point removed
+Removed the disk dsk_e5f06d3e87ca5ee359c0.
+2026-12-28T00:17:13Z disk removed
+Removed the network net_2b4807015b500853b3cd.
+2026-12-28T00:17:13Z network removed
+network: {"networks":[]}
+disk: {"disks":[]}
+machine: {"machines":[]}
+point: {"points":[]}
+VOLUME  SIZE    USED  HANDED  FREE    WORKERS
+local   64 GiB  0 B   64 GiB  64 GiB  worker-0 0 B of 64 GiB
+--- services
+virtax-control active restarts=0
+virtax-console active restarts=0
+virtax-storage active restarts=0
+virtax-worker active restarts=0
+virtax-ingress active restarts=0
+--- nodes
+-- No entries --
+Revoke one of the operator's API keys
+
+Usage: virtax-control revoke [OPTIONS] <KEY>
+
+ID	NAME	MADE	USED
+error: the call does not prove who is calling

@@ -26,7 +26,7 @@ Virtax does not report how a disk was made, so an imported disk has no known ori
 
 Set `disk_id` to an independent writable boot disk. Ordinary machines boot an OCI image's configured command. Use a long-running image. Optional `network_id` creates one interface named `eth0` with external egress explicitly disabled. The provider reads `address` and `phase`. It waits for running on create. Application readiness and subsequent power changes are separate from the resource lifecycle.
 
-For OCI starts, `cpus` defaults to 1 and `memory_bytes` to 1073741824. Optional `max_cpus` and `max_memory_bytes` set growth limits at creation. Without a limit Virtax uses the initial size. Change CPU or memory in place on running machines within their limits. Explicitly changing a maximum, boot disk, network or Point replaces the machine.
+For OCI starts, `cpus` defaults to 1 and `memory_bytes` to 1073741824. Optional `max_cpus` and `max_memory_bytes` set growth limits at creation. Without a limit Virtax uses the initial size. Change CPU or memory in place on running machines within their limits. The guest brings an added processor up by itself, 0.7 to 0.9 seconds after the apply when we measured it. Explicitly changing a maximum, boot disk, network or Point replaces the machine.
 
 Memory moves in steps of 128 MiB (134217728 bytes). `max_memory_bytes` counts them from `memory_bytes` at creation, a resize from the current memory. A value between two steps is refused at plan with the nearest two that work. If a value is only known during apply, it is checked before the create is sent.
 
@@ -72,7 +72,7 @@ An explicit `destroy` still removes an imported object, and so does deleting its
 |---|---|---|
 | created, completion unconfirmed | The object exists. State has it, tainted. | Apply replaces it and destroy removes it. If it turns out healthy, `tofu untaint ADDRESS` keeps it. |
 | outcome unknown for creation_id … | The answer was lost and the object did not show up within 30 seconds. State has nothing. | Search Virtax for the `stack_id` and `resource_key` labels. Import a match. Apply again only when there is none. |
-| resource_key already present | An object of this stack has the key. No create was sent. | The message has its ID. Inspect it, then import it or remove it with `vx`. |
+| resource_key already present | An object of this stack has the key. No create was sent. | The message has its ID. Inspect it, then import it or remove it with `vx`. For an imported disk leave its source out of the configuration, as under Import. |
 
 An interrupt (Ctrl-C) during a create counts as the first or second row. Wait for the CLI to finish. Killing it before it writes the state can leave an object that only the labels identify, which the third row then reports.
 

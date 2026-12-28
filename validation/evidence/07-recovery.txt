@@ -1,0 +1,130 @@
+tofu fork: verify exit 1, stopped for this test: fork, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0; 22 s
+
+tofu failed-create: verify exit 1, stopped for this test: failed-create, 9 leftovers
+tracked 8
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 8 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0; 36 s
+
+tofu missing: verify exit 1, stopped for this test: missing, 8 leftovers
+imported 1
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0; 23 s
+
+tofu import-first: verify exit 1, stopped for this test: import-first, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0; 42 s
+
+tofu import-middle: verify exit 1, stopped for this test: import-middle, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0; 44 s
+
+tofu growth: verify exit 1, stopped for this test: growth, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Disk shrink rejected
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0; 48 s
+
+tofu by-hand: verify exit 1, stopped for this test: by-hand, 8 leftovers
+removed machine
+removed machine
+removed point
+removed disk
+removed disk
+removed disk
+removed network
+│ Stopping machine mch_80cd5fcd8d41bc390107
+│ Stopping machine mch_e51d97c8b8ab0a33378c
+compare exit 0; 25 s
+
+RECOVERY PASSED tofu
+terraform fork: verify exit 1, stopped for this test: fork, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0; 21 s
+
+terraform failed-create: verify exit 1, stopped for this test: failed-create, 9 leftovers
+tracked 8
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 8 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0; 36 s
+
+terraform missing: verify exit 1, stopped for this test: missing, 8 leftovers
+imported 1
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0; 23 s
+
+terraform import-first: verify exit 1, stopped for this test: import-first, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Refusing to replace an imported machine
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0; 42 s
+
+terraform import-middle: verify exit 1, stopped for this test: import-middle, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 0
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 1 Error: Cannot delete Virtax disk
+destroy 2 exit 0
+tracked 0
+compare exit 0; 43 s
+
+terraform growth: verify exit 1, stopped for this test: growth, 8 leftovers
+tracked 7
+destroy with the configuration in place: plan exit 1 Error: Disk shrink rejected
+Plan: 0 to add, 0 to change, 7 to destroy.
+destroy 1 exit 0
+tracked 0
+compare exit 0; 48 s
+
+terraform by-hand: verify exit 1, stopped for this test: by-hand, 8 leftovers
+removed machine
+removed machine
+removed point
+removed disk
+removed disk
+removed disk
+removed network
+│ Stopping machine mch_4c8a028071fef61fc28f
+│ Stopping machine mch_9e200b657ed745fcb375
+compare exit 0; 25 s
+
+RECOVERY PASSED terraform

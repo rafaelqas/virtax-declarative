@@ -1,0 +1,121 @@
+
+# Virtax Declarative 0.1.1 on a real Virtax 0.1.21 cluster
+$ vx version; vx node list
+vx 0.1.21, built from defc4b89c7bf02fb8206424f1e828d8444fabe9f.
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8c7846ee18fee6db  5-10
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+
+$ grep -E '^resource|copy_from|point_id' main.tf
+resource "virtax_network" "private" {
+resource "virtax_disk" "base" {
+resource "virtax_machine" "source" {
+resource "virtax_point" "warm" {
+resource "virtax_disk" "clone" {
+  copy_from    = virtax_point.warm.disks["boot"]
+resource "virtax_machine" "fork" {
+  point_id     = virtax_point.warm.id
+resource "virtax_disk" "scratch" {
+output "point_id" {
+
+
+# Start a Redis machine and write a value into its memory
+$ tofu apply -auto-approve -target=virtax_machine.source 2>&1 | grep -E 'Creation complete|Apply complete'
+virtax_network.private: Creation complete after 0s [id=net_32378bbef5ff540211de]
+virtax_disk.base: Creation complete after 6s [id=dsk_99988959ab176a5dd8a0]
+virtax_machine.source: Creation complete after 2s [id=mch_200b2828d9e8fc30ac41]
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+$ vx machine exec mch_200b2828d9e8fc30ac41 -- redis-cli SET continuity written-after-boot
+OK
+
+$ vx machine exec mch_200b2828d9e8fc30ac41 -- redis-cli INFO server | grep run_id
+run_id:ab4e71233b3f9fc340c15ef03f89e74183bf028f
+
+
+# Freeze the running machine in a Point, clone its disk, resume a fork
+$ tofu apply -auto-approve 2>&1 | grep -E 'Creation complete|Apply complete'
+virtax_point.warm: Creation complete after 0s [id=pnt_d2edda5c22382254c34e]
+virtax_disk.clone: Creation complete after 0s [id=dsk_6e895b5d48b977687e07]
+virtax_machine.fork: Creation complete after 1s [id=mch_bbf17cbb5af6f820d386]
+virtax_disk.scratch: Creation complete after 1s [id=dsk_717fda490b56d90e985c]
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+
+
+# Another machine, the same process: equal run_id, and the value is there
+$ vx machine exec mch_bbf17cbb5af6f820d386 -- redis-cli INFO server | grep run_id
+run_id:ab4e71233b3f9fc340c15ef03f89e74183bf028f
+
+$ vx machine exec mch_bbf17cbb5af6f820d386 -- redis-cli GET continuity
+"written-after-boot"
+
+
+# From here on they are apart
+$ vx machine exec mch_200b2828d9e8fc30ac41 -- redis-cli SET side source; vx machine exec mch_bbf17cbb5af6f820d386 -- redis-cli SET side fork
+^@OK
+OK
+
+$ vx machine exec mch_200b2828d9e8fc30ac41 -- redis-cli GET side; vx machine exec mch_bbf17cbb5af6f820d386 -- redis-cli GET side
+"source"
+"fork"
+
+
+# Nothing left to do
+$ tofu plan 2>&1 | grep -E 'No changes|Plan:'
+No changes. Your infrastructure matches the configuration.
+
+
+# Somebody renames the network outside. The plan sees it, apply repairs it
+$ vx network update net_32378bbef5ff540211de --name external-change >/dev/null; tofu plan 2>&1 | grep -E '~ name|Plan:'
+      ~ name         = "external-change" -> "fork-net"
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+$ tofu apply -auto-approve 2>&1 | grep 'Apply complete'; vx --json network get net_32378bbef5ff540211de | grep '"name"'
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+  "name": "fork-net",
+
+
+# Import never replaces a running machine: the configuration names a Point that Virtax does not report
+$ tofu state rm virtax_machine.fork >/dev/null; tofu import virtax_machine.fork mch_bbf17cbb5af6f820d386 2>&1 | grep successful; tofu plan 2>&1 | grep -A4 'Error:'
+Import successful!
+Error: Refusing to replace an imported machine
+
+  with virtax_machine.fork,
+  on main.tf line 71, in resource "virtax_machine" "fork":
+  71: resource "virtax_machine" "fork" {
+
+$ diff main.tf.bak main.tf; tofu plan 2>&1 | grep -E 'No changes|Plan:'
+74d73
+<   point_id     = virtax_point.warm.id
+No changes. Your infrastructure matches the configuration.
+
+
+# A disk grows, and never shrinks
+$ tofu apply -auto-approve -var extra_bytes=2147483648 2>&1 | grep -E '~ size|Apply complete'
+      ~ size_bytes   = 1073741824 -> 2147483648
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+
+$ tofu apply -auto-approve -var extra_bytes=1073741824 2>&1 | grep 'Error:'
+Error: Disk shrink rejected
+
+
+# Remove it all, and ask the server, not the state
+$ tofu destroy -auto-approve -var extra_bytes=2147483648 2>&1 | grep -E 'Destroy complete|Error:'
+Destroy complete! Resources: 7 destroyed.
+
+$ vx machine list; vx point list; vx network list; vx disk list
+ID                        NAME    KIND  PHASE    CPUS  MEMORY   WORKER
+mch_0100127b539b6732f7a6  theirs  oci   running  1     512 MiB  worker-0
+ID                        NAME    MACHINE                   KIND  READY
+pnt_5f865842e68bf1053f8b  theirs  mch_0100127b539b6732f7a6  oci   yes
+ID                        NAME    CONNECTED  LEARNED
+net_2b4807015b500853b3cd  theirs
+ID                        NAME    SIZE    STATE   IMAGE
+dsk_e5f06d3e87ca5ee359c0  theirs  10 GiB  ready   docker.io/library/busybox:1.37
+dsk_4d6a3a9718a935028edf          10 GiB  frozen  docker.io/library/busybox:1.37
+
+
+# The server holds exactly the objects it held before (5 of somebody else's)
+
+Script done on 2026-12-28 00:06:55+00:00 [COMMAND_EXIT_CODE="0"]

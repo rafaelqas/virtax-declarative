@@ -1,6 +1,6 @@
 # Local verification report
 
-**0.1.1:** see the [remediation report](../remediation/REMEDIATION-REPORT.md). Nothing has run on real Virtax infrastructure.
+**0.1.1:** see the [remediation report](../remediation/REMEDIATION-REPORT.md). The [live validation report](../validation/LIVE-VALIDATION.md) has what was proved on real Virtax infrastructure on 27 December 2026.
 
 What follows is the original report on the first build, kept as history. An independent audit then found defects that these checks had missed.
 

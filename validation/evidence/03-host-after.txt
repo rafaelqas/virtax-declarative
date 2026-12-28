@@ -1,0 +1,42 @@
+# 2026-12-27T23:37:50Z stage=after
+os      Ubuntu 24.04.5 LTS x86_64
+kernel  6.18.0-boxd6
+cpu     16 x  AMD EPYC
+memory  31.4 GiB total, 30.5 GiB available
+/usr/bin/ldd: line 43: printf: write error: Broken pipe
+glibc   ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+PASS  kernel is 6.17 or later
+PASS  systemd is running
+PASS  sudo without a password
+PASS  /dev/kvm is a device
+PASS  KVM opens and answers API version 12
+PASS  KVM makes a VM and a vCPU
+PASS  the kernel loads modules
+PASS  modules are not disabled
+disk    97.87 GiB size, 84.86 free, 64.00 still to be written by a full pool, 20.00 kept: 0.86 to spare
+PASS  room for a full 64 GiB pool and the reserve
+        Filesystem     Type  Size  Used Avail Use% Mounted on
+        /dev/vda       ext4   98G  8.0G   85G   9% /
+route   1.1.1.1 via 10.41.0.1 dev eth0 src 10.41.253.75 uid 1000 
+addr    lo               UNKNOWN        127.0.0.1/8 
+addr    eth0             UP             10.41.253.75/16 
+addr    docker0          DOWN           172.17.0.1/16 
+PASS  HTTPS to the release bucket
+PASS  HTTPS to Docker Hub
+PASS  headers are where DKMS looks
+PASS  headers are for this very kernel
+source  linux-headers-6.18.0-boxd6: Installed: 1 Candidate: 1 Version table: *** 1 500 500 https://storage.googleapis.com/boxd-releases/apt/guest-kernel noble/main amd64 Packages 100 /var/lib/dpkg/status 
+dkms    dkms-3.0.11
+kernel compiler  gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2
+host compiler    gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+config  CONFIG_MODULES=y
+config  CONFIG_KVM=y
+config  CONFIG_MAPPING_DIRTY_HELPERS=y
+config  CONFIG_VHOST_NET=y
+config  CONFIG_VHOST_VSOCK=
+config  CONFIG_DUMMY=y
+config  CONFIG_GENEVE=y
+config  CONFIG_TUN=y
+config  CONFIG_NF_TABLES=y
+config  CONFIG_MODVERSIONS=y
+config  CONFIG_MODULE_SIG_FORCE=

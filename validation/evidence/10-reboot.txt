@@ -1,0 +1,35 @@
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+   theirs running wanted running
+   redis-source running wanted running
+   redis-fork running wanted running
+--- 2026-12-28T00:16:22Z boxd machine reboot
+rebooting virtax-rc1
+real	0m1.685s
+user	0m0.000s
+sys	0m0.030s
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8c7846ee18fee6db  5-10
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+up since 2026-12-28 00:16:23, kernel 6.18.0-boxd6
+host module loaded: 1
+virtax-control active
+virtax-storage active
+virtax-worker active
+virtax-ingress active
+   theirs running wanted running
+   redis-source running wanted running
+   redis-fork running wanted running
+plan exit 0 (0 is empty)
+      1 No changes. Your infrastructure matches the configuration.
+PASS the state has the same IDs
+error: the machine cannot do this in the phase it is in
+  phase: running
+error: the machine cannot do this in the phase it is in
+  phase: running
+   theirs running wanted running
+   redis-source running wanted running
+   redis-fork running wanted running
+before-reboot
+plan exit 0 after the start
+Destroy complete! Resources: 7 destroyed.

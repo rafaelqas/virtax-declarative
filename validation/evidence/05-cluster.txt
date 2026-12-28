@@ -1,0 +1,42 @@
+# 2026-12-27T23:40:32Z
+vx 0.1.21, built from defc4b89c7bf02fb8206424f1e828d8444fabe9f.
+--- host module
+virtax-host/0.1.21, 6.18.0-boxd6, x86_64: installed
+virtax_host 221184 0 - Live 0x0000000000000000 (O)
+filename:       /lib/modules/6.18.0-boxd6/updates/dkms/virtax_host.ko
+version:        0.1.21
+srcversion:     6609A496443A81D6AF1D323
+vermagic:       6.18.0-boxd6 SMP preempt mod_unload modversions 
+crw------- 1 root root 10, 261 Dec 27 23:39 /dev/virtax-control
+crw------- 1 root root 10, 262 Dec 27 23:39 /dev/virtax-memory
+crw------- 1 root root 10, 263 Dec 27 23:39 /dev/virtax-storage
+[  295.384932] virtax_host: loading out-of-tree module taints kernel.
+--- services
+virtax-control active restarts=0
+virtax-console active restarts=0
+virtax-storage active restarts=0
+virtax-worker active restarts=0
+virtax-ingress active restarts=0
+--- nodes
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8c7846ee18fee6db  5-10
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+--- pool
+VOLUME  SIZE    USED  HANDED  FREE    WORKERS
+local   64 GiB  0 B   64 GiB  64 GiB  worker-0 0 B of 64 GiB
+Kept for new disks, points and memory: 32 GiB.
+pool.img 68719476736 bytes, 0 blocks of 512 written
+free on / 86.23 GiB
+
+Make an API key for a program to call the API as you
+
+Usage: vx key create [OPTIONS]
+
+Options:
+      --json               print the answer as JSON in place of the view
+      --name <NAME>        what to call it; any number of things may have the same name
+      --help               print the usage
+      --label <LABEL>      a label, key=value; give it once for each label
+      --tag <TAG>          a tag; give it once for each tag
+      --expires <EXPIRES>  when the key stops working by itself, such as 90d or 2027-01-01T00:00:00Z; never, unless given

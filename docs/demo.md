@@ -1,6 +1,6 @@
 # Live check and demo
 
-`scripts/verify.py --authorized-live` makes a source and a fork on a real cluster, checks every claim against the server through the official `vx`, and removes what it made. It has never been run against a real cluster.
+`scripts/verify.py --authorized-live` makes a source and a fork on a real cluster, checks every claim against the server through the official `vx`, and removes what it made. It passed on a real single-node Virtax v0.1.21 cluster on 27 December 2026, with OpenTofu and with Terraform: see the [live validation report](../validation/LIVE-VALIDATION.md).
 
 Go through the [operator checklist](operator-checklist.md) first. The cluster has to be dedicated: the check compares the whole inventory before and after, so anything another user does makes it fail.
 
@@ -13,7 +13,7 @@ python3 scripts/simulate.py --all         # the whole procedure against the loca
 
 ## Run
 
-From the repository root on Linux or macOS, with `vx` v0.1.21 on PATH and trace logging off:
+From the repository root, with `vx` v0.1.21 on PATH and trace logging off:
 
 ```sh
 export VIRTAX_API=https://api.example.com
@@ -89,7 +89,7 @@ The check stops and removes nothing. Machines may still be running and using the
 
    Then repeat step 6.
 
-The commands up to step 6 were tested against the local double with both CLIs, at [six points of failure](../remediation/evidence/recovery/). Step 7 follows the official v0.1.21 source and has not been run.
+The commands up to step 6 were tested against the local double with both CLIs, at [six points of failure](../remediation/evidence/recovery/). On the real cluster all seven steps were run with both CLIs, at [seven points](../validation/evidence/07-recovery.txt), step 7 included.
 
 **Never remove an object marked UNKNOWN because it appeared during the run.** Frozen disks have no labels. Match them to a Point first. Ask the owner about anything else.
 
@@ -105,5 +105,7 @@ Keep the directory until step 6 exits 0. Then finish with [Afterwards](operator-
 | 80–110 s | Two machine IDs, one Redis `run_id`, one marker. Then write a different value on each side and read both. Show an empty second plan. |
 | 110–140 s | Show the rename outside, one in-place change and the repair. Import the fork and show the refusal to replace it. |
 | 140–170 s | Show the rejected shrink and the cleanup. End on the server's inventory, equal to the one before. |
+
+The [recording of the real cluster](../validation/demo/live-demo.txt) follows this order (`asciinema play validation/demo/live-demo.cast`). If a variable raised `extra_bytes`, give it to destroy too, or the CLI plans a shrink first and refuses.
 
 Use only observed live results. Label a rehearsal as simulated. Cut waiting time, keep the order visible and hide authentication.

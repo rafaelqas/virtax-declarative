@@ -1,0 +1,24 @@
+# 2026-12-27T23:34:58Z stage=before
+os      Ubuntu 24.04.5 LTS x86_64
+kernel  6.18.0-boxd6
+cpu     16 x  AMD EPYC
+memory  31.4 GiB total, 30.8 GiB available
+glibc   ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+PASS  kernel is 6.17 or later
+PASS  systemd is running
+PASS  sudo without a password
+PASS  /dev/kvm is a device
+PASS  KVM opens and answers API version 12
+PASS  KVM makes a VM and a vCPU
+PASS  the kernel loads modules
+PASS  modules are not disabled
+disk    97.87 GiB size, 85.23 free, 64.00 still to be written by a full pool, 20.00 kept: 1.23 to spare
+PASS  room for a full 64 GiB pool and the reserve
+        Filesystem     Type  Size  Used Avail Use% Mounted on
+        /dev/vda       ext4   98G  7.7G   86G   9% /
+route   1.1.1.1 via 10.41.0.1 dev eth0 src 10.41.253.75 uid 1000 
+addr    lo               UNKNOWN        127.0.0.1/8 
+addr    eth0             UP             10.41.253.75/16 
+addr    docker0          DOWN           172.17.0.1/16 
+PASS  HTTPS to the release bucket
+PASS  HTTPS to Docker Hub

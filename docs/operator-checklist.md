@@ -1,6 +1,6 @@
 # Operator checklist
 
-For whoever provides or operates the cluster for the first live check of Virtax Declarative 0.1.1. The check has only run against a local double so far. [Live check and demo](demo.md) has the commands.
+For whoever provides or operates the cluster for a live check of Virtax Declarative 0.1.1. It was used on 27 December 2026, and what the real cluster taught us is [in the report](../validation/LIVE-VALIDATION.md). [Live check and demo](demo.md) has the commands.
 
 ## 1. What we ask of the cluster
 
@@ -29,10 +29,10 @@ Highest use at one time, on top of Virtax itself and of the external objects in 
 
 ## 3. The computer that runs it
 
-- [ ] Linux or macOS. `vx` has no Windows build. glibc 2.34 or later on Linux.
+- [ ] Linux (glibc 2.34 or later), macOS or Windows. The live runs were made on the control node itself, under a minute each, and from Windows through a tunnel to another continent, six and a half minutes.
 - [ ] `vx version` says v0.1.21. OpenTofu 1.13.13 or Terraform 1.14.6. Python 3.9 or later.
 - [ ] The provider binary for this platform, its hash compared with [CHECKSUMS](../remediation/CHECKSUMS.txt).
-- [ ] An API key made for this run, with an expiry: `vx key create --help`. Enter it without echo. Never put it in a file, a command line or a chat.
+- [ ] An API key made for this run. A person signed in to Virtax makes one with an expiry: `vx key create --help`. An API key cannot make another, so on a new cluster without sign-in run `sudo virtax-control --config /etc/virtax/control.toml key --name rc1-check` on the control node. That key has no expiry: revoke it. Enter it without echo. Never put it in a file, a command line or a chat.
 - [ ] `TF_LOG` unset. No screen sharing while the key is entered.
 - [ ] Enough disk and a power supply. A run cut off by sleep or a closed terminal needs manual recovery.
 - [ ] `python3 scripts/verify.py` ends with OFFLINE CHECKS PASSED.

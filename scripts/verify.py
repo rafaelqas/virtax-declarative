@@ -595,7 +595,7 @@ def main(argv=None):
         if not (api_allowed(os.getenv("VIRTAX_API", ""), args.tunnel) and os.getenv("VIRTAX_API_KEY")):
             parser.error("this needs VIRTAX_API_KEY and VIRTAX_API=https://NAME, or 127.0.0.1 with --tunnel")
         if not shutil.which("vx"):
-            parser.error("install vx v0.1.21 first. It exists for Linux and macOS")
+            parser.error("install vx v0.1.21 first")
     os.umask(0o077)
     if args.compare:
         return compare(args.compare)

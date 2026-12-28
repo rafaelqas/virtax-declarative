@@ -1,0 +1,28 @@
+{
+ "status": "PASSED",
+ "finished": "2026-12-27T23:43:24+00:00",
+ "stack": "live-20261227t234237z-49e49644",
+ "live": true,
+ "failed_at": null,
+ "error": null,
+ "claims": {
+  "planning-changes-nothing": true,
+  "continuity": true,
+  "source-continues": true,
+  "memory-isolation": true,
+  "storage-isolation": true,
+  "no-change": true,
+  "state-survives-failures": true,
+  "failed-create-tracked": true,
+  "interrupted-create-tracked": true,
+  "drift-repaired": true,
+  "import-is-safe": true,
+  "growth": true,
+  "shrink-refused": true,
+  "cleanup": true,
+  "external-preserved": true,
+  "no-credential-written": true
+ },
+ "unproved": [],
+ "leftovers": []
+}
