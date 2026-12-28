@@ -35,7 +35,7 @@ const CAPTIONS = [
   [25.5, 'A Point freezes a machine while it runs. A fork resumes from it, on its own copy of the disk.'],
   [135.5, 'A lost answer: the provider looks for the labels it wrote, and finds the object.'],
   [141.1, 'If it cannot know, it says so. It never sends an uncertain create twice.'],
-  [146.1, 'State lost two objects. The next run named them, we imported them, and nothing was duplicated.'],
+  [146.1, 'Two objects were missing from state. We imported them by ID. Nothing was duplicated.'],
   [151.3, 'Virtax brought the machines back, and the plan was empty.'],
   [157.5, 'Every number comes from logs that are in the repository, with the scripts that made them.'],
   [169.5, ''],
