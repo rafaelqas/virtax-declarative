@@ -117,7 +117,7 @@ It covers four resource types. Hosts, public ports, secrets, gateways and data s
 
 Everything here was written during the Virtax holiday hackathon: the first commit is from 26 December 2026. Not ours are the Virtax protobuf files, from which `internal/proto` is generated, and the Go modules in [THIRD_PARTY.txt](THIRD_PARTY.txt).
 
-It was built with AI coding agents under one person's direction. An AI audit of the first build found [21 defects](audit/AUDIT-REPORT.md), two of them blockers. The [remediation](remediation/REMEDIATION-REPORT.md) reproduced and settled each one before the code met a real server, where no provider code had to change. Those reports are in Portuguese, and the history is kept as it happened.
+It was built with AI coding agents under one person's direction. An AI audit of the first build found [21 defects](audit/AUDIT-REPORT.md), two of them blockers. The [remediation](remediation/REMEDIATION-REPORT.md) reproduced and settled each one before the code met a real server, where no provider code had to change. Those reports are in Portuguese, and the history is kept as it happened, with one exception: before publication, a script we have no licence for and private details were taken out of the validation commits.
 
 | Path | What is there |
 |---|---|
